@@ -1,6 +1,6 @@
 ## Dart
 
-Any Dart code in this repo should generally follow the [style guide for the official Flutter repo](https://github.com/flutter/flutter/wiki/Style-guide-for-Flutter-repo). You may also read the [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines which will help you write clean and consistent code.
+Any Dart code in this repo should generally follow the [code style for the official Flutter repo](https://github.com/flutter/flutter/wiki/Style-guide-for-Flutter-repo). You may also read the [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines which will help you write clean and consistent code.
 
 If you're using Visual Studio Code, you can use the [Dart extension](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) to automatically format and analyze your code:
 1. Install the Dart extension.
@@ -10,7 +10,7 @@ If you're using Visual Studio Code, you can use the [Dart extension](https://mar
 
 ## C/C++
 
-Any C/C++ code in the [flutter-tizen/engine](https://github.com/flutter-tizen/engine) or [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repo must follow the [Google C++ style guide](https://google.github.io/styleguide/cppguide.html).
+Any C/C++ code in the [flutter-tizen/engine](https://github.com/flutter-tizen/engine) or [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repo must follow the [Google C++ code style](https://google.github.io/styleguide/cppguide.html).
 
 To verify formatting of your code using clang-format, run this:
 

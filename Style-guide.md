@@ -20,12 +20,7 @@ $ clang-format-11 -style=file -i [source file]
 If you're using Visual Studio Code, you can use the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) to automatically format your code:
 1. Install the C/C++ extension.
 1. Enable the "Format on Save" option in the settings.
-1. (Linux/WSL-only) Install `clang-format-11`:<p>
-   ```sh
-   sudo apt update
-   sudo apt install clang-format-11
-   ```
-   Open the workspace settings (press `Ctrl`+`Shift`+`P` and select `Preferences: Open Workspace Settings (JSON)`) and add this line to `"settings"`:<p>
+1. (Linux/WSL-only) Open the workspace settings (press `Ctrl`+`Shift`+`P` and select `Preferences: Open Workspace Settings (JSON)`) and add this line to `"settings"`:<p>
    ```yaml
    "C_Cpp.clang_format_path": "/usr/bin/clang-format-11",
    ```

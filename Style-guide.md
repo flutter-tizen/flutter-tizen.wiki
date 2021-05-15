@@ -10,7 +10,7 @@ If you're using Visual Studio Code, you can use the [Dart extension](https://mar
 
 ## C/C++
 
-Any C/C++ code in the flutter-tizen repos must be formatted with clang-format.
+Any C/C++ code in the flutter-tizen repos should follow the [Google C++ style](https://google.github.io/styleguide/cppguide.html). To verify formatting of your code with clang-format, run:
 
 ```sh
 $ sudo apt install clang-format-11

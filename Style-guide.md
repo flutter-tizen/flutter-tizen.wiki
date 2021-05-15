@@ -10,13 +10,11 @@ If you're using Visual Studio Code, you can use the [Dart extension](https://mar
 
 ## C/C++
 
-Any C/C++ code in the [flutter-tizen/engine](https://github.com/flutter-tizen/engine) or [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repo must follow the [Google C++ code style](https://google.github.io/styleguide/cppguide.html).
-
-To verify formatting of your code using clang-format, run this:
+Any C/C++ code in the flutter-tizen repos must be formatted with clang-format.
 
 ```sh
 $ sudo apt install clang-format-11
-$ clang-format-11 -style=Google -i [source file]
+$ clang-format-11 -style=file -i [source file]
 ```
 
 If you're using Visual Studio Code, you can use the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) to automatically format your code:

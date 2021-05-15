@@ -1,25 +1,26 @@
 You don't typically need to build a Flutter engine locally from source. The pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool is running.
 
-The Tizen embedder implementation can be found in the `shell/platform/tizen` directory of the [engine](https://github.com/flutter-tizen/engine) repo. For basic information on custom platform embedders, see [Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding).
+The Tizen embedder implementation can be found in [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s `shell/platform/tizen` directory. For basic information on custom platform embedders, see [Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding).
 
 ## Setting up the development environment
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
-  - In step 4, use `"https://github.com/flutter-tizen/engine.git"` as the value of `"url"`.
-  - If you encounter any issue during `gclient sync`, follow the instructions in [this comment](https://github.com/flutter-tizen/engine/issues/68#issuecomment-823797226).
-- Run `sudo apt install pkg-config libfreetype6-dev` to install required packages.
-- Set HEAD of the engine repo (`src/flutter`) to [`origin`](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.1-tizen`,
+  - In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
+- Run `sudo apt install pkg-config libfreetype6-dev` to install dependent packages.
+- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.1-tizen`,
 
   ```sh
   cd src/flutter
-  git fetch origin
+  git remote add tizen https://github.com/flutter-tizen/engine.git
+  git fetch tizen
   git checkout flutter-2.0.1-tizen
+
   cd ..
   gclient sync -D
   ```
 
-  Make sure to run `gclient sync` every time you switch HEAD.
+  Note: You should run `gclient sync` every time you switch HEAD.
 
 - Install [tizen_tools](https://github.com/flutter-tizen/tizen_tools) in `src` directory.
 
@@ -105,7 +106,7 @@ Run the following commands in `src` directory.
   ninja -C out/linux_debug_x86
   ```
 
-If the build tool complains about missing _freetype2_ dependency, install _pkg-config_ and set the environment variable as follows:
+If the build tool complains about missing _freetype2_ dependency, set the environment variable as follows:
 
 ```bash
 export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig

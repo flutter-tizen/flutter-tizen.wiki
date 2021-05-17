@@ -14,7 +14,7 @@ Any C/C++ code in the flutter-tizen repos should follow the [Google C++ style](h
 
 ```sh
 $ sudo apt install clang-format-11
-$ clang-format-11 -style=file -i [source file]
+$ clang-format-11 -style=file [source file]
 ```
 
 If you're using Visual Studio Code, you can use the [C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) to automatically format your code:
@@ -24,7 +24,8 @@ If you're using Visual Studio Code, you can use the [C/C++ extension](https://ma
    ```yaml
    "C_Cpp.clang_format_path": "/usr/bin/clang-format-11",
    ```
-1. (Optional) Open the workspace settings and add this line to `"settings"`:<p>
+1. (Optional) Open the workspace settings and add below lines to `"settings"`:<p>
    ```yaml
+   "editor.formatOnSaveMode": "modifications",
    "C_Cpp.clang_format_fallbackStyle": "Google",
    ```

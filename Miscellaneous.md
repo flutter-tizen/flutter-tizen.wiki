@@ -1,6 +1,4 @@
-## Useful commands
-
-These commands are only for users who are familiar with Tizen development.
+## Commands for internal developers
 
 ### Building a plugin into a shared object from source
 

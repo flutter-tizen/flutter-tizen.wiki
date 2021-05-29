@@ -1,3 +1,27 @@
+## Getting the latest engine build
+
+flutter-tizen engines are released in https://github.com/flutter-tizen/engine/releases about twice a month. If you want to test a feature that hasn't yet been released, you can manually download engine artifacts from the CI pipelines as follows.
+
+1. Click the check mark (✔️) on a commit, click _Details_, and click _View more details on Azure Pipelines_.
+
+   ![engine-1](https://user-images.githubusercontent.com/40190588/120059372-298d1b80-c08c-11eb-9d06-8b58dc866d8f.png)
+
+1. Go to the artifacts page (_n published_).
+
+   ![engine-2](https://user-images.githubusercontent.com/40190588/120059374-2abe4880-c08c-11eb-99c3-ccc13fe44293.png)
+
+1. Download the release artifacts.
+
+   ![engine-3](https://user-images.githubusercontent.com/40190588/120059376-2b56df00-c08c-11eb-9f91-f3842c687390.png)
+
+1. Unzip `release.zip`, and unzip one of the files corresponding to your platform (`linux-x64.zip`, `windows-x64.zip`, `darwin-x64.zip`) into the `flutter-tizen/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
+
+   _Caution: Do not delete the `engine.stamp` file in the `engine` directory._
+
+1. Done. You can now build your app with the `flutter-tizen` command.
+
+Beware that these engine builds are untested/unstable and may have bugs or incompatible API changes.
+
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 
 1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. If you plan to test Flutter apps on Tizen emulators, you may also install emulator packages using _Package Manager_.

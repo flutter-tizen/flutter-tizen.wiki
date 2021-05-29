@@ -1,8 +1,8 @@
 ## Getting the latest engine build
 
-flutter-tizen engines are released in https://github.com/flutter-tizen/engine/releases about twice a month. If you want to test a feature that hasn't yet been released, you can manually download engine artifacts from the CI pipelines as follows.
+flutter-tizen engines are typically released every 2-3 weeks in https://github.com/flutter-tizen/engine/releases. If you want to test a feature that hasn't yet been released, you may manually download the engine artifacts from the CI pipelines as follows.
 
-1. Click the check mark (✔️) on a commit, click _Details_, and click _View more details on Azure Pipelines_.
+1. Click the check mark (✔️) on a commit in https://github.com/flutter-tizen/engine/commits, click _Details_, and click _View more details on Azure Pipelines_.
 
    ![engine-1](https://user-images.githubusercontent.com/40190588/120059372-298d1b80-c08c-11eb-9d06-8b58dc866d8f.png)
 
@@ -16,7 +16,7 @@ flutter-tizen engines are released in https://github.com/flutter-tizen/engine/re
 
 1. Unzip `release.zip`, and unzip one of the files corresponding to your platform (`linux-x64.zip`, `windows-x64.zip`, `darwin-x64.zip`) into the `flutter-tizen/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
 
-   _Caution: Do not delete the `engine.stamp` file in the `engine` directory._
+   _Caution:_ Do not delete the `engine.stamp` file in the `engine` directory.
 
 1. Done. You can now build your app with the `flutter-tizen` command.
 

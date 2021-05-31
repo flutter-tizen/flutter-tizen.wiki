@@ -26,7 +26,7 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
 
 1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. If you plan to test Flutter apps on Tizen emulators, you may also install emulator packages using _Package Manager_.
 
-1. (Linux) Install Tizen Studio using the CLI installer. For example:
+1. (Linux) Install Tizen Studio using the CLI installer. On Ubuntu 20.04, for example:
 
    ```sh
    # Install dependencies.
@@ -39,7 +39,7 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
    ./web-cli_Tizen_Studio_4.1_ubuntu-64.bin --accept-license
 
    # Install required packages using package-manager-cli.
-   ~/tizen-studio/package-manager/package-manager-cli.bin install \
+   ~/tizen-studio/package-manager/package-manager-cli.bin install --accept-license \
      NativeCLI NativeToolchain-Gcc-9.2 Certificate-Manager \
      WEARABLE-4.0-NativeAppDevelopment-CLI cert-add-on
    ```

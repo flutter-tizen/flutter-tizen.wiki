@@ -8,13 +8,14 @@ The Tizen embedder implementation can be found in [flutter-tizen/engine](https:/
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install dependent packages.
-- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.0.1-tizen`,
+- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.2.1-tizen`,
 
   ```sh
   cd src/flutter
-  git remote add tizen https://github.com/flutter-tizen/engine.git
-  git fetch tizen
-  git checkout flutter-2.0.1-tizen
+  git remote rename origin upstream
+  git remote add origin https://github.com/flutter-tizen/engine.git
+  git fetch origin
+  git checkout flutter-2.2.1-tizen
 
   cd ..
   gclient sync -D

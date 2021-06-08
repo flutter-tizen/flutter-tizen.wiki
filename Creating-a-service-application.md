@@ -1,4 +1,4 @@
-Service applications are applications that run in the background and have no graphical user interface . They can be very useful in performing activities (such as getting sensor data in the background) that need to run periodically or continuously, but do not require any user intervention.
+Service applications are applications that run in the background and have no graphical user interface. They can be very useful in performing activities (such as getting sensor data in the background) that need to run periodically or continuously, but do not require any user intervention.
 
 ## Creating application
 

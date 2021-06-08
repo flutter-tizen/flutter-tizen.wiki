@@ -32,3 +32,6 @@ Please make sure that you call `WidgetsFlutterBinding.ensureInitialized();` at t
 ## Changing application behavior
 
 By default service application will not be restarted automatically, but this behavior can be changed by modifying attributes in `tizen-manifest.xml` file. For more information please check [Application Attributes](https://docs.tizen.org/application/native/guides/applications/service-app/#application-attributes) chapter in Native Application Guide.
+
+## Communication with service application
+As service application does not provide any UI to interact with, the only way to exchange commands and messages is to use [messageport](https://github.com/flutter-tizen/plugins/tree/master/packages/messageport) plugin from [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repository.

@@ -21,77 +21,101 @@ $ flutter-tizen create --tizen-language cpp .
 
 If necessary, back up the content of `tizen/tizen-manifest.xml` before deleting the file.
 
-## Circular app UI
+## Circular app UI design
 
 Some part of rendered UI becomes invisible on devices that have non-rectangular screens.
 
 | ![square](https://user-images.githubusercontent.com/40190588/121648107-16d60600-cad2-11eb-8a04-198c9beeceb5.png) | ![circle](https://user-images.githubusercontent.com/40190588/121648093-13427f00-cad2-11eb-8ff1-40801ccb0fc6.png) |
 |:-:|:-:|
-| Rendered | Visible |
+| _Rendered_ | _Visible_ |
 
-You need to design your app UI carefully to embrace the circular watch face on watches. [Xamarin.Forms for Tizen](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/other/tizen) has a dedicated [extension package](https://github.com/Samsung/Tizen.CircularUI) that provides UI controls that fit on a circular screen. However, there's no such support when you're working with Flutter, so you need to create things from scratch.
+You need to carefully embrace the circular watch face when designing app UI for watches. For example, [Xamarin.Forms for Tizen](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/other/tizen) has a dedicated [extension package](https://github.com/Samsung/Tizen.CircularUI) that provides UI controls that fit on a circular screen. Unfortunately, there's no such support when you're working with Flutter. Thus, you need to either create things from scratch, or find existing widgets that fit your need from [the widget catalog](https://flutter.dev/docs/development/ui/widgets) or [pub.dev](https://pub.dev).
 
-### Drawing widgets
+### Drawing circle-shaped widgets
 
-- #### Simple circle
+`BoxDecoration` accepts `BoxShape.circle` as an argument.
 
-  `BoxDecoration` accepts `BoxShape.circle` as an argument.
+<table>
+<tr>
+<td>
 
-  ```dart
-  Container(
-    width: 100,
-    height: 100,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: Colors.grey[500],
-    ),
-    child: Icon(Icons.add, size: 40, color: Colors.white),
-  )
-  ```
+![simple-circle](https://user-images.githubusercontent.com/40190588/121656326-556fbe80-cada-11eb-83c3-9adf7d4a35c0.png)
 
-  ![simple-circle](https://user-images.githubusercontent.com/40190588/121656326-556fbe80-cada-11eb-83c3-9adf7d4a35c0.png)
+</td>
+<td>
 
-- #### Styling with `OutlineBorder`
-
-  Some widgets such as `ElevatedButton` and `MaterialButton` accept an instance of `OutlineBorder` (`ShapeBorder`) as an argument.
-
-  ```dart
-  ElevatedButton(
-    child: Icon(Icons.add, size: 40, color: Colors.white),
-    style: ElevatedButton.styleFrom(
-      shape: CircleBorder(),
-      primary: Colors.grey[500],
-    ),
-    onPressed: () {},
-  ),
-  ```
-
-  ```dart
-  MaterialButton(
-    child: Icon(Icons.add, size: 40, color: Colors.white),
-    shape: CircleBorder(),
+```dart
+Container(
+  width: 100,
+  height: 100,
+  decoration: BoxDecoration(
+    shape: BoxShape.circle,
     color: Colors.grey[500],
-    onPressed: () {},
-  )
-  ```
+  ),
+  child: Icon(Icons.add, size: 40, color: Colors.white),
+)
+```
 
-  ![circle-button](https://user-images.githubusercontent.com/40190588/121659167-ffe8e100-cadc-11eb-884b-3c2feb9396ea.png)
+</td>
+</tr>
+</table>
 
-- #### More to be added
-  
-### Useful packages
+Some widgets allow styling them with `OutlineBorder` (`ShapeBorder`).
+
+<table>
+<tr>
+<td>
+
+![circle-button](https://user-images.githubusercontent.com/40190588/121659167-ffe8e100-cadc-11eb-884b-3c2feb9396ea.png)
+
+</td>
+<td>
+
+```dart
+ElevatedButton(
+  child: Icon(Icons.add, size: 40, color: Colors.white),
+  style: ElevatedButton.styleFrom(
+    shape: CircleBorder(),
+    primary: Colors.grey[500],
+  ),
+  onPressed: () {},
+)
+```
+```dart
+MaterialButton(
+  child: Icon(Icons.add, size: 40, color: Colors.white),
+  shape: CircleBorder(),
+  color: Colors.grey[500],
+  onPressed: () {},
+)
+```
+
+</td>
+</tr>
+</table>
+
+### Packages on [pub.dev](https://pub.dev)
+
+#### Progress bar
 
 - [percent_indicator](https://pub.dev/packages/percent_indicator)
-- [sleek_circular_slider](https://pub.dev/packages/sleek_circular_slider)
+- [syncfusion_flutter_gauges](https://pub.dev/packages/syncfusion_flutter_gauges)
 - [step_progress_indicator](https://pub.dev/packages/step_progress_indicator)
-- [circular_countdown_timer](https://pub.dev/packages/circular_countdown_timer)
+- [flutter_circular_chart](https://pub.dev/packages/flutter_circular_chart)
+
+#### Slider
+
+- [sleek_circular_slider](https://pub.dev/packages/sleek_circular_slider)
 - [flutter_circular_slider](https://pub.dev/packages/flutter_circular_slider)
-- [widget_circular_animator](https://pub.dev/packages/widget_circular_animator)
-- ... more on [pub.dev](https://pub.dev)!
+
+#### Others
+
+- [circle_list](https://pub.dev/packages/circle_list)
 
 ### Read more
 
 - [Fancy Progress Indicators in Flutter🎯 — without Custom Paint](https://retroportalstudio.medium.com/fancy-circular-progress-indicator-without-custom-paint-187695f59252) by _Paras Jain_
+- [Introducing a new Flutter widget animator](https://ezaldden99.medium.com/introducing-a-new-flutter-widget-animator-b499c1a98ee5) by _Ezaldeen sahb_
 
 ## Handling bezel rotation events
 

@@ -107,13 +107,17 @@ Run the following commands in `src` directory.
   ninja -C out/linux_debug_x86
   ```
 
-If the build tool complains about missing _freetype2_ dependency, set the environment variable as follows:
+The compiled binaries (`libflutter_*.so`) can be found in `out/linux_[mode]_[arch]` if the build was successful.
+
+If you want to see detailed stack traces when profiling the engine ([flutter-tizen/engine#95](https://github.com/flutter-tizen/engine/issues/95)), set the `enable_profiling` flag by applying [this patch](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
+
+## Troubleshooting
+
+If the build tool complains about missing _freetype2_ dependency, make sure you have installed `pkg-config` on your host, and set the environment variable as follows:
 
 ```bash
 export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
 ```
-
-If successful, the compiled binaries (`libflutter_engine.so`/`libflutter_tizen.so`) should be generated in `out/linux_[mode]_[arch]`.
 
 ## Using local engines with the flutter-tizen tool
 
@@ -122,3 +126,10 @@ To test the engine you've just built, you can copy the binaries into the tool's 
 ```bash
 cp out/linux_release_arm/libflutter_*.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
 ```
+
+You may also copy these files (directories) if necessary:
+
+- `cpp_client_wrapper` → `engine/common/cpp_client_wrapper`
+- `icu` → `engine/common/icu`
+- `public` → `engine/common/public`
+- `clang_x64/gen_snapshot` → `engine/tizen-[arch]-[mode]/linux-x64/gen_snapshot`

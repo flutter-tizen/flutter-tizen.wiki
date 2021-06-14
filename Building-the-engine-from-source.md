@@ -113,11 +113,25 @@ If you want to see detailed stack traces when profiling the engine ([flutter-tiz
 
 ## Troubleshooting
 
-If the build tool complains about missing _freetype2_ dependency, make sure you have installed `pkg-config` on your host, and set the environment variable as follows:
+- You can safely ignore the GN warning regarding the `dart_platform_sdk` option.
 
-```bash
-export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
-```
+  ```
+  WARNING at build arg file (use "gn args <out_dir>" to edit):13:21: Build argument has no effect.
+  dart_platform_sdk = true
+                      ^---
+  The variable "dart_platform_sdk" was set as a build argument
+  but never appeared in a declare_args() block in any buildfile.
+
+  To view all possible args, run "gn args --list <out_dir>"
+
+  The build continued as if that argument was unspecified.
+  ```
+
+- If the build tool complains about missing _freetype2_ dependency, make sure you have installed `pkg-config` on your host, and set the environment variable as follows:
+
+  ```bash
+  export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
+  ```
 
 ## Using local engines with the flutter-tizen tool
 

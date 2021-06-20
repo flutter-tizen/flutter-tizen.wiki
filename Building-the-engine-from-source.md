@@ -147,3 +147,18 @@ You may also copy these files (directories) if necessary:
 - `icu` → `engine/common/icu`
 - `public` → `engine/common/public`
 - `clang_x64/gen_snapshot` → `engine/tizen-[arch]-[mode]/linux-x64/gen_snapshot`
+
+## Browsing the engine source code
+
+Here are the recommended settings for browsing the engine source code in VS Code:
+
+1. Install the C/C++ extension.
+1. Add the engine directory (`engine/src/flutter`) to your workspace.
+1. Open the [`c_cpp_properties.json`](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference) file (press `Ctrl`+`Shift`+`P` and select `C/C++: Edit Configurations (JSON)`).
+1. Set the value of `compileCommands` to `${workspaceFolder}/../out/compile_commands.json`.
+1. Create a new entry `${workspaceFolder}/shell/platform/common/public` in `includePath`.
+
+If you've installed the Dart extension, you might also disable the Dart language analysis for the engine directory:
+
+1. Open the workspace settings.
+1. Add the absolute path to the engine directory (e.g. `/home/.../engine/src/flutter`) to **Analysis Excluded Folders** (`dart.analysisExcludedFolders`).

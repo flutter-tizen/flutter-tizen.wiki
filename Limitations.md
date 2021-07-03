@@ -14,15 +14,15 @@
 ## General limitations
 
 - The flutter-tizen tool depends on a specific (latest stable) version of the Flutter framework. A user cannot choose a framework version to build their app with.
-- Some CLI commands available from the official Flutter SDK are not supported by flutter-tizen: `assemble`, `bash-completion`, `channel`, `daemon`, `downgrade`, `upgrade`.
-- We don't support running apps on Tizen devices not listed in [README#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub).
+- Some CLI commands available in the official Flutter SDK are not supported by flutter-tizen: `assemble`, `bash-completion`, `channel`, `daemon`, `downgrade`, `upgrade`.
+- Tizen devices that are not listed in [README#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not supported.
 - When you create an app project with the `flutter-tizen create` command, `tizen` is automatically added as a target platform (`--platforms=tizen`) and it cannot be excluded explicitly.
-- (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators are not supported on AMD-based systems. You also need to disable Hyper-V to run Tizen emulators.
+- (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators are not supported on AMD-based systems. You also need to disable Hyper-V to use Tizen emulators.
 
 ## TV limitations
 
 - Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to security policies. In order to alleviate this limitation, you need to contact Samsung Electronics' VD division and make a contract to get your app package signed with a trusted certificate.
-- A native type app created with the `--tizen-language cpp` option cannot be run on TV devices due to security policies.
+- An app created with the `--tizen-language cpp` option cannot be run on TV devices due to security policies.
 - TV devices generally have more limitations than other types of devices. These sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
 
 ## Bugs & Unimplemented features

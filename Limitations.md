@@ -1,26 +1,32 @@
 ## Unsupported features
 
 - IDE extension support. Tizen devices are not supported by the official [Flutter extension](https://flutter.dev/docs/development/tools/vs-code) for VS Code. This issue is tracked by [flutter-tizen/flutter-tizen#88](https://github.com/flutter-tizen/flutter-tizen/issues/88).
-- Dart bindings for Tizen native APIs. You need to use either [plugins](https://github.com/flutter-tizen/plugins) (recommended) or [Dart FFI](https://flutter.dev/docs/development/platform-integration/c-interop) to access underlying platform APIs. You can also request a new plugin in [flutter-tizen/plugins#issues](https://github.com/flutter-tizen/plugins/issues) or create [by your own](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/develop-plugin.md).
+- Dart bindings for Tizen native APIs. You need to use either [plugins](https://github.com/flutter-tizen/plugins) (recommended) or [Dart FFI](https://flutter.dev/docs/development/platform-integration/c-interop) to access underlying platform APIs. You can request a new plugin in [flutter-tizen/plugins#issues](https://github.com/flutter-tizen/plugins/issues) or create [by your own](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/develop-plugin.md).
+- Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) support. You have to create your own wrapper of Firebase REST APIs at the moment (we haven't tested).
+- Running release/profile mode apps on Tizen x86 emulators. Apps can only run in debug mode on emulators.
 - Caching [SkSL shaders](https://flutter.dev/docs/perf/rendering/shader). This issue is tracked by [flutter-tizen/engine#99](https://github.com/flutter-tizen/engine/issues/99).
 - Taking screenshots (`flutter-tizen screenshot`) with the `--type=device` (default) option. Only the `rasterizer` type option is supported (see [Supported commands#screenshot](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/commands.md#screenshot)).
 - Attaching to an already running app. `flutter-tizen attach` must be run **before** an app is launched.
 - Accessibility features. This issue is tracked by [flutter-tizen/flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151).
+- [Adding to an app](https://flutter.dev/docs/development/add-to-app).
+- Building a multi-arch TPK.
 
 ## General limitations
 
 - The flutter-tizen tool depends on a specific (latest stable) version of the Flutter framework. A user cannot choose a framework version to build their app with.
-- Some CLI commands available from the official Flutter SDK are not supported by flutter-tizen: `assemble`, `bash-completion`, `channel`, `downgrade`, `upgrade`.
+- Some CLI commands available from the official Flutter SDK are not supported by flutter-tizen: `assemble`, `bash-completion`, `channel`, `daemon`, `downgrade`, `upgrade`.
+- We don't support running apps on Tizen devices not listed in [README#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub).
 - When you create an app project with the `flutter-tizen create` command, `tizen` is automatically added as a target platform (`--platforms=tizen`) and it cannot be excluded explicitly.
+- (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators are not supported on AMD-based systems. You also need to disable Hyper-V to run Tizen emulators.
 
 ## TV limitations
 
-- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to security policies.
+- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to security policies. In order to alleviate this limitation, you need to contact Samsung Electronics' VD division and make a contract to get your app package signed with a trusted certificate.
 - A native type app created with the `--tizen-language cpp` option cannot be run on TV devices due to security policies.
 - TV devices generally have more limitations than other types of devices. These sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
 
-## Bugs
+## Bugs & Unimplemented features
 
-- [flutter-tizen/flutter-tizen#issues](https://github.com/flutter-tizen/flutter-tizen/issues?q=is%3Aissue+is%3Aopen+label%3Abug)
-- [flutter-tizen/engine#issues](https://github.com/flutter-tizen/engine/issues?q=is%3Aissue+is%3Aopen+label%3Abug)
-- [flutter-tizen/plugins#issues](https://github.com/flutter-tizen/plugins/issues?q=is%3Aissue+is%3Aopen+label%3Abug)
+- [flutter-tizen/flutter-tizen#issues](https://github.com/flutter-tizen/flutter-tizen/issues)
+- [flutter-tizen/engine#issues](https://github.com/flutter-tizen/engine/issues)
+- [flutter-tizen/plugins#issues](https://github.com/flutter-tizen/plugins/issues)

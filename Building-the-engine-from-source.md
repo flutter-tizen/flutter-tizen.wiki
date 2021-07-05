@@ -138,10 +138,10 @@ If you want to see detailed stack traces when profiling the engine ([flutter-tiz
 
 ## Using local engines with the flutter-tizen tool
 
-To test the engine you've just built, you can copy the binaries into the tool's cache directory (do not use the `--local-engine` option). For example, if your engine has been built for `tizen-arm-release`, you can use this command:
+To test the engine you've just built, you have to replace flutter_tools' cached artifacts with your binaries (do not use the `--local-engine` option). For example, if your engine has been built for `tizen-arm-release`, you can use this command:
 
 ```bash
-cp out/linux_release_arm/libflutter_*.so [flutter-tizen]/bin/cache/artifacts/engine/tizen-arm-release
+cp out/linux_release_arm/libflutter_*.so [flutter-tizen]/flutter/bin/cache/artifacts/engine/tizen-arm-release
 ```
 
 You may also copy these files (directories) if necessary:

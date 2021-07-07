@@ -14,9 +14,7 @@ flutter-tizen engines are typically released every 2-3 weeks in https://github.c
 
    ![engine-3](https://user-images.githubusercontent.com/40190588/120059376-2b56df00-c08c-11eb-9f91-f3842c687390.png)
 
-1. Unzip `release.zip`, and unzip one of the files corresponding to your platform (`linux-x64.zip`, `windows-x64.zip`, `darwin-x64.zip`) into the `flutter-tizen/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
-
-   _Caution:_ Do not delete the `engine.stamp` file in the `engine` directory.
+1. Unzip `release.zip`, and unzip all `tizen-*.zip` files into the `flutter-tizen/flutter/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
 
 1. Done. You can now build your app with the `flutter-tizen` command.
 
@@ -65,17 +63,18 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
 A bash command for building a Tizen plugin explicitly from source:
 
 ```sh
-USER_SRCS=`dirname $(which flutter-tizen)`/cache/artifacts/engine/common/cpp_client_wrapper/*.cc \
+USER_SRCS=`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/cpp_client_wrapper/*.cc \
 tizen build-native -C Release -a arm -c llvm-10.0 -r wearable-4.0-arm.flutter -e \
 "-lflutter_tizen_wearable \
 -std=c++17 \
--L`dirname $(which flutter-tizen)`/cache/artifacts/engine/tizen-arm-release \
--I`dirname $(which flutter-tizen)`/cache/artifacts/engine/common/cpp_client_wrapper/include \
--I`dirname $(which flutter-tizen)`/cache/artifacts/engine/common/public" \
+-L`dirname $(which flutter)`/cache/artifacts/engine/tizen-arm-release \
+-I`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/cpp_client_wrapper/include \
+-I`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/public" \
 -- [project directory containing project_def.prop]
 ```
 
-- The `tizen` CLI executable must be on your PATH.
+- Make sure the `flutter-tizen/flutter/bin` directory has been added to your PATH.
+- The `tizen` CLI executable must be in your PATH.
 - The command can be customized as you need, for example:
   - `-a arm` can be replaced with `-a x86` (x86) or `-a aarch64` (arm64).
   - `-r wearable-4.0-arm` can be replaced with `-r wearable-4.0-x86` (x86) or `-r wearable-4.0-arm64` (arm64).

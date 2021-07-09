@@ -54,12 +54,13 @@ The Tizen embedder implementation can be found in [flutter-tizen/engine](https:/
 
 ## Compiling the engine
 
-Run the following commands in `src` directory.
+Run ninja build for your target arch and build mode in the `src` directory.
 
-- To build for **tizen-arm-release** (armel),
+<details>
+<summary><b>tizen-arm-release</b></summary><p>
 
-  ```sh
-  flutter/tools/gn \
+```sh
+$ flutter/tools/gn \
   --target-os linux \
   --linux-cpu arm \
   --no-goma \
@@ -71,13 +72,55 @@ Run the following commands in `src` directory.
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
-  ninja -C out/linux_release_arm
-  ```
+$ ninja -C out/linux_release_arm
+```
 
-- To build for **tizen-arm64-release** (aarch64),
+</details>
+<details>
+<summary><b>tizen-arm-profile</b></summary><p>
 
-  ```sh
-  flutter/tools/gn \
+```sh
+$ flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --no-goma \
+  --target-toolchain `pwd`/tizen_tools/toolchains \
+  --target-sysroot `pwd`/tizen_tools/sysroot/arm \
+  --target-triple armv7l-tizen-linux-gnueabi \
+  --runtime-mode profile \
+  --enable-fontconfig \
+  --embedder-for-target \
+  --disable-desktop-embeddings \
+  --build-tizen-shell
+$ ninja -C out/linux_profile_arm
+```
+
+</details>
+<details>
+<summary><b>tizen-arm-debug</b></summary><p>
+
+```sh
+$ flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --no-goma \
+  --target-toolchain `pwd`/tizen_tools/toolchains \
+  --target-sysroot `pwd`/tizen_tools/sysroot/arm \
+  --target-triple armv7l-tizen-linux-gnueabi \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --embedder-for-target \
+  --disable-desktop-embeddings \
+  --build-tizen-shell
+$ ninja -C out/linux_debug_arm
+```
+
+</details>
+<details>
+<summary><b>tizen-arm64-release</b></summary><p>
+
+```sh
+$ flutter/tools/gn \
   --target-os linux \
   --linux-cpu arm64 \
   --no-goma \
@@ -89,13 +132,55 @@ Run the following commands in `src` directory.
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
-  ninja -C out/linux_release_arm64
-  ```
+$ ninja -C out/linux_release_arm64
+```
 
-- To build for **tizen-x86-debug** (emulator),
+</details>
+<details>
+<summary><b>tizen-arm64-profile</b></summary><p>
 
-  ```sh
-  flutter/tools/gn \
+```sh
+$ flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/tizen_tools/toolchains \
+  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
+  --target-triple aarch64-tizen-linux-gnu \
+  --runtime-mode profile \
+  --enable-fontconfig \
+  --embedder-for-target \
+  --disable-desktop-embeddings \
+  --build-tizen-shell
+$ ninja -C out/linux_profile_arm64
+```
+
+</details>
+<details>
+<summary><b>tizen-arm64-debug</b></summary><p>
+
+```sh
+$ flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/tizen_tools/toolchains \
+  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
+  --target-triple aarch64-tizen-linux-gnu \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --embedder-for-target \
+  --disable-desktop-embeddings \
+  --build-tizen-shell
+$ ninja -C out/linux_debug_arm64
+```
+
+</details>
+<details>
+<summary><b>tizen-x86-debug</b> (emulator)</summary><p>
+
+```sh
+$ flutter/tools/gn \
   --target-os linux \
   --linux-cpu x86 \
   --no-goma \
@@ -107,12 +192,14 @@ Run the following commands in `src` directory.
   --embedder-for-target \
   --disable-desktop-embeddings \
   --build-tizen-shell
-  ninja -C out/linux_debug_x86
-  ```
+$ ninja -C out/linux_debug_x86
+```
 
-The compiled binaries (`libflutter_*.so`) can be found in `out/linux_[mode]_[arch]` if the build was successful.
+</details>
 
-If you want to see detailed stack traces when profiling the engine ([flutter-tizen/engine#95](https://github.com/flutter-tizen/engine/issues/95)), set the `enable_profiling` flag by applying [this patch](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
+The compiled binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
+
+**Note:** If you want to see detailed stack traces when profiling the engine ([flutter-tizen/engine#95](https://github.com/flutter-tizen/engine/issues/95)), set the `enable_profiling` flag by applying [this patch](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
 
 ## Troubleshooting
 
@@ -136,6 +223,8 @@ If you want to see detailed stack traces when profiling the engine ([flutter-tiz
   export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
   ```
 
+- If you see any build error, run `gclient sync` to ensure all dependencies are properly updated and try again.
+
 ## Using local engines with the flutter-tizen tool
 
 To test the engine you've just built, you have to replace the tool's cached artifacts with your binaries (do not use the `--local-engine` option). For example, if your engine has been built for `tizen-arm-release`, you can use these commands:
@@ -148,9 +237,32 @@ cp out/linux_release_arm/libflutter_*.so $FLUTTER_TIZEN/flutter/bin/cache/artifa
 cp -r out/linux_release_arm/{cpp_client_wrapper,icu,public} $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-common
 ```
 
+## Building the Linux desktop shell (experimental)
+
+Prerequisite: [EFL built from source](https://www.enlightenment.org/docs/distros/ubuntu-start.md#Installing_from_Git).
+
+```sh
+# Revert the change you made to build/config/compiler/BUILD.gn in the above.
+$ git stash -- build/config/compiler/BUILD.gn
+
+# Build the engine for the current host (Linux x64) in debug mode.
+$ flutter/tools/gn \
+  --no-goma \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --build-tizen-shell
+$ ninja -C out/host_debug
+
+# The executable file is generated in the output directory.
+$ out/host_debug/flutter_tizen_shell --width=600 --height=800 --tpkroot=APP_PATH
+```
+
+- `APP_PATH` must contain `res/flutter_assets` and `res/icudtl.dat`.
+- `flutter_assets` can be generated with the command `flutter build bundle`.
+
 ## Browsing the engine source code
 
-Here are the recommended settings for browsing the engine source code in VS Code:
+Here are the recommended settings for browsing the engine source code with VS Code:
 
 1. Install the C/C++ extension.
 1. Add the engine directory (`engine/src/flutter`) to your workspace.

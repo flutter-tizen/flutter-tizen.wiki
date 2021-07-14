@@ -7,6 +7,12 @@
 - Taking screenshots (`flutter-tizen screenshot`) with the `--type=device` (default) option. Only the `rasterizer` type option is supported (see [Supported commands#screenshot](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/commands.md#screenshot)).
 - Attaching to an already running app. `flutter-tizen attach` must be run **before** an app is launched.
 - Accessibility features. This issue is tracked by [flutter-tizen/flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151).
+- Some system service functions:
+  - `Clipboard`: `getData`, `setData` (only works within an app but not across different apps).
+  - `SystemChrome`: `restoreSystemUIOverlays`, `setApplicationSwitcherDescription`, `setEnabledSystemUIOverlays`, `setSystemUIOverlayStyle`.
+- Some platform configurations:
+  - `platformBrightness` is always set to "light". This affects `MaterialApp.dartTheme`, `MediaQueryData.platformBrightness`, and others.
+  - `textScaleFactor` is always set to 1.0.
 - [Adding to an app](https://flutter.dev/docs/development/add-to-app).
 - Building a multi-arch TPK.
 

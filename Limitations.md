@@ -15,6 +15,10 @@
   - `textScaleFactor` is always set to 1.0.
 - [Adding to an app](https://flutter.dev/docs/development/add-to-app).
 - Building a multi-arch TPK.
+- The `Platform.isTizen` property doesn't exist in the `Platform` class. The following check can be used as a workaround.<p>
+  ```dart
+  bool isTizen = Platform.environment.containsKey('TIZEN_API_VERSION');
+  ```
 
 ## Plugins
 

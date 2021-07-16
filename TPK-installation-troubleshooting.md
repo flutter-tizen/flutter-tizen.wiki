@@ -33,3 +33,16 @@
     - Is your application ID different from the package ID?
   - Possible solutions:
     - Open `tizen/tizen-manifest.xml` and make the application ID exactly match the package ID.
+
+- #### Unzip error [-23] failed
+  ```
+  __return_cb req_id[1] pkg_type[tpk] pkgid[] key[error] val[-23]
+  __return_cb req_id[1] pkg_type[tpk] pkgid[] key[end] val[fail]
+  processing result : Unzip error [-23] failed
+  (or)
+  processing result : Out of disc space [-3] failed
+  ```
+  - Possible issues:
+    - The device is running out of disk space.
+  - Possible solutions:
+    - Remove some applications from the device.

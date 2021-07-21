@@ -60,19 +60,18 @@ Run ninja build for your target arch and build mode in the `src` directory.
 <summary><b>tizen-arm-release</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm \
-  --target-triple armv7l-tizen-linux-gnueabi \
-  --runtime-mode release \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_release_arm
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm \
+--target-triple armv7l-tizen-linux-gnueabi \
+--runtime-mode release \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_release_arm
 ```
 
 </details>
@@ -80,19 +79,18 @@ $ ninja -C out/linux_release_arm
 <summary><b>tizen-arm-profile</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm \
-  --target-triple armv7l-tizen-linux-gnueabi \
-  --runtime-mode profile \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_profile_arm
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm \
+--target-triple armv7l-tizen-linux-gnueabi \
+--runtime-mode profile \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_profile_arm
 ```
 
 </details>
@@ -100,19 +98,18 @@ $ ninja -C out/linux_profile_arm
 <summary><b>tizen-arm-debug</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm \
-  --target-triple armv7l-tizen-linux-gnueabi \
-  --runtime-mode debug \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_debug_arm
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm \
+--target-triple armv7l-tizen-linux-gnueabi \
+--runtime-mode debug \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_debug_arm
 ```
 
 </details>
@@ -120,19 +117,18 @@ $ ninja -C out/linux_debug_arm
 <summary><b>tizen-arm64-release</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm64 \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
-  --target-triple aarch64-tizen-linux-gnu \
-  --runtime-mode release \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_release_arm64
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm64 \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
+--target-triple aarch64-tizen-linux-gnu \
+--runtime-mode release \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_release_arm64
 ```
 
 </details>
@@ -140,19 +136,18 @@ $ ninja -C out/linux_release_arm64
 <summary><b>tizen-arm64-profile</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm64 \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
-  --target-triple aarch64-tizen-linux-gnu \
-  --runtime-mode profile \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_profile_arm64
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm64 \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
+--target-triple aarch64-tizen-linux-gnu \
+--runtime-mode profile \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_profile_arm64
 ```
 
 </details>
@@ -160,19 +155,18 @@ $ ninja -C out/linux_profile_arm64
 <summary><b>tizen-arm64-debug</b></summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu arm64 \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
-  --target-triple aarch64-tizen-linux-gnu \
-  --runtime-mode debug \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_debug_arm64
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu arm64 \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
+--target-triple aarch64-tizen-linux-gnu \
+--runtime-mode debug \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_debug_arm64
 ```
 
 </details>
@@ -180,19 +174,18 @@ $ ninja -C out/linux_debug_arm64
 <summary><b>tizen-x86-debug</b> (emulator)</summary><p>
 
 ```sh
-$ flutter/tools/gn \
-  --target-os linux \
-  --linux-cpu x86 \
-  --no-goma \
-  --target-toolchain `pwd`/tizen_tools/toolchains \
-  --target-sysroot `pwd`/tizen_tools/sysroot/x86 \
-  --target-triple i586-tizen-linux-gnueabi \
-  --runtime-mode debug \
-  --enable-fontconfig \
-  --embedder-for-target \
-  --disable-desktop-embeddings \
-  --build-tizen-shell
-$ ninja -C out/linux_debug_x86
+flutter/tools/gn \
+--target-os linux \
+--linux-cpu x86 \
+--no-goma \
+--target-toolchain `pwd`/tizen_tools/toolchains \
+--target-sysroot `pwd`/tizen_tools/sysroot/x86 \
+--target-triple i586-tizen-linux-gnueabi \
+--runtime-mode debug \
+--enable-fontconfig \
+--embedder-for-target \
+--build-tizen-shell
+ninja -C out/linux_debug_x86
 ```
 
 </details>
@@ -243,18 +236,18 @@ Prerequisite: [EFL built from source](https://www.enlightenment.org/docs/distros
 
 ```sh
 # Revert the change you made to build/config/compiler/BUILD.gn in the above.
-$ git stash -- build/config/compiler/BUILD.gn
+git stash -- build/config/compiler/BUILD.gn
 
 # Build the engine for the current host (Linux x64) in debug mode.
-$ flutter/tools/gn \
-  --no-goma \
-  --runtime-mode debug \
-  --enable-fontconfig \
-  --build-tizen-shell
-$ ninja -C out/host_debug
+flutter/tools/gn \
+--no-goma \
+--runtime-mode debug \
+--enable-fontconfig \
+--build-tizen-shell
+ninja -C out/host_debug
 
 # The executable file is generated in the output directory.
-$ out/host_debug/flutter_tizen_shell --width=600 --height=800 --tpkroot=APP_PATH
+out/host_debug/flutter_tizen_shell --width=600 --height=800 --tpkroot=APP_PATH
 ```
 
 - `APP_PATH` must contain `res/flutter_assets` and `res/icudtl.dat`.

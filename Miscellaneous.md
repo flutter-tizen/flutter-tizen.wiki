@@ -22,6 +22,8 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
 
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 
+**Note:** Use **WSL1** if you want to use Tizen emulators or your Tizen devices are connected via USB, since **WSL2** doesn't support USB pass-through.
+
 1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. If you plan to test Flutter apps on Tizen emulators, you may also install emulator packages using _Package Manager_.
 
 1. (Linux) Install Tizen Studio using the CLI installer. On Ubuntu 20.04, for example:
@@ -48,10 +50,10 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
 
    ```
    $ flutter-tizen doctor
-   [✓] Flutter (Channel unknown, 1.22.0-12.1.pre, on Linux, locale C.UTF-8)
+   [✓] Flutter (Channel unknown, 2.2.1, on Linux, locale C.UTF-8)
+   [✓] Tizen toolchain - develop for Tizen devices
    [✗] Android toolchain - develop for Android devices
        ✗ Unable to locate Android SDK.
-   [✓] Tizen toolchain - develop for Tizen devices
    [!] Android Studio (not installed)
    [✓] Connected device (2 available)
    ```

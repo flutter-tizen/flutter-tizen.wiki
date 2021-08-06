@@ -1,6 +1,6 @@
 ## Getting the latest engine build
 
-flutter-tizen engines are typically released every 2-3 weeks in https://github.com/flutter-tizen/engine/releases. If you want to test a feature that hasn't yet been released, you may manually download the engine artifacts from the CI pipelines as follows.
+flutter-tizen engines are typically released every 2-3 weeks in https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download engine artifacts from our CI pipelines as follows.
 
 1. Click the check mark (✔️) on a commit in https://github.com/flutter-tizen/engine/commits, click _Details_, and click _View more details on Azure Pipelines_.
 
@@ -62,11 +62,11 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
 
 ### Building a plugin into a shared object from source
 
-A bash command for building a Tizen plugin explicitly from source:
+A bash command for building a Tizen plugin manually from source:
 
 ```sh
 USER_SRCS=`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/cpp_client_wrapper/*.cc \
-tizen build-native -C Release -a arm -c llvm-10.0 -r wearable-4.0-arm.flutter -e \
+tizen build-native -C Release -a arm -c llvm-10.0 -r wearable-4.0-device.flutter -e \
 "-lflutter_tizen_wearable \
 -std=c++17 \
 -L`dirname $(which flutter)`/cache/artifacts/engine/tizen-arm-release \
@@ -77,8 +77,4 @@ tizen build-native -C Release -a arm -c llvm-10.0 -r wearable-4.0-arm.flutter -e
 
 - Make sure the `flutter-tizen/flutter/bin` directory has been added to your PATH.
 - The `tizen` CLI executable must be in your PATH.
-- The command can be customized as you need, for example:
-  - `-a arm` can be replaced with `-a x86` (x86) or `-a aarch64` (arm64).
-  - `-r wearable-4.0-arm` can be replaced with `-r wearable-4.0-x86` (x86) or `-r wearable-4.0-arm64` (arm64).
-  - `tizen-arm-release` can be replaced with `tizen-x86-release` (x86) or `tizen-arm64-release` (arm64).
-- The `-r` option should be omitted when building for Tizen 6.0 or above (e.g. `profile` is set to `common-6.0` in `project_def.prop`).
+- The command can be customized as you need, for example, `-a arm` can be replaced with `-a x86` or `-a aarch64`.

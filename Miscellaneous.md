@@ -57,24 +57,3 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
    [!] Android Studio (not installed)
    [✓] Connected device (2 available)
    ```
-
-## Commands for internal developers
-
-### Building a plugin into a shared object from source
-
-A bash command for building a Tizen plugin manually from source:
-
-```sh
-USER_SRCS=`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/cpp_client_wrapper/*.cc \
-tizen build-native -C Release -a arm -c llvm-10.0 -r wearable-4.0-device.flutter -e \
-"-lflutter_tizen_wearable \
--std=c++17 \
--L`dirname $(which flutter)`/cache/artifacts/engine/tizen-arm-release \
--I`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/cpp_client_wrapper/include \
--I`dirname $(which flutter)`/cache/artifacts/engine/tizen-common/public" \
--- [project directory containing project_def.prop]
-```
-
-- Make sure the `flutter-tizen/flutter/bin` directory has been added to your PATH.
-- The `tizen` CLI executable must be in your PATH.
-- The command can be customized as you need, for example, `-a arm` can be replaced with `-a x86` or `-a aarch64`.

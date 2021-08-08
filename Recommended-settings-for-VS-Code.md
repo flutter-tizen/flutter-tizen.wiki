@@ -23,6 +23,7 @@
    ```json
    "cppStandard": "c++17",
    ```
+1. Remove `configurationProvider` or `compileCommands` if present.
 
 ## Engine contributor
 

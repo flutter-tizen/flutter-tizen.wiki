@@ -14,7 +14,7 @@
   - `textScaleFactor` is always set to 1.0.
 - [Adding to an app](https://flutter.dev/docs/development/add-to-app).
 - Building a multi-arch TPK.
-- The `Platform.isTizen` property doesn't exist in the `Platform` class. The following check can be used as a workaround.<p>
+- The `Platform.isTizen` property doesn't exist in the `Platform` class. The following check can be used as an alternative.<p>
   ```dart
   bool isTizen = Platform.environment.containsKey('TIZEN_API_VERSION');
   ```
@@ -24,6 +24,7 @@
 - If you want to use a platform feature which is not available as a [plugin](https://github.com/flutter-tizen/plugins), you can use Dart bindings of Tizen native APIs ([`tizen_interop` package](https://github.com/flutter-tizen/tizen_interop)) to invoke C functions directly in your Dart code. Note that the package is experimental and not ready for production yet.
 - There's no Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) support for Tizen. You may create your own wrapper of Firebase REST APIs.
 - Pure Dart plugins that are not based on platform channels (`path_provider_tizen`, `shared_preferences_tizen`, `url_launcher_tizen`) currently only operate properly on root (main) isolates. In order to use such plugins on secondary isolates, you must manually register the plugins by calling their `register()` functions (e.g. `PathProviderPlugin.register()`).
+- (For plugin developers) Some build options defined in `project_def.prop` may not apply. Only `USER_SRCS`, `USER_INC_DIRS`, and `USER_LIBS` are currently supported.
 
 ## General limitations
 

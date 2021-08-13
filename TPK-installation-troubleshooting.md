@@ -1,3 +1,5 @@
+## List of errors
+
 - #### Check certificate error [-12] failed
   ```
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[install_percent] val[27]
@@ -46,3 +48,15 @@
     - The device is running out of disk space.
   - Possible solutions:
     - Remove some applications from the device.
+
+- #### Operation not allowed [-4] failed
+  ```
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[install_percent] val[25]
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-4]
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[end] val[fail]
+  processing result : Operation not allowed [-4] failed
+  ```
+  - Possible issues:
+    - The package API version is not compatible with the selected device.
+  - Possible solutions:
+    - Change the target API version of the package in your `tizen/tizen-manifest.xml`.

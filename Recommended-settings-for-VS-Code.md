@@ -19,7 +19,7 @@
    ```
    - `"[SDK_PATH]/flutter/.../tizen-common/**"`: Contains the C++ client wrapper and public embedder headers. Replace `[SDK_PATH]` with your own path to the **flutter-tizen** installation directory.
    - `${HOME}/tizen-studio/.../include/**"`: Contains Tizen API headers. Change the value as necessary if `tizen-studio` has been installed to another location or if you want to use a different rootstrap.
-1. You can also apply these values for each folder or workspace independently. See https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference for any details.
+1. To apply these values for each of your folders independently, press `Ctrl`+`Shift`+`P` and select `C/C++: Edit Configurations (JSON)` to open [`c_cpp_properties.json`](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference).
 
 ## Engine contributor
 

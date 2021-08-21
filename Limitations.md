@@ -19,20 +19,16 @@
 
 ## Plugins
 
-- If you want to use a platform feature which is not available as a [plugin](https://github.com/flutter-tizen/plugins), you can use Dart bindings of Tizen native APIs ([`tizen_interop` package](https://github.com/flutter-tizen/tizen_interop)) to invoke C functions directly in your Dart code. Note that the package is experimental and not ready for production yet.
 - There's no Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) support for Tizen. You may create your own wrapper of Firebase REST APIs.
 - Pure Dart plugins that are not based on platform channels (`path_provider_tizen`, `shared_preferences_tizen`, `url_launcher_tizen`) currently only operate properly on root (main) isolates. In order to use such plugins on secondary isolates, you must manually register the plugins by calling their `register()` functions (e.g. `PathProviderPlugin.register()`).
-- (For plugin developers) Some build options defined in `project_def.prop` may not apply. Only `USER_SRCS`, `USER_INC_DIRS`, and `USER_LIBS` are currently supported.
 
 ## General limitations
 
 - Tizen devices are not supported by the official [Flutter extension](https://flutter.dev/docs/development/tools/vs-code) for VS Code. You can still attach and debug your apps running on Tizen devices in VS Code.
-- The path to the flutter-tizen directory should not contain any **spaces**. Otherwise you will [not be able](https://github.com/flutter-tizen/plugins/issues/104) to build plugins or C++ app projects.
 - The flutter-tizen tool depends on a specific (latest stable) version of the Flutter framework. A user cannot choose a framework version to build their app with.
 - Some CLI commands available in the official Flutter SDK are not supported by flutter-tizen: `assemble`, `bash-completion`, `channel`, `daemon`, `downgrade`, `upgrade`.
-- Tizen devices that are not listed in [README#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not supported.
-- When you create an app project with the `flutter-tizen create` command, `tizen` is automatically added as a target platform (`--platforms=tizen`) and it cannot be excluded explicitly.
-- (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators are not supported on AMD-based systems. You also need to disable Hyper-V to use Tizen emulators.
+- Tizen devices that are not listed in [#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not officially supported.
+- (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators cannot launch on AMD-based systems. You also need to disable Hyper-V to use Tizen emulators.
 
 ## TV limitations
 

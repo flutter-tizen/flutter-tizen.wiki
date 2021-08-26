@@ -9,12 +9,12 @@
   processing result : Check certificate error [-12] failed
   ```
   - Checklist:
-    - Do you have a valid certificate profile?
+    - Do you have a valid certificate? (Default certificates are only for emulators.)
+    - Did you sign the TPK with a Samsung certificate? (Tizen certificates are only for emulators.)
     - Did you unlock your GNOME Keyring properly (if connecting to a remote host using SSH)?
-    - Did you sign the TPK with the partner level distributor certificate?
   - Possible solutions:
-    - Create a new certificate profile in Certificate Manager and set it active.
-    - https://github.com/flutter-tizen/flutter-tizen/issues/79#issuecomment-848106353
+    - Create a new Samsung certificate in Certificate Manager and set it active.
+    - Unlocking GNOME Keyring for remote use: https://github.com/flutter-tizen/flutter-tizen/issues/79#issuecomment-848106353
 
 - #### Register application error [-21] failed
   ```

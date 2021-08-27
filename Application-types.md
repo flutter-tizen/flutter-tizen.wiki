@@ -1,4 +1,4 @@
-Flutter for tizen supports three types of applications to be created using Command Line Interface:
+Flutter for Tizen supports three types of applications to be created using Command Line Interface:
 * [UI applications (default)](#ui-applications)
 * [Service applications](#service-applications)
 * [Multi applications (UI and Service in one package)](#multi-applications)

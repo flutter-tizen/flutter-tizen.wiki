@@ -3,12 +3,12 @@ This wiki contains additional resources not listed in the project's [README.md](
 ### App development
 
 - [TPK installation troubleshooting](TPK-installation-troubleshooting)
-- [Limitations](Limitations)
+- [Application types](Application-types)
 - [Watch app development](Watch-app-development)
-- [Creating a service application](Creating-a-service-application)
 
 ### General
 
+- [Limitations](Limitations)
 - [Recommended settings for VS Code](Recommended-settings-for-VS-Code)
 
 ### For contributors

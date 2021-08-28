@@ -3,18 +3,35 @@
 - #### Check certificate error [-12] failed
   ```
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[install_percent] val[27]
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Invalid certificate chain with certificate in
-  signature.:<-3>
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Invalid certificate chain with certificate in signature.:<-3>
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Device is not registered. Register this device first:<-30>
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[end] val[fail]
   processing result : Check certificate error [-12] failed
   ```
   - Checklist:
-    - Do you have a valid certificate? (Default certificates are only for emulators.)
-    - Did you sign the TPK with a Samsung certificate? (Tizen certificates are only for emulators.)
-    - Did you unlock your GNOME Keyring properly (if connecting to a remote host using SSH)?
+    - Did you create your own certificate? (Default certificates are only for emulators.)
+    - Is the certificate a Samsung certificate? (Tizen certificates are only for emulators.)
+    - Did you connect a new device after creating a distributor certificate? Did you register the DUID of the device?
+    - If you are using a headless system like WSL or connected to a remote host using SSH, did you unlock your GNOME keyring properly?
   - Possible solutions:
-    - Create a new Samsung certificate in Certificate Manager and set it active.
-    - Unlocking GNOME Keyring for remote use: https://github.com/flutter-tizen/flutter-tizen/issues/79#issuecomment-848106353
+    - Create a Samsung certificate in Certificate Manager and set it active. You must have **Samsung Certificate Extension** installed to create a Samsung certificate (use Package Manager to install the package).
+    - To add a new device to an existing certificate profile, create a new distributor certificate.
+      1. Click the Add (+) button in Certificate Manager and choose Samsung certificate.
+      1. In step 2 (Certificate Profile), select your existing profile. If you are asked whether you want to remove an existing author certificate, click **No**.
+      1. In step 4 (Distributor Certificate), choose **Create a new distributor certificate**. Make sure your device is connected to your PC and its DUID is displayed in the DUID list.
+    - Enable GNOME keyring and unlock it.
+      - Unlock for a remote session: https://github.com/flutter-tizen/flutter-tizen/issues/79#issuecomment-848106353
+      - Unlock from the command line ([reference](https://developer.tizen.org/community/tip-tech/how-manage-certificates-and-package-applications-different-ubuntu-setups)):
+        1. Install `gnome-keyring` if not installed: `sudo apt install gnome-keyring`
+        1. Start a new D-Bus session: `dbus-run-session -- bash`
+        1. Create a login keyring with a password: `echo <PASSWORD> | gnome-keyring-daemon --unlock`
+        1. Register a certificate profile:<p>
+           ```sh
+           ~/tizen-studio/tools/ide/bin/tizen security-profiles add \
+           -n [profile_name] \
+           -a [author_certificate.p12] -p [author_password] \
+           -d [distributor_certificate.p12] -dp [distributor_password]
+           ```
 
 - #### Register application error [-21] failed
   ```

@@ -8,6 +8,7 @@ This wiki contains additional resources not listed in the project's [README.md](
 
 ### General
 
+- [Project information](Project-information)
 - [Limitations](Limitations)
 - [Recommended settings for VS Code](Recommended-settings-for-VS-Code)
 

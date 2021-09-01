@@ -32,8 +32,8 @@
 
 ## TV limitations
 
-- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to security policies. In order to alleviate this limitation, you need to contact Samsung Electronics' VD division and make a contract to get your app package signed with a trusted certificate.
-- An app created with the `--tizen-language cpp` option cannot be run on TV devices due to security policies.
+- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to Samsung VD division's security policies. For more information, see [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
+- For a similar reason, apps created with the `--tizen-language cpp` option cannot be run on TV devices.
 - TV devices generally have more limitations than other types of devices. These sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
 
 ## Bugs & Unimplemented features

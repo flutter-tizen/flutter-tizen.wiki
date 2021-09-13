@@ -19,8 +19,9 @@
 
 ## Plugins
 
-- There's no Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) support for Tizen. You may create your own wrapper of Firebase REST APIs.
+- There's no Firebase-related plugins ([FlutterFire](https://firebase.flutter.dev)) support for Tizen. (You may create your own wrapper of Firebase REST APIs.) This issue is tracked by [flutter-tizen/flutter-tizen#229](https://github.com/flutter-tizen/flutter-tizen/issues/229).
 - Pure Dart plugins that are not based on platform channels (`path_provider_tizen`, `shared_preferences_tizen`, `url_launcher_tizen`) currently only operate properly on root (main) isolates. In order to use such plugins on secondary isolates, you must manually register the plugins by calling their `register()` functions (e.g. `PathProviderPlugin.register()`).
+- Playback of DRM-protected content is not supported by `video_player_tizen`. This issue is tracked by [flutter-tizen/flutter-tizen#217](https://github.com/flutter-tizen/flutter-tizen/issues/217). There are also other minor [issues](https://github.com/flutter-tizen/plugins/issues/58) with the `video_player_tizen` plugin (e.g. not supporting TV emulators).
 
 ## General limitations
 

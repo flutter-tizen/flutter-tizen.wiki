@@ -1,6 +1,6 @@
-You don't typically need to build a Flutter engine locally from source. The pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool is running.
+You don't typically need to build a Flutter engine locally from source. Pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app with the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
 
-The Tizen embedder implementation can be found in [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s `shell/platform/tizen` directory. For basic information on custom platform embedders, see [Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding).
+You can find the Tizen embedder source code in [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s `shell/platform/tizen` directory. For basic information on custom platform embedders, see [Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding).
 
 ## Setting up the development environment
 
@@ -8,14 +8,14 @@ The Tizen embedder implementation can be found in [flutter-tizen/engine](https:/
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install dependent packages.
-- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.2.1-tizen`,
+- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.5.1-tizen`,
 
   ```sh
   cd src/flutter
   git remote rename origin upstream
   git remote add origin https://github.com/flutter-tizen/engine.git
   git fetch origin
-  git checkout flutter-2.2.1-tizen
+  git checkout flutter-2.5.1-tizen
 
   cd ..
   gclient sync -D
@@ -23,7 +23,7 @@ The Tizen embedder implementation can be found in [flutter-tizen/engine](https:/
 
   Note: You should run `gclient sync` every time you switch HEAD.
 
-- Install [tizen_tools](https://github.com/flutter-tizen/tizen_tools) in `src` directory.
+- Install [tizen_tools](https://github.com/flutter-tizen/tizen_tools) in the `src` directory.
 
   ```sh
   git clone https://github.com/flutter-tizen/tizen_tools.git
@@ -32,24 +32,29 @@ The Tizen embedder implementation can be found in [flutter-tizen/engine](https:/
 
   Then, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up the toolchain.
 
-- Disable unsupported build flags in the config file.
+- Disable unsupported compiler flags.
 
   ```patch
   --- a/build/config/compiler/BUILD.gn
   +++ b/build/config/compiler/BUILD.gn
-  @@ -683,12 +683,9 @@ if (is_win) {
+  @@ -617,17 +617,13 @@ if (is_win) {
+
+    if (!use_xcode) {
       default_warning_flags += [
+  -      "-Wno-unused-but-set-parameter",
+  -      "-Wno-unused-but-set-variable",
         "-Wno-implicit-int-float-conversion",
         "-Wno-c99-designator",
-  -      # Needed for compiling Skia with clang-12
+        "-Wno-deprecated-copy",
+        # Needed for compiling Skia with clang-12
   -      "-Wno-psabi",
       ]
       if (!is_fuchsia) {
         default_warning_flags += [
   -        "-Wno-non-c-typedef-for-linkage",
-          "-Wno-deprecated-copy",
           "-Wno-range-loop-construct",
         ]
+      }
   ```
 
 ## Compiling the engine
@@ -192,7 +197,7 @@ ninja -C out/linux_debug_x86
 
 The compiled binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
 
-**Note:** If you want to see detailed stack traces when profiling the engine ([flutter-tizen/engine#95](https://github.com/flutter-tizen/engine/issues/95)), set the `enable_profiling` flag by applying [this patch](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
+Note: If you want to see detailed stack traces when profiling the engine ([flutter-tizen/engine#95](https://github.com/flutter-tizen/engine/issues/95)), enable the `enable_profiling` flag by applying [this patch](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
 
 ## Troubleshooting
 
@@ -220,7 +225,7 @@ The compiled binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[ar
 
 ## Using local engines with the flutter-tizen tool
 
-To test the engine you've just built, you have to replace the tool's cached artifacts with your binaries (do not use the `--local-engine` option). For example, if your engine has been built for `tizen-arm-release`, you can use these commands:
+To test the engine you've just built, you need to replace the tool's cached artifacts with your own binaries (do not use the `--local-engine` option). For example, if your engine has been built for tizen-arm-release, you can use these commands:
 
 ```bash
 FLUTTER_TIZEN=$(dirname $(dirname $(which flutter-tizen)))

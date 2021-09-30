@@ -5,7 +5,7 @@ There are two different Tizen app types supported by the flutter-tizen tool:
 - C# (default; this is the only app type compatible with TV devices)
 - C/C++
 
-If you're developing for watch devices, you can optimize your app's performance and save memory (by up to 20 MB) by using C/C++ as the app type.
+If you're developing a non-TV application, you can optimize its performance and save memory (by up to 20 MB) by setting its app type as C/C++.
 
 To change the app type of an existing app project, re-generate the project with the `--tizen-language cpp` option:
 
@@ -19,17 +19,19 @@ $ rm -rf tizen/
 $ flutter-tizen create --tizen-language cpp .
 ```
 
-If necessary, back up the content of `tizen/tizen-manifest.xml` before deleting the file.
+You may back up the content of `tizen/tizen-manifest.xml` before deleting the file if you've modified the file manually.
 
 ## Circular app UI design
 
-Some part of rendered UI becomes invisible on devices that have non-rectangular screens.
+Flutter apps are rectangular by default, so some part of their UI may become invisible on devices that have non-rectangular screens.
 
 | ![square](https://user-images.githubusercontent.com/40190588/121648107-16d60600-cad2-11eb-8a04-198c9beeceb5.png) | ![circle](https://user-images.githubusercontent.com/40190588/121648093-13427f00-cad2-11eb-8ff1-40801ccb0fc6.png) |
 |:-:|:-:|
 | _Rendered_ | _Visible_ |
 
-You need to carefully embrace the circular watch face when designing app UI for watches. For example, [Xamarin.Forms for Tizen](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/other/tizen) has a dedicated [extension package](https://github.com/Samsung/Tizen.CircularUI) that provides UI controls that fit on a circular screen. Unfortunately, there's no such support when you're working with Flutter. Thus, you need to either create things from scratch, or find existing widgets that fit your need from [the widget catalog](https://flutter.dev/docs/development/ui/widgets) or [pub.dev](https://pub.dev).
+Therefore, when you develop a watch application, you need to carefully design its user interface so that it fits inside the circular watch face gracefully. 
+
+Note: [Xamarin.Forms for Tizen (.NET)](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/other/tizen) has a dedicated [extension package](https://github.com/Samsung/Tizen.CircularUI) that provides UI controls that fit on a circular screen. Unfortunately, there's no such support when you're developing a Flutter application. Thus, you need to either create things from scratch, or find existing widgets that fit your need from [the widget catalog](https://flutter.dev/docs/development/ui/widgets) or [pub.dev](https://pub.dev).
 
 ### Drawing circle-shaped widgets
 
@@ -52,7 +54,8 @@ Container(
     shape: BoxShape.circle,
     color: Colors.grey[500],
   ),
-  child: Icon(Icons.add, size: 40, color: Colors.white),
+  clipBehavior: Clip.antiAlias,
+  child: const Icon(Icons.add, size: 40, color: Colors.white),
 )
 ```
 
@@ -73,9 +76,9 @@ Some widgets allow styling them with `OutlineBorder` (`ShapeBorder`).
 
 ```dart
 ElevatedButton(
-  child: Icon(Icons.add, size: 40, color: Colors.white),
+  child: const Icon(Icons.add, size: 40, color: Colors.white),
   style: ElevatedButton.styleFrom(
-    shape: CircleBorder(),
+    shape: const CircleBorder(),
     primary: Colors.grey[500],
   ),
   onPressed: () {},
@@ -83,8 +86,8 @@ ElevatedButton(
 ```
 ```dart
 MaterialButton(
-  child: Icon(Icons.add, size: 40, color: Colors.white),
-  shape: CircleBorder(),
+  child: const Icon(Icons.add, size: 40, color: Colors.white),
+  shape: const CircleBorder(),
   color: Colors.grey[500],
   onPressed: () {},
 )

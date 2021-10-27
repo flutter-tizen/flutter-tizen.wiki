@@ -57,3 +57,5 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
    [!] Android Studio (not installed)
    [✓] Connected device (2 available)
    ```
+
+Note: If you have an issue with signing a TPK and installing onto your Tizen device, see [TPK installation troubleshooting](https://github.com/flutter-tizen/flutter-tizen/wiki/TPK-installation-troubleshooting).

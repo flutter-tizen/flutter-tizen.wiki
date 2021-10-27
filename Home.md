@@ -1,4 +1,4 @@
-This wiki contains additional resources not listed in the project's [README.md](https://github.com/flutter-tizen/flutter-tizen#docs).
+This wiki contains additional resources that are not listed in the project's [README.md](https://github.com/flutter-tizen/flutter-tizen#docs).
 
 ### App development
 
@@ -14,6 +14,7 @@ This wiki contains additional resources not listed in the project's [README.md](
 
 ### For contributors
 
+- [A handbook for newcomers](A-handbook-for-newcomers)
 - [Style guide](Style-guide)
 - [Building the engine from source](Building-the-engine-from-source)
 - [Debugging the flutter-tizen tool](Debugging-the-flutter%E2%80%91tizen-tool)

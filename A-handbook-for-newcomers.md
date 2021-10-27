@@ -1,4 +1,4 @@
-This page is for developers who want to learn about the flutter-tizen project but **not** general app developers.
+This page is for developers who want to contribute to the flutter-tizen project but **not** general app developers.
 
 ## Where's the source code?
 
@@ -14,7 +14,7 @@ This page is for developers who want to learn about the flutter-tizen project bu
 - [flutter-tizen/flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) (the flutter-tizen tool)
   - [`lib`](https://github.com/flutter-tizen/flutter-tizen/tree/master/lib) (the main implementation that extends flutter_tools)
   - [`embedding`](https://github.com/flutter-tizen/flutter-tizen/tree/master/embedding) (the Tizen embeddings written in C++ and C#)
-- [flutter-tizen/engine](https://github.com/flutter-tizen/engine) (a Tizen fork of the Flutter engine with minimal changes)
+- [flutter-tizen/engine](https://github.com/flutter-tizen/engine) (a Tizen fork of the Flutter engine with minimal modifications)
   - `shell/platform/tizen` (the Tizen embedder)
 - [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) (Flutter plugins implemented by the flutter-tizen team)
 - [flutter-tizen/tizen_interop](https://github.com/flutter-tizen/tizen_interop) (Dart bindings for Tizen C APIs)
@@ -31,17 +31,17 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 
 - [Learning Center: Beginner](https://events.flutter.dev/engage/learn/beginner)
 
-### What's the embedder and how does it work?
+### What's a custom embedder?
 
 - [Flutter architectural overview: Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding)
 - [Custom Flutter Engine Embedders](https://github.com/flutter/flutter/wiki/Custom-Flutter-Engine-Embedders)
-- [Flutter on Raspberry Pi (mostly) from scratch](https://medium.com/flutter/flutter-on-raspberry-pi-mostly-from-scratch-2824c5e7dcb1) (a tutorial on creating a minimal platform embedder)
+- [flutter_from_scratch](https://github.com/chinmaygarde/flutter_from_scratch) (a minimal custom embedder for Raspberry Pi)
 
 ### Building the Tizen embedder
 
 - [Building the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source)
-- [Engine releases](https://github.com/flutter-tizen/engine/releases) (pre-built engines and embedders)
-- [Learning GN build](https://gn.googlesource.com/gn/+/HEAD/docs)
+- [Releases](https://github.com/flutter-tizen/engine/releases) (pre-built engines and embedders for Tizen)
+- [The GN build system](https://gn.googlesource.com/gn/+/HEAD/docs)
 
 ### Getting started with plugin development
 
@@ -49,12 +49,7 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 - [Developing packages & plugins](https://flutter.dev/docs/development/packages-and-plugins/developing-packages) (Dart packages and federated plugins)
 - [Writing a new plugin to use platform features](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/develop-plugin.md)
 
-### Styling your code
-
-- [Effective Dart](https://dart.dev/guides/language/effective-dart)
-- [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
-
-### Other resources
+### Others
 
 - [The Engine architecture](https://github.com/flutter/flutter/wiki/The-Engine-architecture)
 - [Binding to native code using dart:ffi](https://flutter.dev/docs/development/platform-integration/c-interop)

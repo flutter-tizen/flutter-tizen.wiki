@@ -1,13 +1,13 @@
-## Changing the app type
+## Changing the app language
 
-There are two different Tizen app types supported by the flutter-tizen tool:
+The Tizen-specific part of your app project (the code in the `tizen` directory) can be written in either
 
-- C# (default; this is the only app type compatible with TV devices)
-- C/C++
+- C# (default, universal)
+- C++ (not compatible with TV devices)
 
-If you're developing a non-TV application, you can optimize its performance and save memory (by up to 20 MB) by setting its app type as C/C++.
+If your Flutter app will run on non-TV devices only, you can optimize its performance and save memory (by up to 20 MB) by changing its language to C++.
 
-To change the app type of an existing app project, re-generate the project with the `--tizen-language cpp` option:
+To change the language of an existing app project, re-generate the project with the `--tizen-language cpp` option:
 
 ```sh
 $ cd my_app
@@ -122,4 +122,4 @@ MaterialButton(
 
 ## Handling bezel rotation events
 
-Rotary events are triggered by watch devices when the bezel is rotated clockwise or counterclockwise. You can subscribe to rotary events in your Dart code by importing the [`wearable_rotary`](https://pub.dev/packages/wearable_rotary) plugin package. If you want to implement the scroll effect of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling) using the events, refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.
+Rotary events are triggered by a watch device when its bezel is rotated clockwise or counterclockwise. You can subscribe to the rotary events in your Dart code by importing the [`wearable_rotary`](https://pub.dev/packages/wearable_rotary) plugin package. If you want to implement the scroll effect of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling) using the events, refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.

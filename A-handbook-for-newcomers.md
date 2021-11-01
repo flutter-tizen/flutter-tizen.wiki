@@ -1,4 +1,4 @@
-This page is for developers who want to contribute to the flutter-tizen project but **not** general app developers.
+Note: This page is for developers who want to contribute to the flutter-tizen project but **not** general app developers.
 
 ## Where's the source code?
 
@@ -30,17 +30,19 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 ### Learning Flutter
 
 - [Learning Center: Beginner](https://events.flutter.dev/engage/learn/beginner)
+- [Flutter Gallery](https://github.com/flutter/gallery) (API samples)
 
 ### What's a custom embedder?
 
 - [Flutter architectural overview: Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding)
 - [Custom Flutter Engine Embedders](https://github.com/flutter/flutter/wiki/Custom-Flutter-Engine-Embedders)
 - [flutter_from_scratch](https://github.com/chinmaygarde/flutter_from_scratch) (a minimal custom embedder for Raspberry Pi)
+- [flutter-embedded-linux](https://github.com/sony/flutter-embedded-linux) (Sony's custom embedder implementation)
 
 ### Building the Tizen embedder
 
 - [Building the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source)
-- [Releases](https://github.com/flutter-tizen/engine/releases) (pre-built engines and embedders for Tizen)
+- [Releases](https://github.com/flutter-tizen/engine/releases) (pre-built engine and embedder artifacts)
 - [The GN build system](https://gn.googlesource.com/gn/+/HEAD/docs)
 
 ### Getting started with plugin development
@@ -51,8 +53,10 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 
 ### Others
 
-- [The Engine architecture](https://github.com/flutter/flutter/wiki/The-Engine-architecture)
 - [Binding to native code using dart:ffi](https://flutter.dev/docs/development/platform-integration/c-interop)
+- [The Engine architecture](https://github.com/flutter/flutter/wiki/The-Engine-architecture)
+- [dart compile](https://dart.dev/tools/dart-compile) (Dart's precompiled snapshot types: kernel and AOT)
+- [Miscellaneous](https://github.com/flutter-tizen/flutter-tizen/wiki/Miscellaneous)
 
 ## Glossary
 

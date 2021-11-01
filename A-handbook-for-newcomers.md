@@ -15,7 +15,8 @@ Note: This page is for developers who want to contribute to the flutter-tizen pr
   - [`lib`](https://github.com/flutter-tizen/flutter-tizen/tree/master/lib) (the main implementation that extends flutter_tools)
   - [`embedding`](https://github.com/flutter-tizen/flutter-tizen/tree/master/embedding) (the Tizen embeddings written in C++ and C#)
 - [flutter-tizen/engine](https://github.com/flutter-tizen/engine) (a Tizen fork of the Flutter engine with minimal modifications)
-  - `shell/platform/tizen` (the Tizen embedder)
+  - [`shell/platform/tizen`](https://github.com/flutter-tizen/engine/tree/HEAD/shell/platform/tizen) (the Tizen embedder)
+  - [Releases](https://github.com/flutter-tizen/engine/releases) (pre-built engine and embedder artifacts)
 - [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) (Flutter plugins implemented by the flutter-tizen team)
 - [flutter-tizen/tizen_interop](https://github.com/flutter-tizen/tizen_interop) (Dart bindings for Tizen C APIs)
 
@@ -37,12 +38,10 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 - [Flutter architectural overview: Platform embedding](https://flutter.dev/docs/resources/architectural-overview#platform-embedding)
 - [Custom Flutter Engine Embedders](https://github.com/flutter/flutter/wiki/Custom-Flutter-Engine-Embedders)
 - [flutter_from_scratch](https://github.com/chinmaygarde/flutter_from_scratch) (a minimal custom embedder for Raspberry Pi)
-- [flutter-embedded-linux](https://github.com/sony/flutter-embedded-linux) (Sony's custom embedder implementation)
 
 ### Building the Tizen embedder
 
 - [Building the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source)
-- [Releases](https://github.com/flutter-tizen/engine/releases) (pre-built engine and embedder artifacts)
 - [The GN build system](https://gn.googlesource.com/gn/+/HEAD/docs)
 
 ### Getting started with plugin development
@@ -64,6 +63,6 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 - **Flutter engine**. See the [Flutter wiki](https://github.com/flutter/flutter/wiki/Glossary).
 - **Embedder**. See the [Flutter wiki](https://github.com/flutter/flutter/wiki/Glossary).
 - **Embedding**. See the [Flutter wiki](https://github.com/flutter/flutter/wiki/Glossary).
-- **flutter_tools**. The `flutter` command line program. The `flutter-tizen` tool is used as an alternative when building Flutter apps for Tizen devices.
+- **flutter_tools**. The `flutter` command line program. The `flutter-tizen` tool can be used as an alternative if you're developing for Tizen devices.
 - **Platform channel**. A messaging system around the engine, framework, apps, and plugins. A message codec is used to serialize Dart or C++ values as binary messages before they are sent over platform channels. Some common codecs and channel types (such as [`BasicMessageChannel`](https://api.flutter.dev/flutter/services/BasicMessageChannel-class.html), [`MethodChannel`](https://api.flutter.dev/flutter/services/MethodChannel-class.html), [`EventChannel`](https://api.flutter.dev/flutter/services/EventChannel-class.html)) are already implemented by the Flutter framework (for Dart) and [cpp_client_wrapper](https://github.com/flutter/engine/tree/master/shell/platform/common/client_wrapper/include/flutter) (for C++).
 - **Dart FFI**. Dart's mechanism of calling C native functions from Dart code. Somewhat similar to .NET's P/Invoke. For details, see [Flutter architectural overview: Foreign Function Interface](https://flutter.dev/docs/resources/architectural-overview#foreign-function-interface).

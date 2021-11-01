@@ -1,12 +1,12 @@
 ## Getting the latest engine build
 
-flutter-tizen engines are typically released every 2-3 weeks in https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download engine artifacts from our CI pipelines as follows.
+Engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download the artifacts from our CI server as follows.
 
 1. Click the check mark (✔️) on a commit in https://github.com/flutter-tizen/engine/commits, click _Details_, and click _View more details on Azure Pipelines_.
 
    ![engine-1](https://user-images.githubusercontent.com/40190588/120059372-298d1b80-c08c-11eb-9d06-8b58dc866d8f.png)
 
-1. Go to the artifacts page (_n published_).
+1. Go to the artifacts page (click _N published_).
 
    ![engine-2](https://user-images.githubusercontent.com/40190588/120059374-2abe4880-c08c-11eb-99c3-ccc13fe44293.png)
 
@@ -14,9 +14,9 @@ flutter-tizen engines are typically released every 2-3 weeks in https://github.c
 
    ![engine-3](https://user-images.githubusercontent.com/40190588/120059376-2b56df00-c08c-11eb-9f91-f3842c687390.png)
 
-1. Unzip `release.zip`, and unzip all `tizen-*.zip` files into the `flutter-tizen/flutter/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
+1. Unzip `release.zip`, and unzip all `tizen-*.zip` files into the `[flutter-tizen]/flutter/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
 
-1. Done. You can now build your app with the `flutter-tizen` command.
+1. Done. You can now build your app with the `flutter-tizen` tool.
 
 Beware that these engine builds are untested/unstable and may have bugs or incompatible API changes.
 
@@ -59,3 +59,29 @@ Beware that these engine builds are untested/unstable and may have bugs or incom
    ```
 
 Note: If you have an issue with signing a TPK and installing onto your Tizen device, see [TPK installation troubleshooting](https://github.com/flutter-tizen/flutter-tizen/wiki/TPK-installation-troubleshooting).
+
+## Debugging the engine with lldb
+
+Note: You need a rooted device or emulator.
+
+1. Download and install the `lldb` RPM package. (Contact [me](https://github.com/swift-kim) if you need help.)
+1. Also install debug symbol packages for system libraries if necessary (e.g. `ecore-core-debuginfo`).
+1. [Build the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) and find unstripped binaries (`so.unstripped`) from the output directory.
+1. Copy the unstripped binaries into the tool's artifacts directory (`[flutter-tizen]/flutter/bin/cache/artifacts/engine`).
+1. Open the sdb shell and attach to a running loader process. For example,<p>
+   ```sh
+   bash-3.2# ps -ef | grep loader
+   owner     9640  2595  0 11:52 ?        00:00:00 /usr/bin/dotnet-loader     0
+   bash-3.2# lldb -p 9640
+   (lldb) process attach --pid 9640
+   Process 9640 stopped
+   (lldb) c
+   Process 9640 resuming
+   (lldb)
+   ```
+1. Load necessary symbol information if you've installed any debug symbol package. For example, if you installed the `ecore-core-debuginfo` package,<p>
+   ```sh
+   (lldb) add-dsym /usr/lib/debug/usr/lib/libecore.so.1.25.0.debug
+   ```
+1. Build and run your app.
+1. Set a breakpoint or send an interrupt signal to pause the app. Use the `bt` command to see the current stack trace. See the [GDB to LLDB command map](https://lldb.llvm.org/use/map.html) for other available commands.

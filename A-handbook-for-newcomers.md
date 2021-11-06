@@ -66,3 +66,38 @@ Tip: Apply [these settings](https://github.com/flutter-tizen/flutter-tizen/wiki/
 - **flutter_tools**. The `flutter` command line program. The `flutter-tizen` tool can be used as an alternative if you're developing for Tizen devices.
 - **Platform channel**. A messaging system around the engine, framework, apps, and plugins. A message codec is used to serialize Dart or C++ values as binary messages before they are sent over platform channels. Some common codecs and channel types (such as [`BasicMessageChannel`](https://api.flutter.dev/flutter/services/BasicMessageChannel-class.html), [`MethodChannel`](https://api.flutter.dev/flutter/services/MethodChannel-class.html), [`EventChannel`](https://api.flutter.dev/flutter/services/EventChannel-class.html)) are already implemented by the Flutter framework (for Dart) and [cpp_client_wrapper](https://github.com/flutter/engine/tree/master/shell/platform/common/client_wrapper/include/flutter) (for C++).
 - **Dart FFI**. Dart's mechanism of calling C native functions from Dart code. Somewhat similar to .NET's P/Invoke. For details, see [Flutter architectural overview: Foreign Function Interface](https://flutter.dev/docs/resources/architectural-overview#foreign-function-interface).
+
+## TPK structure
+
+A typical Flutter app package consists of the following files.
+
+```sh
+tpkroot
+├── bin
+│   ├── Runner.dll                   # The main executable (compiled App.cs)
+│   └── Tizen.Flutter.Embedding.dll  # The embedding assembly (referenced by Runner.dll)
+├── lib
+│   ├── libapp.so                    # AOT compiled Dart code (app + framework)
+│   ├── libflutter_engine.so         # The Flutter engine
+│   ├── libflutter_tizen.so          # The Tizen embedder
+│   └── libflutter_plugins.so        # Compiled native plugins (if any)
+├── res
+│   ├── flutter_assets
+│   │   └── ...                      # Asset files (fonts, images, and etc.)
+│   └── icudtl.dat                   # The ICU data file
+├── shared
+│   └── res
+│       └── ic_launcher.png          # The icon file
+└── tizen-manifest.xml               # The manifest file
+```
+
+The above tree represents a release TPK structure. In case of a debug TPK, the AOT snapshot `libapp.so` is replaced with the following three kernel snapshots (intermediate representation of Dart code which is to be JIT compiled by the Dart VM at runtime).
+
+```sh
+tpkroot
+└── res
+    └── flutter_assets
+        ├── vm_snapshot_data
+        ├── isolate_snapshot_data
+        └── kernel_blob.bin
+```

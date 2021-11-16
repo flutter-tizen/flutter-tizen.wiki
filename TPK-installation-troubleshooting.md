@@ -4,18 +4,21 @@
   ```
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[install_percent] val[27]
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Invalid certificate chain with certificate in signature.:<-3>
+  (or)
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Device is not registered. Register this device first:<-30>
+  (or)
+  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Non trusted certificate is used. Register valid certificate:<-32>
   __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[end] val[fail]
   processing result : Check certificate error [-12] failed
   ```
   - Checklist:
-    - Did you create your own certificate? (Default certificates are only for emulators.)
+    - Do you have your own certificate? (Default certificates are only for emulators.)
     - Is the certificate a Samsung certificate? (Tizen certificates are only for emulators.)
-    - Did you connect a new device after creating a distributor certificate? Did you register the DUID of the device?
+    - Did you connect a new device after creating a certificate profile? Did you register the DUID of the device when creating a distributor certificate?
     - If you are using a headless system like WSL or connected to a remote host using SSH, did you unlock your GNOME keyring properly?
   - Possible solutions:
     - Create a Samsung certificate in Certificate Manager and set it active. You must have **Samsung Certificate Extension** installed to create a Samsung certificate (use Package Manager to install the package).
-    - To add a new device to an existing certificate profile, create a new distributor certificate.
+    - To register a new device to an existing certificate profile, create a new distributor certificate.
       1. Click the Add (+) button in Certificate Manager and choose Samsung certificate.
       1. In step 2 (Certificate Profile), select your existing profile. If you are asked whether you want to remove an existing author certificate, click **No**.
       1. In step 4 (Distributor Certificate), choose **Create a new distributor certificate**. Make sure your device is connected to your PC and its DUID is displayed in the DUID list.
@@ -25,7 +28,7 @@
         1. Install `gnome-keyring` if not installed: `sudo apt install gnome-keyring`
         1. Start a new D-Bus session: `dbus-run-session -- bash`
         1. Create a login keyring with a password: `echo <PASSWORD> | gnome-keyring-daemon --unlock`
-        1. Register a certificate profile:<p>
+        1. Remove any existing certificate profile and create again (only once):<p>
            ```sh
            ~/tizen-studio/tools/ide/bin/tizen security-profiles add \
            -n [profile_name] \

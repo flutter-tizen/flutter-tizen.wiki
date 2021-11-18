@@ -1,24 +1,26 @@
-## Getting the latest engine build
+## Getting the latest engine/embedder
 
-Engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download the artifacts from our CI server as follows.
+Pre-built engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download beta builds from our CI server as follows. Beware that the beta builds are untested and unstable, and may have bugs or incompatible API changes.
 
-1. Click the check mark (✔️) on a commit in https://github.com/flutter-tizen/engine/commits, click _Details_, and click _View more details on Azure Pipelines_.
+1. Find a commit that you want to test from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the check mark (✔️), and click **Details**.
 
    ![engine-1](https://user-images.githubusercontent.com/40190588/120059372-298d1b80-c08c-11eb-9d06-8b58dc866d8f.png)
 
-1. Go to the artifacts page (click _N published_).
+1. Click **View more details on Azure Pipelines** and find a **build ID** from the opened page. For example, the build ID is `676` if the page's URL is like:
 
-   ![engine-2](https://user-images.githubusercontent.com/40190588/120059374-2abe4880-c08c-11eb-99c3-ccc13fe44293.png)
+   ```
+   https://dev.azure.com/flutter-tizen/flutter-tizen/_build/results?buildId=676&view=results
+   ```
 
-1. Download the release artifacts.
+1. Replace `676` with the build ID you found in the previous step from the following command and run.
 
-   ![engine-3](https://user-images.githubusercontent.com/40190588/120059376-2b56df00-c08c-11eb-9f91-f3842c687390.png)
+   ```sh
+   TIZEN_ENGINE_AZURE_BUILD_ID=676 flutter-tizen precache --tizen
+   ```
 
-1. Unzip `release.zip`, and unzip all `tizen-*.zip` files into the `[flutter-tizen]/flutter/bin/cache/artifacts/engine` directory. Existing artifacts in the directory (e.g. `tizen-arm-release`) will be overwritten.
+   The artifacts will be automatically downloaded to the `[flutter-tizen]/flutter/bin/cache/artifacts/engine` directory.
 
-1. Done. You can now build your app with the `flutter-tizen` tool.
-
-Beware that these engine builds are untested/unstable and may have bugs or incompatible API changes.
+1. Done. You can now build your app using the `flutter-tizen run` command.
 
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 

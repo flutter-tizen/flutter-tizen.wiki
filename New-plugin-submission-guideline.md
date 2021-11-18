@@ -7,6 +7,7 @@ Read the following requirements before you submit a new package to [flutter-tize
 - The following files and directories are mandatory:
   - `.gitignore`
   - `CHANGELOG.md`
+  - `example/.gitignore`
   - `example/lib/`
   - `example/pubspec.yaml`
   - `example/README.md`
@@ -17,8 +18,8 @@ Read the following requirements before you submit a new package to [flutter-tize
 - The following directories are optional:
   - `example/integration_test/` (if the package has integration tests)
   - `example/test_driver/` (if a custom driver script is required to run the integration tests)
-  - `lib/` (if the package has Dart implementation)
-  - `tizen/` (if the package has native implementation)
+  - `lib/` (if the package has any Dart implementation)
+  - `tizen/` (if the package has any native implementation)
 - The following files or directories should not be included:
   - `.metadata`
   - `android/` or other platform implementations
@@ -74,6 +75,6 @@ Read the following requirements before you submit a new package to [flutter-tize
 - Perform static analysis (Dart and C++) and resolve any issues. If you're using VS Code, follow [Recommended settings for VS Code](https://github.com/flutter-tizen/flutter-tizen/wiki/Recommended-settings-for-VS-Code#plugin-developer) and install necessary extensions.
 - Run `flutter-tizen pub publish --dry-run` and resolve any issues.
 - Run integration tests on at least one device and make sure all tests pass.
-- Start your PR title with `[plugin_name]`.
+- Start your PR title with `[package_name]`.
 
 If in doubt, contact [@swift-kim](https://github.com/swift-kim) and ask for help.

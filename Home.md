@@ -16,5 +16,6 @@ This wiki contains additional resources that are not listed in the project's [RE
 
 - [A handbook for newcomers](A-handbook-for-newcomers)
 - [Style guide](Style-guide)
+- [New plugin submission guideline](New-plugin-submission-guideline)
 - [Building the engine from source](Building-the-engine-from-source)
 - [Debugging the flutter-tizen tool](Debugging-the-flutter%E2%80%91tizen-tool)

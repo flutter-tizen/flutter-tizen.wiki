@@ -30,7 +30,7 @@ Read the following requirements before you submit a new package to [flutter-tize
 - Fill out both `README.md` and `example/README.md` by referring to other packages' READMEs.
 - If the package has specific device requirements (i.e. depends on a specific device profile or Tizen version), specify all supported devices in README. ([example](https://github.com/flutter-tizen/plugins/tree/master/packages/battery_plus#supported-devices))
 - If one or more privileges are required to use the package, list them all in README. ([example](https://github.com/flutter-tizen/plugins/tree/master/packages/audioplayers#required-privileges))
-- If the above privileges include any privacy-related privilege, document it properly.
+- If any of the privileges is a privacy-related privilege, and it's the developer's responsibility to request a corresponding permission using [`permisson_handler_tizen`](https://github.com/flutter-tizen/plugins/tree/master/packages/permission_handler), document it properly in README.
 - If your package implements an existing platform interface or other plugin's method channel, and not all APIs are implemented by your package or the APIs are subject to change in the future, list all supported APIs in README. ([example](https://github.com/flutter-tizen/plugins/tree/master/packages/audioplayers#supported-apis))
 
 ## pubspec.yaml

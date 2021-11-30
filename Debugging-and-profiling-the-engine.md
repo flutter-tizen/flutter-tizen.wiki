@@ -104,6 +104,8 @@ Note: You need a **rooted device** (such as a [Raspberry Pi](https://github.com/
    AUL_APPID=io.flutter.demo.gallery ./perf record -v -F 5000 -g /opt/usr/globalapps/io.flutter.demo.gallery/bin/runner
    ```
 
+   Note: In case of a .NET application, replace `/opt/usr/.../runner` with `dotnet-launcher --standalone /opt/usr/.../Runner.dll`.
+
 1. Once the app appears on your screen, stop tracing by pressing `Ctrl`+`C`.
 
 1. Convert the raw sampling data (`perf.data`) into a script file.
@@ -122,21 +124,22 @@ Note: You need a **rooted device** (such as a [Raspberry Pi](https://github.com/
 
 The recorded perf data can be opened by [various tools](https://www.markhansen.co.nz/profiler-uis) available online. Among them, the following two are recommended.
 
+1. [**Firefox Profiler**](https://profiler.firefox.com)
+
+   Drag and drop the `perf.script` file into the Firefox Profiler [web UI](https://profiler.firefox.com).
+
+   <img src="https://user-images.githubusercontent.com/40190588/143826206-e02415e1-5281-4a22-9f06-374eb315145c.png" width=600>
+
 1. [**FlameGraph**](https://github.com/brendangregg/FlameGraph)
 
-   Clone the repository and run the following commands to convert `perf.script` into a flame graph (`.svg`).
+   Clone [the repository](https://github.com/brendangregg/FlameGraph) and run the following commands to convert `perf.script` into a `.svg` file which can be opened by your browser.
+
    ```
    cat perf.script | ./stackcollapse-perf.pl > out.perf-folded
    cat out.perf-folded | ./flamegraph.pl > perf-kernel.svg
    ```
 
    <img src="https://user-images.githubusercontent.com/40190588/143825154-4b51a6a4-c9ed-4ef9-a2d0-85317dd67edf.png" width=600>
-
-1. [**Firefox Profiler**](https://profiler.firefox.com/)
-
-   Drag and drop the `perf.script` file into the Firefox Profiler web UI.
-
-   <img src="https://user-images.githubusercontent.com/40190588/143826206-e02415e1-5281-4a22-9f06-374eb315145c.png" width=600>
 
 ## Tracing the engine with DevTools
 

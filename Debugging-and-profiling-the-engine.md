@@ -2,6 +2,8 @@
 
 Note: You need a **rooted device** (such as a wearable emulator) to use lldb.
 
+You can skip step 3 if you don't need to debug the Flutter engine or embedder, but only want to debug the runner or plugins code.
+
 1. Download and install the `lldb` RPM package. For example, if you're using a mobile 6.5 emulator, download `lldb-5.0.x-y.z.i686.rpm` from [the Tizen package repository](https://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686), and run the following commands.
 
    ```sh
@@ -16,9 +18,7 @@ Note: You need a **rooted device** (such as a wearable emulator) to use lldb.
 1. Also install [debug symbol packages](https://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/debug) for system libraries if necessary (e.g. `ecore-core-debuginfo`).
 1. [Build the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) and find unstripped build artifacts (`so.unstripped`) from the output directory. Copy the artifacts into the tool's artifacts directory (`[flutter-tizen]/flutter/bin/cache/artifacts/engine`).
 
-   You can skip this step if you don't want to debug the Flutter engine or embedder, but only want to debug the runner or plugins code.
-
-   Note: You can also enable the **checked mode** by providing the `--unoptimized` option to `gn`, but it will affect performance noticeably.
+   Note: You can also enable the **checked mode** by providing the `--unoptimized` option to `gn`, but it will affect performance noticeably. Use it only if you understand what you're doing.
 
 1. Open the sdb shell and attach lldb to a running loader process. For example,
 
@@ -81,7 +81,7 @@ Note: You need a **rooted device** (such as a [Raspberry Pi](https://github.com/
    sdb push perf /home/owner/perf
    ```
 
-### Collecting trace data
+### Collecting perf data
 
 1. Build your app in release mode with unstripped engine and embedder artifacts (by referring to [Debugging with lldb](#debugging-with-lldb)) and install to your device.
 
@@ -106,7 +106,7 @@ Note: You need a **rooted device** (such as a [Raspberry Pi](https://github.com/
 
 1. Once the app appears on your screen, stop tracing by pressing `Ctrl`+`C`.
 
-1. Convert the raw trace data (`perf.data`) into a script file.
+1. Convert the raw sampling data (`perf.data`) into a script file.
 
    ```sh
    ./perf script > perf.script
@@ -118,12 +118,13 @@ Note: You need a **rooted device** (such as a [Raspberry Pi](https://github.com/
    sdb pull /home/owner/perf.script
    ```
 
-### Visualizing the trace data
+### Visualizing the perf data
 
 The recorded perf data can be opened by [various tools](https://www.markhansen.co.nz/profiler-uis) available online. Among them, the following two are recommended.
 
 1. [**FlameGraph**](https://github.com/brendangregg/FlameGraph)
 
+   Clone the repository and run the following commands to convert `perf.script` into a flame graph (`.svg`).
    ```
    cat perf.script | ./stackcollapse-perf.pl > out.perf-folded
    cat out.perf-folded | ./flamegraph.pl > perf-kernel.svg
@@ -139,9 +140,9 @@ The recorded perf data can be opened by [various tools](https://www.markhansen.c
 
 ## Tracing the engine with DevTools
 
-Source: https://github.com/flutter-tizen/engine/issues/95
-
 You can skip steps 1-2 and 6-7 if you don't need native stack traces but only want to trace events from Dart code (framework).
+
+**Caution**: The following method doesn't work as of Flutter 2.5.3. Native symbols will not be resolved even though you apply the following or any other method suggested in https://github.com/flutter-tizen/engine/issues/95.
 
 1. [Build the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) in **profile mode**. Before running the build, make sure to enable the `enable_profiling` flag by applying [**this patch**](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
 
@@ -165,4 +166,4 @@ You can skip steps 1-2 and 6-7 if you don't need native stack traces but only wa
 
 1. Check if native symbols are displayed correctly in the CPU Flame Chart.
 
-1. You can also use **CPU Profiler** to profile the app only for a specific duration. See [Flutter Docs: CPU Profiler view](https://docs.flutter.dev/development/tools/devtools/cpu-profiler) for details.
+1. You can also use the **CPU Profiler** tab if you want to profile the app only for a specific duration. See [Flutter Docs: CPU Profiler view](https://docs.flutter.dev/development/tools/devtools/cpu-profiler) for details.

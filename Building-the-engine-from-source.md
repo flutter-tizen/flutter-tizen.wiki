@@ -241,16 +241,16 @@ Prerequisite: [EFL built from source](https://www.enlightenment.org/docs/distros
 # Revert the change you made to build/config/compiler/BUILD.gn in the above.
 git stash -- build/config/compiler/BUILD.gn
 
-# Build the engine for the current host (Linux x64) in release mode.
+# Build the engine for the current host (Linux x64) in debug mode.
 flutter/tools/gn \
 --no-goma \
---runtime-mode release \
+--runtime-mode debug \
 --enable-fontconfig \
 --build-tizen-shell
-ninja -C out/host_release
+ninja -C out/host_debug
 
-# Run the output executable file with the following options.
-out/host_release/flutter_tizen_shell --width=600 --height=800 --tpkroot=APP_PATH
+# Run the output executable with the following options.
+out/host_debug/flutter_tizen_shell --width=600 --height=800 --tpkroot=APP_PATH
 ```
 
 - The `APP_PATH` directory must contain `res/flutter_assets` and `res/icudtl.dat`.

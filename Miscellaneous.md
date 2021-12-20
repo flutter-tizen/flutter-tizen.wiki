@@ -1,32 +1,44 @@
 ## Getting the latest engine/embedder
 
-Pre-built engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download beta builds from our CI server as follows. Beware that the beta builds are untested and unstable, and may have bugs or incompatible API changes.
+Pre-built engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download the corresponding beta build from the CI as follows. Beware that beta builds are untested and unstable, and may have bugs or incompatible API changes.
 
-1. Find a commit that you want to test from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the check mark (✔️), and click **Details**.
+1. Download and install [GitHub CLI](https://cli.github.com/manual/installation) if it's not installed. After installing, make sure to log in by using `gh auth login`.
 
-   ![engine-1](https://user-images.githubusercontent.com/40190588/120059372-298d1b80-c08c-11eb-9d06-8b58dc866d8f.png)
+1. Find your target commit from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the check mark (✔️), and click **Details**.
 
-1. Click **View more details on Azure Pipelines** and find a **build ID** from the opened page. For example, the build ID is `676` if the page's URL is like:
+   ![](https://user-images.githubusercontent.com/40190588/146716997-01346710-a202-4ed4-b08d-1f5c03f25cb3.png)
+
+1. Find the **Run ID** from the **URL** of the **Summary** page.
+
+   ![](https://user-images.githubusercontent.com/40190588/146716790-d060e4c9-0602-4eec-8d70-5439d22048d5.png)
+
+   For example, if the URL is as follows, the Run ID is `1590418014`.
 
    ```
-   https://dev.azure.com/flutter-tizen/flutter-tizen/_build/results?buildId=676&view=results
+   https://github.com/flutter-tizen/engine/actions/runs/1590418014
    ```
 
-1. Replace `676` with the build ID you found in the previous step from the following command and run.
+1. Run the following command(s) to download necessary artifacts from GitHub. Replace `[RUN_ID]` with the Run ID you found in the previous step.
 
    ```sh
-   TIZEN_ENGINE_AZURE_BUILD_ID=676 flutter-tizen precache --tizen
+   # Linux/macOS (Bash/Zsh)
+   TIZEN_ENGINE_GITHUB_RUN_ID=[RUN_ID] flutter-tizen precache --tizen
+
+   # Windows (PowerShell)
+   $env:TIZEN_ENGINE_GITHUB_RUN_ID = [RUN_ID]
+   flutter-tizen precache --tizen
+   $env:TIZEN_ENGINE_GITHUB_RUN_ID = ''
    ```
 
-   The artifacts will be automatically downloaded to the `[flutter-tizen]/flutter/bin/cache/artifacts/engine` directory.
+   The artifacts will be downloaded to the `flutter-tizen/flutter/bin/cache/artifacts/engine` directory.
 
-1. Done. You can now build your app using the `flutter-tizen run` command.
+1. Done. You can now build your app with the `flutter-tizen run` command.
 
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 
-**Note:** Use **WSL1** if you want to use Tizen emulators or your Tizen devices are connected via USB, since **WSL2** doesn't support USB pass-through.
+Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connected via USB, since WSL2 doesn't support USB pass-through.
 
-1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. If you plan to test Flutter apps on Tizen emulators, you may also install emulator packages using _Package Manager_.
+1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. Also install emulator packages using _Package Manager_ if you need.
 
 1. (Linux) Install Tizen Studio using the CLI installer. On Ubuntu 20.04, for example:
 
@@ -36,9 +48,9 @@ Pre-built engine and embedder artifacts are typically released every 2-5 weeks o
    sudo apt install wget pciutils zip libncurses5 python libpython2.7
 
    # Download and install Tizen Studio.
-   wget http://download.tizen.org/sdk/Installer/tizen-studio_4.1/web-cli_Tizen_Studio_4.1_ubuntu-64.bin
-   chmod a+x web-cli_Tizen_Studio_4.1_ubuntu-64.bin
-   ./web-cli_Tizen_Studio_4.1_ubuntu-64.bin --accept-license
+   wget http://download.tizen.org/sdk/Installer/tizen-studio_4.5/web-cli_Tizen_Studio_4.5_ubuntu-64.bin
+   chmod a+x web-cli_Tizen_Studio_4.5_ubuntu-64.bin
+   ./web-cli_Tizen_Studio_4.5_ubuntu-64.bin --accept-license
 
    # Install required packages using package-manager-cli.
    ~/tizen-studio/package-manager/package-manager-cli.bin install --accept-license \

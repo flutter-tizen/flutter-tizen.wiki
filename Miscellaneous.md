@@ -2,9 +2,9 @@
 
 Pre-built engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download the corresponding beta build from the CI as follows. Beware that beta builds are untested and unstable, and may have bugs or incompatible API changes.
 
-1. Download and install [GitHub CLI](https://cli.github.com/manual/installation) if it's not installed. After installing, make sure to log in by using `gh auth login`.
+1. Download and install [GitHub CLI](https://cli.github.com/manual/installation) if it's not installed. After installing, make sure to log in by typing `gh auth login`.
 
-1. Find your target commit from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the check mark (✔️), and click **Details**.
+1. Find your target commit from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the green check mark (✔️) on it, and click **Details**.
 
    ![](https://user-images.githubusercontent.com/40190588/146716997-01346710-a202-4ed4-b08d-1f5c03f25cb3.png)
 
@@ -18,15 +18,15 @@ Pre-built engine and embedder artifacts are typically released every 2-5 weeks o
    https://github.com/flutter-tizen/engine/actions/runs/1590418014
    ```
 
-1. Run the following command(s) to download necessary artifacts from GitHub. Replace `[RUN_ID]` with the Run ID you found in the previous step.
+1. Run the following command(s) to download build artifacts. Replace `[RUN_ID]` with the Run ID you found in the previous step.
 
    ```sh
    # Linux/macOS (Bash/Zsh)
-   TIZEN_ENGINE_GITHUB_RUN_ID=[RUN_ID] flutter-tizen precache --tizen
+   TIZEN_ENGINE_GITHUB_RUN_ID=[RUN_ID] flutter-tizen precache --tizen --force
 
    # Windows (PowerShell)
    $env:TIZEN_ENGINE_GITHUB_RUN_ID = [RUN_ID]
-   flutter-tizen precache --tizen
+   flutter-tizen precache --tizen --force
    $env:TIZEN_ENGINE_GITHUB_RUN_ID = ''
    ```
 

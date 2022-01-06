@@ -1,28 +1,28 @@
 Your app may contain some native (C/C++) source code if the app language is C++ or it depends on one or more native plugins. A source-level debugger like GDB/LLDB can be used to debug your native code, e.g. by setting breakpoints and examining variables.
 
-#### See also
+**See also**
 
 - [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (for app developers)
 - [Debugging and profiling the engine](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-and-profiling-the-engine) (for contributors)
 
 ## Support status
 
-### Device type
+**Device type**
 
-| Type | GDB | LLDB | Remarks |
+| | GDB | LLDB | Remarks |
 |:-:|:-:|:-:|-|
 | **TV device** | ❌ | ❌ | Except development boards |
 | **Non-TV device (normal)** | ✔️ | ❌ |
 | **Non-TV device (rooted)** | ✔️ | ✔️ | Including Tizen emulators |
 
-### App language
+**App language**
 
-| Language | GDB | LLDB |
+| | GDB | LLDB |
 |:-:|:-:|:-:|
 | **C++ (native app)** | ✔️ | ✔️ |
 | **C# (.NET app)** | ❌ | ✔️ |
 
-Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you can (temporarily) switch the language to achieve debugging support for plugins.
+Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you can (temporarily) switch the language to gain debugging support for plugins.
 
 ```sh
 # Go to your app project directory.
@@ -53,7 +53,7 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
 1. Once the app launches, press the `D` key to detach from the app (or open a new console window).
 
-1. Run the `flutter-tizen debug-native` command in the app project directory.
+1. Run `flutter-tizen debug-native` in the app project directory.
 
    ```sh
    $ flutter-tizen debug-native

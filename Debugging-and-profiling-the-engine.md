@@ -1,48 +1,68 @@
-## Debugging with lldb
+## Remote debugging with GDB and gdbserver
 
-Note: You need a **rooted device** (such as a wearable emulator) to use lldb.
+The overall workflow is as described in [Remote debugging with GDB and gdbserver](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-app's-native-code#remote-debugging-with-gdb-and-gdbserver). The only difference is that you have to manually build your engine and embedder from source.
 
-You can skip step 3 if you don't need to debug the Flutter engine or embedder, but only want to debug the runner or plugins code.
+1. [Build the engine and embedder from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) (in either debug or release mode). Before running the build, modify the `build/config/compiler/BUILD.gn` file as follows to embed rich [debug information](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html) (`g2`) in the output binaries.
 
-1. Download and install the `lldb` RPM package. For example, if you're using a mobile 6.5 emulator, download `lldb-5.0.x-y.z.i686.rpm` from [the Tizen package repository](https://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686), and run the following commands.
+   ```patch
+   @@ -907,6 +903,6 @@ config("minimal_symbols") {
+  
+    config("no_symbols") {
+      if (!is_win) {
+   -    cflags = [ "-g0" ]
+   +    cflags = [ "-g2" ]
+      }
+    }
+   ```
+
+1. Once the build is done, copy **stripped** build artifacts into flutter-tizen's cached artifacts directory (`flutter-tizen/flutter/bin/cache/artifacts/engine`). You will also find **unstripped** binary files (`so.unstripped`) from the output directory. Those files will be used later.
+
+1. Build and run your app. Then, [start remote debugging via gdbserver](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-app's-native-code#remote-debugging-with-gdb-and-gdbserver).
+
+1. Once GDB is connected to the gdbserver, find the base addresses of the engine and embedder using `info share`. In the following example, the addresses are `0xb53ee540` and `0xb74d7030`.
+
+   ```sh
+   (gdb) info share
+   0xb53ee540  0xb5fe6719  Yes (*)     target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_engine.so
+   0xb74d7030  0xb7537b79  Yes (*)     target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_tizen_mobile.so
+   ```
+
+1. Use the addresses to read symbol information from unstripped binaries in the host file system.
+
+   ```sh
+   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_engine.debug 0xb53ee540
+   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_tizen_mobile.debug 0xb74d7030
+   ```
+
+   Note: If you're connecting from VS Code, you can run GDB commands through the [VS Code debug console](https://code.visualstudio.com/docs/cpp/cpp-debug#_gdb-lldb-and-lldbmi-commands-gdblldb) (`-exec info share`, `-exec add-symbol-file`).
+
+## Debugging with LLDB
+
+Note: LLDB can be installed on **rooted** devices (such as a mobile emulator) only.
+
+1. Download and install LLDB by referring to [Debugging with LLDB](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-app's-native-code#debugging-with-lldb).
+
+1. Also install debug packages for system libraries (e.g. `ecore-core-debuginfo`) as necessary.
+
+1. [Build the engine and embedder from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) and copy **unstripped** build artifacts (`so.unstripped`) into flutter-tizen's cached artifacts directory (`flutter-tizen/flutter/bin/cache/artifacts/engine`).
+
+   Note: If you want to include extra debug information in the artifacts, see step 1 in the [previous section](#remote-debugging-with-gdb-and-gdbserver). Make sure your device has enough disk space.
+
+1. Build and run your app.
+
+1. Attach LLDB to the running app.
 
    ```sh
    $ sdb root on
-   $ sdb push [.rpm] /tmp
    $ sdb shell
-   bash-3.2# mount -o remount,rw /
-   bash-3.2# rpm -Uvh --force /tmp/[.rpm]
-   bash-3.2# rm /tmp/[.rpm]
+   bash-3.2# lldb -p [PID]
    ```
 
-1. Also install [debug symbol packages](https://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/debug) for system libraries if necessary (e.g. `ecore-core-debuginfo`).
-1. [Build the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) and find unstripped build artifacts (`so.unstripped`) from the output directory. Copy the artifacts into the tool's artifacts directory (`[flutter-tizen]/flutter/bin/cache/artifacts/engine`).
-
-   Note: You can also enable the **checked mode** by providing the `--unoptimized` option to `gn`, but it will affect performance noticeably. Use it only if you understand what you're doing.
-
-1. Open the sdb shell and attach lldb to a running loader process. For example,
-
-   ```sh
-   bash-3.2# ps -ef | grep loader
-   owner     9640  2595  0 11:52 ?        00:00:00 /usr/bin/dotnet-loader     0
-   bash-3.2# lldb -p 9640
-   (lldb) process attach --pid 9640
-   Process 9640 stopped
-   (lldb) c
-   Process 9640 resuming
-   (lldb)
-   ```
-
-   You can also attach to an app process if the app is already running.
-
-1. Load symbol data if you installed any debug symbol package in step 2. For example, if you installed the `ecore-core-debuginfo` package, run
+1. Load symbol data if you installed any debug package in step 2. For example, if you installed the `ecore-core-debuginfo` package, run
 
    ```sh
    (lldb) add-dsym /usr/lib/debug/usr/lib/libecore.so.1.25.0.debug
    ```
-
-1. Build and run your app.
-1. Let your app crash or pause the app by setting a breakpoint according to your debugging scenario. Use the `bt` command to see the current stack trace. See the [GDB to LLDB command map](https://lldb.llvm.org/use/map.html) for more available commands.
 
 ## Profiling app startup with Linux perf
 
@@ -143,13 +163,15 @@ The recorded perf data can be opened by [various tools](https://www.markhansen.c
 
 ## Tracing the engine with DevTools
 
+Caution: This method is outdated as of Flutter 2.5. Native symbols will not be resolved correctly even if you apply the following or any other methods suggested in https://github.com/flutter-tizen/engine/issues/95.
+
 You can skip steps 1-2 and 6-7 if you don't need native stack traces but only want to trace events from Dart code (framework).
 
-**Caution**: The following method doesn't work as of Flutter 2.5.3. Native symbols will not be resolved even though you apply the following or any other method suggested in https://github.com/flutter-tizen/engine/issues/95.
+<details>
 
 1. [Build the engine from source](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) in **profile mode**. Before running the build, make sure to enable the `enable_profiling` flag by applying [**this patch**](https://github.com/flutter-tizen/engine/commit/1c0b087169790d30c0bdde1e62f8effb852fbbd5).
 
-1. Once the build is done, find unstripped build artifacts (`so.unstripped`) from the output directory, and copy them to the tool's artifacts directory (`[flutter-tizen]/flutter/bin/cache/artifacts/engine`).
+1. Once the build is done, find unstripped build artifacts (`so.unstripped`) from the output directory, and copy them to flutter-tizen's cached artifacts directory (`flutter-tizen/flutter/bin/cache/artifacts/engine`).
 
 1. Build and run your app in profile mode.
 
@@ -170,3 +192,5 @@ You can skip steps 1-2 and 6-7 if you don't need native stack traces but only wa
 1. Check if native symbols are displayed correctly in the CPU Flame Chart.
 
 1. You can also use the **CPU Profiler** tab if you want to profile the app only for a specific duration. See [Flutter Docs: CPU Profiler view](https://docs.flutter.dev/development/tools/devtools/cpu-profiler) for details.
+
+</details>

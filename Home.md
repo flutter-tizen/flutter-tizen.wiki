@@ -1,10 +1,6 @@
-This wiki contains additional resources that are not listed in the project's [**README.md**](https://github.com/flutter-tizen/flutter-tizen#docs).
+Welcome to the flutter-tizen wiki!
 
-### App development
-
-- [TPK installation troubleshooting](TPK-installation-troubleshooting)
-- [Application types](Application-types)
-- [Watch app development](Watch-app-development)
+Please read the project's [**README.md**](https://github.com/flutter-tizen/flutter-tizen#docs) first if you're new to this project. This wiki contains advanced resources that are not listed in the README file.
 
 ### General
 
@@ -13,11 +9,21 @@ This wiki contains additional resources that are not listed in the project's [**
 - [Recommended settings for VS Code](Recommended-settings-for-VS-Code)
 - [Miscellaneous](Miscellaneous)
 
+### App development
+
+- [TPK installation troubleshooting](TPK-installation-troubleshooting)
+- [Application types](Application-types)
+- [Watch app development](Watch-app-development)
+
 ### For contributors
 
 - [A handbook for newcomers](A-handbook-for-newcomers)
+- [Building the engine from source](Building-the-engine-from-source)
 - [Style guide](Style-guide)
 - [New plugin submission guideline](New-plugin-submission-guideline)
-- [Building the engine from source](Building-the-engine-from-source)
+
+### Debugging
+
+- [Debugging app's native code](Debugging-app's-native-code)
 - [Debugging and profiling the engine](Debugging-and-profiling-the-engine)
 - [Debugging the flutter-tizen tool](Debugging-the-flutter%E2%80%91tizen-tool)

@@ -2,8 +2,8 @@ Your app may contain some native (C/C++) source code if the app language is C++ 
 
 **See also**
 
-- [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (for app developers)
-- [Debugging and profiling the engine](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-and-profiling-the-engine) (for contributors)
+- [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (Dart debugging)
+- [Debugging and profiling the engine](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-and-profiling-the-engine) (for engine and embedder developers)
 
 ## Support status
 
@@ -22,7 +22,7 @@ Your app may contain some native (C/C++) source code if the app language is C++ 
 | **C++ (native app)** | ✔️ | ✔️ |
 | **C# (.NET app)** | ❌ | ✔️ |
 
-Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you can (temporarily) switch the language to gain debugging support for plugins.
+Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you may (temporarily) switch the language to C++ to enable GDB support:
 
 ```sh
 # Go to your app project directory.
@@ -107,7 +107,7 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
 
 ### Troubleshooting
 
-- **Connection reset by peer**
+- **Connection reset by peer / Remote connection closed**
 
   ```sh
   Remote debugging using :29991
@@ -115,8 +115,14 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
   No loaded shared libraries match the pattern `/opt/usr/globalapps'.
   (gdb)
   ```
+  ```sh
+  Remote debugging using :13288
+  Remote connection closed
+  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
+  (gdb)
+  ```
 
-  gdbserver failed to attach to the app. Restarting the app (`flutter-tizen run` or `app_launcher -e`) will fix the problem.
+  gdbserver failed to attach to the app. Restarting the app may fix the problem (close the running app and run `flutter-tizen run` or `app_launcher -e`).
 
 - **No loaded shared libraries match the pattern**
 
@@ -133,7 +139,7 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
   (gdb)
   ```
 
-  The app has been launched from a loader process. Restarting the app (`flutter-tizen run` or `app_launcher -e`) will fix the problem.
+  The app has been launched from a loader process. Restarting the app will fix the problem.
 
 - **remote failure reply**
 
@@ -141,15 +147,29 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
   Remote debugging using :29991
   warning: Remote failure reply: E01
   Could not read registers; remote failure reply 'E01'
+  (gdb)
   ```
 
   Rebooting the device will fix the problem.
+
+- **received signal SIGABRT, Aborted**
+
+  ```sh
+  Continuing.
+
+  Thread 13 received signal SIGABRT, Aborted.
+  [Switching to Thread 8777.8792]
+  0xf70c7e98 in ?? () from target:/lib/libc.so.6
+  (gdb)
+  ```
+
+  Restarting the app may fix the problem. If the problem persists, open an issue in this repository.
 
 ## Debugging with LLDB
 
 Note: LLDB can be installed on **rooted** devices (such as a mobile emulator) only.
 
-1. Download `lldb` RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/tizen). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](http://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686).
+1. Download the LLDB RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/tizen). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](http://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686).
 
 1. Install the downloaded package to the device.
 

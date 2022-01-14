@@ -76,7 +76,7 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
    If successful, you will see a message that says **gdbserver** is listening for a debug connection. You can start GDB either from the command line (for CLI debugging) or by using VS Code's built-in debugger (for GUI debugging) to connect to the gdbserver.
 
-### Connecting from the command line
+### a. Connecting from the command line
 
 Entering the `r` command will open a GDB client in the same window. Once a debug session starts, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
 
@@ -89,30 +89,30 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
 (gdb)
 ```
 
-### Connecting from VS Code
+### b. Connecting from VS Code
 
 1. Enter the `p` command to display a recommended VS Code debug configuration. For example,
 
    ```json
    {
-      "version": "0.2.0",
-      "configurations": [
-         {
+       "version": "0.2.0",
+       "configurations": [
+           {
                "name": "flutter-tizen: gdb",
                "request": "launch",
                "type": "cppdbg",
                "externalConsole": false,
                "MIMode": "gdb",
                "symbolLoadInfo": {
-                  "loadAll": false,
-                  "exceptionList": "libflutter*.so"
+                   "loadAll": false,
+                   "exceptionList": "libflutter*.so"
                },
                "cwd": "path_to_app",
                "program": "path_to_runner",
                "miDebuggerPath": "path_to_gdb",
                "miDebuggerServerAddress": "debug_uri"
-         }
-      ]
+           }
+       ]
    }
    ```
 
@@ -140,7 +140,7 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
   Attached; pid = 7924
   ```
 
-  Another app is being debugged on the same device. Stop all running apps and launch (`app_launcher -e`) the target app again.
+  Maybe another app is being debugged on the same device. Stop all running apps (you can check with `app_launcher -S`) and launch the target app (`app_launcher -e`) again.
 
 - **No loaded shared libraries match the pattern**
 

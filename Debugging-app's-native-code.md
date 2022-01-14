@@ -22,13 +22,10 @@ Your app may contain some native (C/C++) source code if the app language is C++ 
 | **C++ (native app)** | ✔️ | ✔️ |
 | **C# (.NET app)** | ❌ | ✔️ |
 
-Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you may (temporarily) switch the language to C++ to enable GDB support:
+Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you may (temporarily) switch the language to **C++** as follows to enable GDB support:
 
 ```sh
-# Go to your app project directory.
-$ cd my_app
-
-# Back up the "tizen" directory.
+# Go to the app project directory and back up the "tizen" directory.
 $ mv tizen tizen_csharp
 
 # Create the project again.
@@ -41,9 +38,19 @@ $ flutter-tizen create --tizen-language cpp .
 
 Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
-1. Start an app that you want to debug using the `flutter-tizen run` command (in debug mode).
+1. Build an app that you want to debug in debug mode and install to your device.
 
-   Note: You can debug an already running app **only if** it has been launched without a loader process. To launch an app without a loader process, use `app_launcher -e [APP_ID]` or set the `direct-launch` metadata value to `yes` in your `tizen-manifest.xml`:
+1. Start the app without loader process using the `app_launcher -e` command.
+
+   ```sh
+   # Stop if already running.
+   $ sdb shell app_launcher -k [APP_ID]
+
+   # Start the app.
+   $ sdb shell app_launcher -e [APP_ID]
+   ```
+
+   Note: You can debug an already running app **only if** it has been launched without loader process. To always launch the app without loader process, set the `direct-launch` metadata value to `yes` in your `tizen-manifest.xml`:
 
    ```xml
    <metadata key="http://tizen.org/metadata/direct-launch" value="yes"/>
@@ -51,78 +58,79 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
    Do not include this metadata when you create a release build of your app as it affects the app's startup performance.
 
-1. Once the app launches, press the `D` key to detach from the app (or open a new console window).
-
-1. Run `flutter-tizen debug-native` in the app project directory.
+1. Go to the app project directory and run `flutter-tizen-gdb`.
 
    ```sh
-   $ flutter-tizen debug-native
-   gdbserver is listening for a debug connection on port 34483.
+   $ flutter-tizen-gdb
+   gdbserver is listening for debug connection on port 37375.
 
-   Keep this program running until your debug session is closed.
+   Available commands:
 
-   GDB launch command:
-   ...
-
-   Using the VS Code debugger:
-   ...
+   r Run GDB client
+   p Print launch.json configuration
+   v Open this project in VS Code
+   q Quit
    ```
+
+   Note: Python 3.6 or above is required to run `flutter-tizen-gdb`. If you are on Windows, you can use the `python3` command to run the script (`flutter-tizen/bin/flutter-tizen-gdb`) directly.
 
    If successful, you will see a message that says **gdbserver** is listening for a debug connection. You can start GDB either from the command line (for CLI debugging) or by using VS Code's built-in debugger (for GUI debugging) to connect to the gdbserver.
 
 ### Connecting from the command line
 
-Open another console window and enter the provided GDB launch command.
+Entering the `r` command will open a GDB client in the same window. Once a debug session starts, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
 
 ```sh
-$ /path/to/gdb /path/to/runner [options] -ex "target remote :[port]"
-GNU gdb (GDB) 8.3.1
-Copyright (C) 2019 Free Software Foundation, Inc.
+Enter a command: r
 ...
-Remote debugging using :46309
 Reading /lib/ld-linux.so.3 from remote target...
-Reading /lib/ld-2.24.so.debug from remote target...
-...
-0xb77a8a49 in __kernel_vsyscall ()
-Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_tizen_mobile.so...
+0xf7435038 in ?? () from target:/lib/libc.so.6
 Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_plugins.so...
 (gdb)
 ```
 
-Once a debug session starts and the debugger is connected to the remote gdbserver, you can start debugging by typing any GDB command (such as `bt` and `break`) in the debugger console.
-
 ### Connecting from VS Code
 
-1. Launch VS Code and install the [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension if it's not installed.
+1. Enter the `p` command to display a recommended VS Code debug configuration. For example,
 
-1. Open your app project folder (or add to the workspace).
+   ```json
+   {
+      "version": "0.2.0",
+      "configurations": [
+         {
+               "name": "flutter-tizen: gdb",
+               "request": "launch",
+               "type": "cppdbg",
+               "externalConsole": false,
+               "MIMode": "gdb",
+               "symbolLoadInfo": {
+                  "loadAll": false,
+                  "exceptionList": "libflutter*.so"
+               },
+               "cwd": "path_to_app",
+               "program": "path_to_runner",
+               "miDebuggerPath": "path_to_gdb",
+               "miDebuggerServerAddress": "debug_uri"
+         }
+      ]
+   }
+   ```
 
-1. Click the **Run and Debug** icon in the left menu bar, and make sure **flutter-tizen: gdb** is selected as an active debug configuration.
+1. Launch **VS Code** and install the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension if it's not installed.
+
+1. Open the app project folder (or add to the workspace).
+
+1. Click the **Run and Debug** icon in the left menu bar, and click **create a launch.json file** to create a `launch.json` file for your project. Click the ⚙️ button if the file already exists.
+
+1. Replace the content of the file with the debug configuration you obtained in the above.
+
+1. Make sure **flutter-tizen: gdb** is now selected as an active debug configuration.
 
    ![Debug configuration](https://user-images.githubusercontent.com/40190588/147911816-579a8f29-38d9-4dce-970d-31c051396141.png)
 
-   Note: If you can't find **flutter-tizen: gdb** in the configuration list, it is likely that gdbserver hasn't launched successfully, or the folder you opened in VS Code is not an app project folder.
-
-1. Click the Run (▷) button or press `F5` to start debugging. Once a debug session starts, the **Debug toolbar** will appear on the top of the editor. (It might take a while for the debugger to connect to the remote gdbserver according to your connection bandwidth.)
+1. Click the Run (▷) button or press `F5` to start debugging. Once a debug session starts, the **Debug toolbar** will appear on the top of the editor. (It might take a while for the debugger to connect to the remote gdbserver according to your connection speed.)
 
 ### Troubleshooting
-
-- **Connection reset by peer / Remote connection closed**
-
-  ```sh
-  Remote debugging using :29991
-  Remote communication error.  Target disconnected.: Connection reset by peer.
-  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
-  (gdb)
-  ```
-  ```sh
-  Remote debugging using :13288
-  Remote connection closed
-  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
-  (gdb)
-  ```
-
-  gdbserver failed to attach to the app. Restarting the app may fix the problem (close the running app and run `flutter-tizen run` or `app_launcher -e`).
 
 - **No loaded shared libraries match the pattern**
 
@@ -133,26 +141,50 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
   Reading /lib/ld-linux.so.3 from remote target...
   0xf69dc038 in ?? ()
   No loaded shared libraries match the pattern `/opt/usr/globalapps'.
-  (gdb) info shared
+  (gdb) info share
   From        To          Syms Read   Shared Object Library
   0xf7341840  0xf735c990  No          target:/lib/ld-linux.so.3
   (gdb)
   ```
 
-  The app has been launched from a loader process. Restarting the app will fix the problem.
+  The app has been launched from a loader process. Restarting the app (`app_launcher -e`) will fix the problem.
 
-- **remote failure reply**
+- **Connection reset by peer (or Remote connection closed)**
 
   ```sh
   Remote debugging using :29991
-  warning: Remote failure reply: E01
-  Could not read registers; remote failure reply 'E01'
+  Remote communication error.  Target disconnected.: Connection reset by peer.
+  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
   (gdb)
   ```
 
-  Rebooting the device will fix the problem.
+  gdbserver failed to attach to the app. Restarting the app (`app_launcher -e`) may fix the problem.
 
-- **received signal SIGABRT, Aborted**
+- **Cannot insert breakpoint (or ERROR: Command aborted in VS Code Debug Console)**
+
+  ```sh
+  (gdb) b OnResume
+  Breakpoint 1 at 0x4820: file flutter_app.cc, line 57.
+  (gdb) c
+  Continuing.
+  Warning:
+  Cannot insert breakpoint 1.
+  Cannot access memory at address 0x4820
+
+  Command aborted.
+  (gdb)
+  ```
+  ```sh
+  ...
+  Loaded 'target:/usr/lib/driver/libGLESv1_CM.so'. Cannot find or open the symbol file.
+  Loaded 'target:/usr/lib/driver/libGLESv2.so'. Cannot find or open the symbol file.
+  ERROR: Command aborted. See the output window for additional details.
+  Execute debugger commands using "-exec <command>", ...
+  ```
+
+  The runner's ELF format doesn't match the debugger's target system type. Build and install the app again.
+
+- **received signal SIGABRT (or SIGSEGV)**
 
   ```sh
   Continuing.
@@ -163,11 +195,11 @@ Once a debug session starts and the debugger is connected to the remote gdbserve
   (gdb)
   ```
 
-  Restarting the app may fix the problem. If the problem persists, open an issue in this repository.
+  Restarting the app may fix the problem. If the problem persists, please open an issue in this repository.
 
 ## Debugging with LLDB
 
-Note: LLDB can be installed on **rooted** devices (such as a mobile emulator) only.
+Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
 
 1. Download the LLDB RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/tizen). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](http://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686).
 

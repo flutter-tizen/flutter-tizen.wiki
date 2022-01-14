@@ -132,6 +132,16 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
 
 ### Troubleshooting
 
+- **No response after attach**
+
+  ```sh
+  $ flutter-tizen-gdb
+  pkg api_version: 4.0
+  Attached; pid = 7924
+  ```
+
+  Another app is being debugged on the same device. Stop all running apps and launch (`app_launcher -e`) the target app again.
+
 - **No loaded shared libraries match the pattern**
 
   ```sh

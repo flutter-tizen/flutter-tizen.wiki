@@ -36,11 +36,11 @@ The overall workflow is as described in [Remote debugging with GDB and gdbserver
 
    Note: If you're connecting from VS Code, you can run GDB commands through the [VS Code Debug Console](https://code.visualstudio.com/docs/cpp/cpp-debug#_gdb-lldb-and-lldbmi-commands-gdblldb) (`-exec info share`, `-exec add-symbol-file`).
 
-## Debugging with LLDB
+## Local debugging with LLDB
 
 Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
 
-1. Download and install LLDB by referring to [Debugging with LLDB](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-app's-native-code#debugging-with-lldb).
+1. Download and install LLDB (or GDB) by referring to [Installation](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-app's-native-code#installation).
 
 1. Also install debug packages for system libraries (e.g. `ecore-core-debuginfo`) as necessary.
 

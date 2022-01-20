@@ -40,7 +40,7 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
 1. Build an app that you want to debug in debug mode and install to your device.
 
-1. Start the app without loader process using the `app_launcher -e` command.
+1. Start the app without loader process using the `app_launcher -e` (or `flutter-tizen run`) command.
 
    ```sh
    # Stop if already running.
@@ -78,20 +78,25 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
 ### a. Connecting from the command line
 
-Entering the `r` command will open a GDB client in the same window. Once a debug session starts, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
+Entering the `r` command will open a GDB client process in the same window. Once a debug session starts, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
 
 ```sh
 Enter a command: r
 ...
 Reading /lib/ld-linux.so.3 from remote target...
 0xf7435038 in ?? () from target:/lib/libc.so.6
+Reading symbols from target:/lib/libc.so.6...
+Reading /lib/libc-2.24.so.debug from remote target...
+...
 Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_plugins.so...
+Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_engine.so...
+(No debugging symbols found in target:/opt/usr/globalapps/com.example.my_app/bin/../lib/libflutter_engine.so)
 (gdb)
 ```
 
 ### b. Connecting from VS Code
 
-1. Enter the `p` command to display a recommended VS Code debug configuration. For example,
+1. Enter the `p` command to display a recommended VS Code debug configuration that looks like:
 
    ```json
    {
@@ -105,12 +110,12 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
                "MIMode": "gdb",
                "symbolLoadInfo": {
                    "loadAll": false,
-                   "exceptionList": "libflutter*.so"
+                   "exceptionList": "libc.so;libflutter*"
                },
                "cwd": "path_to_app",
                "program": "path_to_runner",
                "miDebuggerPath": "path_to_gdb",
-               "miDebuggerServerAddress": "debug_uri"
+               "miDebuggerServerAddress": ":debug_port"
            }
        ]
    }
@@ -150,7 +155,8 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
   warning: File transfers from remote targets can be slow. Use "set sysroot" to access files locally instead.
   Reading /lib/ld-linux.so.3 from remote target...
   0xf69dc038 in ?? ()
-  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
+  No loaded shared libraries match the pattern `libc.so'.
+  No loaded shared libraries match the pattern `libflutter*'.
   (gdb) info share
   From        To          Syms Read   Shared Object Library
   0xf7341840  0xf735c990  No          target:/lib/ld-linux.so.3
@@ -164,7 +170,8 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
   ```sh
   Remote debugging using :29991
   Remote communication error.  Target disconnected.: Connection reset by peer.
-  No loaded shared libraries match the pattern `/opt/usr/globalapps'.
+  No loaded shared libraries match the pattern `libc.so'.
+  No loaded shared libraries match the pattern `libflutter*'.
   (gdb)
   ```
 
@@ -205,11 +212,13 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
   (gdb)
   ```
 
-  Restarting the app may fix the problem. If the problem persists, please open an issue in this repository.
+  Restarting the app may fix the problem. If the problem persists, please file an issue in this repository.
 
-## Debugging with LLDB
+## Local debugging with LLDB
 
 Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
+
+### Installation
 
 1. Download the LLDB RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/tizen). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](http://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686).
 
@@ -224,12 +233,16 @@ Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
    bash-3.2# rm /tmp/[.rpm]
    ```
 
+Note: You can also use GDB instead of LLDB according to your preference. You should install all dependent packages (`libpython`, `db4`, `python`) before installing the GDB RPM package.
+
+### a. Live debugging
+
 1. Build and run your app in debug mode.
 
 1. Find the process ID (PID) of the running app. In the following example, the PID is `6691`.
 
    ```sh
-   $ sdb shell app_launcher -S
+   bash-3.2# app_launcher -S
         appId (PID)
          ...
          com.example.my_app (6691)
@@ -242,3 +255,36 @@ Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
    ```
 
    You can now start debugging by typing any LLDB command (such as `bt` and `b`) in the debugger console. If you're not familiar with LLDB and LLDB commands, see the [GDB to LLDB command map](https://lldb.llvm.org/use/map.html).
+
+### b. Debugging core dumps
+
+1. A dump file is generated in `/opt/usr/share/crash/dump` after your app crashes. Extract a `.coredump` file from the zipped archive. For example,
+
+   ```sh
+   bash-3.2# cd /home/owner/share
+   bash-3.2# unzip /opt/usr/share/crash/dump/com.example.my_app_6691_20220102060030.zip
+   bash-3.2# cd com.example.my_app_6691_20220102060030
+   bash-3.2# tar -xf com.example.my_app_6691_20220102060030.coredump.tar
+   ```
+
+1. Open the core dump (`.coredump`) with LLDB.
+
+   ```sh
+   bash-3.2# lldb /opt/usr/globalapps/com.example.my_app/bin/runner -c com.example.my_app_6691_20220102060030.coredump
+   (lldb) target create "/opt/usr/globalapps/com.example.my_app/bin/runner" --core "com.example.my_app_6691_20220102060030.coredump"
+   Core file '/home/.../com.example.my_app_6691_20220102060030.coredump' (i386) was loaded.
+   (lldb) bt
+   * thread #1, name = 'runner', stop reason = signal SIGSEGV
+     * frame #0: 0xb76f2a49 [vdso]`__kernel_vsyscall + 9
+       frame #1: 0xb755bb96 libc.so.6`___lldb_unnamed_symbol204$$libc.so.6 + 214
+       ...
+   ```
+
+   Note: If you can't see any symbols from the backtrace (as shown below), it is likely that the crashed app has been launched from a loader process. Make sure to launch your app always without loader process (`app_launcher -e`).
+
+   ```sh
+   (lldb) bt
+   * thread #1, name = 'runner', stop reason = signal SIGSEGV
+     * frame #0: 0xb771ea49
+       frame #1: 0xbff39a4c
+   ```

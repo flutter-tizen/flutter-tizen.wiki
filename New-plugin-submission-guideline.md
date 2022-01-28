@@ -1,10 +1,10 @@
-Read the following requirements before you submit a new package to [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins).
+Please read the following requirements before you submit a new package to [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins).
 
 ## Structure
 
 - Create a subdirectory in `packages` and name it after the name of your package.
 - If the package name has the `_tizen` suffix, remove the suffix from the directory name.
-- The following files and directories are mandatory:
+- The following files and directories must be included:
   - `.gitignore`
   - `CHANGELOG.md`
   - `example/.gitignore`
@@ -68,11 +68,11 @@ Read the following requirements before you submit a new package to [flutter-tize
 
 - Add your package to the package list of the repo's main [README](https://github.com/flutter-tizen/plugins/blob/master/README.md).
 - Add your package to the [`labeler.yml`](https://github.com/flutter-tizen/plugins/blob/master/.github/labeler.yml) file.
-- Add your package to the [`recipe.yaml`](https://github.com/flutter-tizen/plugins/blob/master/tools/recipe.yaml) file.
+- Add your package to the [`recipe.yaml`](https://github.com/flutter-tizen/plugins/blob/master/.github/recipe.yaml) file.
 
 ## Final checks
 
-- Perform static analysis (Dart and C++) and resolve any issues. If you're using VS Code, follow [Recommended settings for VS Code](https://github.com/flutter-tizen/flutter-tizen/wiki/Recommended-settings-for-VS-Code#plugin-developer) and install necessary extensions.
+- Perform static analysis (Dart and C++) and resolve any issues. Read [Recommended settings for VS Code](https://github.com/flutter-tizen/flutter-tizen/wiki/Recommended-settings-for-VS-Code#plugin-developer) if you're using VS Code.
 - Run `flutter-tizen pub publish --dry-run` and resolve any issues.
 - Run integration tests on at least one device and make sure all tests pass.
 - Start your PR title with `[package_name]`.

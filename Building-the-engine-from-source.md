@@ -1,6 +1,6 @@
-You don't typically need to build a Flutter engine locally from source. Pre-built [engine binaries](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app with the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
+You don't typically need to build the Flutter engine or Tizen embedder locally from source. Pre-built [artifacts](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app with the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
 
-You can find the [Tizen embedder source code](https://github.com/flutter-tizen/engine/tree/HEAD/shell/platform/tizen) in the [flutter-tizen/engine](https://github.com/flutter-tizen/engine) repo. To learn how custom platform embedders work, see [A handbook for newcomers](https://github.com/flutter-tizen/flutter-tizen/wiki/A-handbook-for-newcomers#learning-resources).
+You can find the Tizen embedder source code from the [flutter-tizen/engine](https://github.com/flutter-tizen/engine/tree/HEAD/shell/platform/tizen) repo. To learn how custom platform embedders work, see [A handbook for newcomers](https://github.com/flutter-tizen/flutter-tizen/wiki/A-handbook-for-newcomers#learning-resources).
 
 ## Setting up the development environment
 
@@ -8,14 +8,14 @@ You can find the [Tizen embedder source code](https://github.com/flutter-tizen/e
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
   - In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
 - Run `sudo apt install pkg-config libfreetype6-dev` to install dependent packages.
-- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.5.3-tizen`,
+- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.10.0-tizen`,
 
   ```sh
   cd src/flutter
   git remote rename origin upstream
   git remote add origin https://github.com/flutter-tizen/engine.git
   git fetch origin
-  git checkout flutter-2.5.3-tizen
+  git checkout flutter-2.10.0-tizen
 
   cd ..
   gclient sync -D
@@ -74,6 +74,8 @@ flutter/tools/gn \
 --target-triple armv7l-tizen-linux-gnueabi \
 --runtime-mode release \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_release_arm
@@ -93,6 +95,8 @@ flutter/tools/gn \
 --target-triple armv7l-tizen-linux-gnueabi \
 --runtime-mode profile \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_profile_arm
@@ -112,6 +116,8 @@ flutter/tools/gn \
 --target-triple armv7l-tizen-linux-gnueabi \
 --runtime-mode debug \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_debug_arm
@@ -131,6 +137,8 @@ flutter/tools/gn \
 --target-triple aarch64-tizen-linux-gnu \
 --runtime-mode release \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_release_arm64
@@ -150,6 +158,8 @@ flutter/tools/gn \
 --target-triple aarch64-tizen-linux-gnu \
 --runtime-mode profile \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_profile_arm64
@@ -169,6 +179,8 @@ flutter/tools/gn \
 --target-triple aarch64-tizen-linux-gnu \
 --runtime-mode debug \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_debug_arm64
@@ -188,6 +200,8 @@ flutter/tools/gn \
 --target-triple i586-tizen-linux-gnueabi \
 --runtime-mode debug \
 --enable-fontconfig \
+--no-full-dart-sdk \
+--no-build-embedder-examples \
 --embedder-for-target \
 --build-tizen-shell
 ninja -C out/linux_debug_x86
@@ -195,31 +209,7 @@ ninja -C out/linux_debug_x86
 
 </details>
 
-The compiled binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
-
-## Troubleshooting
-
-- You can safely ignore the GN warning regarding the `dart_platform_sdk` option.
-
-  ```
-  WARNING at build arg file (use "gn args <out_dir>" to edit):13:21: Build argument has no effect.
-  dart_platform_sdk = true
-                      ^---
-  The variable "dart_platform_sdk" was set as a build argument
-  but never appeared in a declare_args() block in any buildfile.
-
-  To view all possible args, run "gn args --list <out_dir>"
-
-  The build continued as if that argument was unspecified.
-  ```
-
-- If the build tool complains about missing _freetype2_ dependency, make sure you have installed `pkg-config` on your host, and set the environment variable as follows:
-
-  ```bash
-  export PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig
-  ```
-
-- If you see any build error, run `gclient sync` to ensure all dependencies are properly updated and try again.
+The output binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
 
 ## Using local engines with the flutter-tizen tool
 

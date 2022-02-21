@@ -210,6 +210,15 @@ ninja -C out/linux_debug_x86
 
 The output binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
 
+Tip: You can reduce the total build time by specifying a build target that you want to build. For example,
+
+```sh
+ninja -C out/linux_release_arm tizen
+ninja -C out/linux_release_arm flutter_tizen_wearable
+ninja -C out/linux_release_arm flutter_tizen_unittests
+ninja -C out/linux_release_arm clang_x64/gen_snapshot
+```
+
 ## Using local engines with the flutter-tizen tool
 
 To test the engine you've just built, you need to replace the tool's cached artifacts with your own binaries (do not use the `--local-engine` option). For example, if your engine has been built for tizen-arm-release, you can use these commands:

@@ -1,15 +1,15 @@
-## Unsupported features
+## Limited or unsupported features
 
 - Running release/profile mode apps on x86 emulators. Apps can only run in debug mode on emulators.
 - Caching [SkSL shaders](https://flutter.dev/docs/perf/rendering/shader). This issue is being tracked by [flutter-tizen/engine#99](https://github.com/flutter-tizen/engine/issues/99).
-- Accessibility features. This issue is being tracked by [flutter-tizen/flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151).
+- Some [accessibility features](https://docs.flutter.dev/development/accessibility-and-localization/accessibility). See [flutter-tizen/flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151#issuecomment-1064857205) for details.
 - Some system service functions:
   - `Clipboard`: `getData`, `setData`, `hasStrings` (only works within an app but not across different apps).
   - `SystemChrome`: `setApplicationSwitcherDescription`, `setSystemUIOverlayStyle`.
 - Some platform configurations:
   - `platformBrightness` is always set to "light". This affects `MaterialApp.dartTheme`, `MediaQueryData.platformBrightness`, and others.
   - `textScaleFactor` is always set to 1.0.
-- [Adding to an app](https://flutter.dev/docs/development/add-to-app).
+- [Adding to an app](https://flutter.dev/docs/development/add-to-app). This issue is being tracked by [flutter-tizen/flutter-tizen#325](https://github.com/flutter-tizen/flutter-tizen/issues/325).
 - Building a multi-arch TPK.
 - Exporting the app package to `.wgt` (web application) format. This issue is being tracked by [flutter-tizen/flutter-tizen#245](https://github.com/flutter-tizen/flutter-tizen/issues/245).
 - The `Platform.isTizen` property doesn't exist in `dart:io`'s `Platform` class. The following check can be used as a workaround.<p>
@@ -32,6 +32,6 @@
 
 ## TV limitations
 
-- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to Samsung VD division's security policies. For more information, see [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
+- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to Samsung TV division's security policies. For more information, see [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
 - For a similar reason, apps created with the `--tizen-language cpp` option cannot be run on TV devices.
 - TV devices generally have more limitations than other types of devices. e.g. The following sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.

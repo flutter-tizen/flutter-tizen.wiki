@@ -6,13 +6,11 @@
 - Some system service functions:
   - `Clipboard`: `getData`, `setData`, `hasStrings` (only works within an app but not across different apps).
   - `SystemChrome`: `setApplicationSwitcherDescription`, `setSystemUIOverlayStyle`.
-- Some platform configurations:
-  - `platformBrightness` is always set to "light". This affects `MaterialApp.dartTheme`, `MediaQueryData.platformBrightness`, and others.
-  - `textScaleFactor` is always set to 1.0.
+- Dark theme ([`platformBrightness`](https://api.flutter.dev/flutter/widgets/MediaQueryData/platformBrightness.html)) - not supported by the platform.
 - [Adding to an app](https://flutter.dev/docs/development/add-to-app). This issue is being tracked by [flutter-tizen/flutter-tizen#325](https://github.com/flutter-tizen/flutter-tizen/issues/325).
 - Building a multi-arch TPK.
 - Exporting the app package to `.wgt` (web application) format. This issue is being tracked by [flutter-tizen/flutter-tizen#245](https://github.com/flutter-tizen/flutter-tizen/issues/245).
-- The `Platform.isTizen` property doesn't exist in `dart:io`'s `Platform` class. The following check can be used as a workaround.<p>
+- The `Platform.isTizen` property is not available from the `dart:io` library. The following check can be used as a workaround.<p>
   ```dart
   bool isTizen = Platform.environment.containsKey('TIZEN_API_VERSION');
   ```
@@ -26,7 +24,7 @@
 ## General limitations
 
 - Tizen devices are not supported by the official [Flutter extension](https://flutter.dev/docs/development/tools/vs-code) for VS Code. You can still [attach and debug your apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) using the VS Code debugger and Flutter DevTools.
-- The flutter-tizen tool depends on a specific (latest stable) version of the Flutter framework. A user cannot choose a framework version to build their app with.
+- The flutter-tizen tool targets a single (latest stable) version of the Flutter framework. You can use [tags](https://github.com/flutter-tizen/flutter-tizen/tags) to depend on a specific version of the framework but note that we don't backport new features and bug patches to old releases.
 - Tizen devices that are not listed in [#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not officially supported.
 - (Windows only) As noted in [Set up Tizen emulators](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md#set-up-tizen-emulators), Tizen emulators cannot launch on AMD-based systems. You also need to disable Hyper-V to use Tizen emulators on Windows.
 

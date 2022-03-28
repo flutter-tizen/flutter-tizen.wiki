@@ -1,25 +1,22 @@
 ## Getting the latest engine/embedder
 
-Pre-built engine and embedder artifacts are typically released every 2-5 weeks on https://github.com/flutter-tizen/engine/releases. If you want to test a new feature that hasn't been released, you can manually download the corresponding beta build from the CI as follows. Beware that beta builds are untested and unstable, and may have bugs or incompatible API changes.
+Pre-built engine and embedder artifacts are automatically released on https://github.com/flutter-tizen/engine/releases after a new engine commit is merged. These beta releases are untested and unstable, and may have bugs or incompatible API changes. To download one of the beta releases,
 
-1. Download and install [GitHub CLI](https://cli.github.com/manual/installation) if it's not installed. After installing, make sure to log in by typing `gh auth login`.
+1. Open the `bin/internal/engine.version` file of your flutter-tizen installation.
+1. Overwrite the file with the corresponding commit hash in https://github.com/flutter-tizen/engine/releases.
+1. Done. Build your app with the `flutter-tizen build tpk` or `flutter-tizen run` command.
 
-1. Find your target commit from [flutter-tizen/engine's commit list](https://github.com/flutter-tizen/engine/commits), click the green check mark (✔️) on it, and click **Details**.
+Note: The artifacts are downloaded to the `flutter/bin/cache/artifacts/engine` directory of your flutter-tizen installation.
 
-   ![](https://user-images.githubusercontent.com/40190588/146716997-01346710-a202-4ed4-b08d-1f5c03f25cb3.png)
+If you want to test a PR that hasn't even been merged yet, follow these steps:
 
-1. Find the **Run ID** from the **URL** of the **Summary** page.
-
-   ![](https://user-images.githubusercontent.com/40190588/146716790-d060e4c9-0602-4eec-8d70-5439d22048d5.png)
-
-   For example, if the URL is as follows, the Run ID is `1590418014`.
-
+1. Download and install [**GitHub CLI**](https://cli.github.com/manual/installation) if it's not installed. If you're using GitHub CLI for the first time, make sure to log in by typing `gh auth login`.
+1. Go to the **Checks** tab of your target PR and click the job name (**Build**) from the left sidebar.
+1. Find the **Run ID** from the URL of the Summary page. For example, if the URL is as follows, the Run ID is `1590418014`.<p>
    ```
    https://github.com/flutter-tizen/engine/actions/runs/1590418014
    ```
-
-1. Run the following command(s) to download build artifacts. Replace `[RUN_ID]` with the Run ID you found in the previous step.
-
+1. Run the following command(s) to download build artifacts. Replace `[RUN_ID]` with the Run ID you found in the previous step.<p>
    ```sh
    # Linux/macOS (Bash/Zsh)
    TIZEN_ENGINE_GITHUB_RUN_ID=[RUN_ID] flutter-tizen precache --tizen --force
@@ -29,10 +26,7 @@ Pre-built engine and embedder artifacts are typically released every 2-5 weeks o
    flutter-tizen precache --tizen --force
    $env:TIZEN_ENGINE_GITHUB_RUN_ID = ''
    ```
-
-   The artifacts will be downloaded to the `flutter-tizen/flutter/bin/cache/artifacts/engine` directory.
-
-1. Done. You can now build your app with the `flutter-tizen run` command.
+1. Done. Build your app with the `flutter-tizen build tpk` or `flutter-tizen run` command.
 
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 
@@ -73,7 +67,3 @@ Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connec
    ```
 
 Note: If you have an issue with signing a TPK and installing onto your Tizen device, see [TPK installation troubleshooting](https://github.com/flutter-tizen/flutter-tizen/wiki/TPK-installation-troubleshooting).
-
-## Debugging the engine with lldb
-
-Moved to https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-and-profiling-the-engine.

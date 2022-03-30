@@ -30,8 +30,8 @@ The overall workflow is as described in [Remote debugging with GDB and gdbserver
 1. Use the addresses to read symbol information from unstripped binaries in the host file system.
 
    ```sh
-   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_engine.debug 0xb53ee540
-   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_tizen_mobile.debug 0xb74d7030
+   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_engine.so 0xb53ee540
+   (gdb) add-symbol-file /path/to/so.unstripped/libflutter_tizen_mobile.so 0xb74d7030
    ```
 
    Note: If you're connecting from VS Code, you can run GDB commands through the [VS Code Debug Console](https://code.visualstudio.com/docs/cpp/cpp-debug#_gdb-lldb-and-lldbmi-commands-gdblldb) (`-exec info share`, `-exec add-symbol-file`).

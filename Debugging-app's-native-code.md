@@ -53,7 +53,9 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
    Note: You can debug an already running app **only if** it has been launched without loader process. To always launch the app without loader process, set the `direct-launch` metadata value to `yes` in your `tizen-manifest.xml`:
 
    ```xml
-   <metadata key="http://tizen.org/metadata/direct-launch" value="yes"/>
+   <ui-application ...>
+     <metadata key="http://tizen.org/metadata/direct-launch" value="yes"/>
+   </ui-application>
    ```
 
    Do not include this metadata when you create a release build of your app as it affects the app's startup performance.

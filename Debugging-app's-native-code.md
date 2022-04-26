@@ -2,8 +2,8 @@ Your app may contain some native (C/C++) source code if the app language is C++ 
 
 **See also**
 
-- [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (Dart debugging)
-- [Debugging and profiling the engine](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-and-profiling-the-engine) (for engine and embedder developers)
+- [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (debugging Dart code)
+- [Debugging the engine and embedder](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-the-engine-and-embedder) (for engine and embedder developers)
 
 ## Support status
 
@@ -289,4 +289,31 @@ Note: You can also use GDB instead of LLDB according to your preference. You sho
    * thread #1, name = 'runner', stop reason = signal SIGSEGV
      * frame #0: 0xb771ea49
        frame #1: 0xbff39a4c
+   ```
+
+### Resolving engine and embedder symbols
+
+The engine and embedder symbols are stripped out and thus not shown in the backtrace by default. If you want to load symbols of `libflutter_engine.so` (engine) or `libflutter_tizen_*.so` (embedder), follow the instructions below.
+
+1. Download symbols that match your device's architecture by running the following command.
+
+   ```
+   $ flutter-tizen-gdb --download-symbols
+   Downloading tizen-x86-debug_symbols.zip... Done
+   The downloaded symbols can be found at "symbols/".
+   ```
+
+1. Copy the downloaded symbols to the device. (Choose either `debug` or `release` depending on the running/crashed app's runtime mode.)
+
+   ```
+   $ sdb push symbols/tizen-x86-debug/libflutter_*.so /tmp
+   ```
+
+1. Load the symbols in LLDB. (Replace `_mobile` with your device's profile.)
+
+   ```
+   (lldb) add-dsym /tmp/libflutter_engine.so
+   symbol file '/tmp/libflutter_engine.so' has been added to ...
+   (lldb) add-dsym /tmp/libflutter_tizen_mobile.so
+   symbol file '/tmp/libflutter_tizen_mobile.so' has been added to ...
    ```

@@ -19,11 +19,12 @@ Please read the project's [**README.md**](https://github.com/flutter-tizen/flutt
 
 - [A handbook for newcomers](A-handbook-for-newcomers)
 - [Building the engine from source](Building-the-engine-from-source)
+- [Profiling the engine](Profiling-the-engine)
 - [Style guide](Style-guide)
 - [New plugin submission guideline](New-plugin-submission-guideline)
 
 ### Debugging
 
 - [Debugging app's native code](Debugging-app's-native-code)
-- [Debugging and profiling the engine](Debugging-and-profiling-the-engine)
+- [Debugging the engine and embedder](Debugging-the-engine-and-embedder)
 - [Debugging the flutter-tizen tool](Debugging-the-flutter%E2%80%91tizen-tool)

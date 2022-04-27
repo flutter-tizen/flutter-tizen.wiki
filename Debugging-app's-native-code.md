@@ -137,6 +137,45 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
 
 1. Click the Run (▷) button or press `F5` to start debugging. Once a debug session starts, the **Debug toolbar** will appear on the top of the editor. (It might take a while for the debugger to connect to the remote gdbserver according to your connection speed.)
 
+### Starting an app in a paused state
+
+If you want to set breakpoints or run GDB commands before your app starts, you have to manually configure gdbserver as follows.
+
+1. Forward free ports for use by GDB and gdbserver. We'll use `29991` in this example.
+
+   ```sh
+   $ sdb forward tcp:29991 tcp:29991
+   ```
+
+1. Close the target app if it's already running, and launch the app under gdbserver using the `sdb launch` command.
+
+   ```sh
+   $ sdb launch -a "com.example.my_app" -p -e -m debug -P 29991
+   ... successfully launched pid = 29707 with debug 0
+   ```
+
+   Press `Ctrl`+`C` if the command doesn't automatically return.
+
+   Caution: Make sure to enclose the app ID with quotation marks (`""`).
+
+1. Run `flutter-tizen-gdb` with the `-p` (debug port) option.
+
+   ```sh
+   $ flutter-tizen-gdb -p 29991
+   ```
+
+1. Start a debug session either from the command line or VS Code. You can enter `c` to resume the app from the paused state.
+
+   ```sh
+   0xb774fae0 in ?? () from target:/lib/ld-linux.so.2
+   (gdb) b OnResume
+   Breakpoint 1 at 0x8008cdea: file flutter_app.cc, line 58.
+   (gdb) c
+   ...
+   Thread 1 hit Breakpoint 1, FlutterApp::OnResume (this=0xbf9dba18) at flutter_app.cc:58
+   (gdb) bt
+   ```
+
 ### Troubleshooting
 
 - **No response after attach**

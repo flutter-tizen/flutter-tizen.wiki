@@ -20,41 +20,16 @@ You can find the Tizen embedder source code from the [flutter-tizen/engine](http
   gclient sync -D
   ```
 
-  Note: You must run `gclient sync` every time you switch the branch.
+  Note: You must run `gclient sync` every time you switch the target branch.
 
-- Download [tizen_tools](https://github.com/flutter-tizen/tizen_tools) to the `src` directory.
+- Clone [tizen_tools](https://github.com/flutter-tizen/tizen_tools) into the `src` directory.
 
   ```sh
   git clone https://github.com/flutter-tizen/tizen_tools.git
   cd tizen_tools
   ```
 
-  Then, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up the toolchain.
-
-- Disable unsupported compiler flags.
-
-  ```patch
-  --- a/build/config/compiler/BUILD.gn
-  +++ b/build/config/compiler/BUILD.gn
-  @@ -617,17 +617,13 @@ if (is_win) {
-
-    if (!use_xcode) {
-      default_warning_flags += [
-  -      "-Wno-unused-but-set-parameter",
-  -      "-Wno-unused-but-set-variable",
-        "-Wno-implicit-int-float-conversion",
-        "-Wno-c99-designator",
-        "-Wno-deprecated-copy",
-        # Needed for compiling Skia with clang-12
-  -      "-Wno-psabi",
-      ]
-      if (!is_fuchsia) {
-        default_warning_flags += [
-  -        "-Wno-non-c-typedef-for-linkage",
-          "-Wno-range-loop-construct",
-        ]
-      }
-  ```
+  After cloning, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up the toolchain.
 
 ## Compiling the engine
 
@@ -70,7 +45,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple armv7l-tizen-linux-gnueabi \
+--target-triple arm-linux-gnueabi \
 --runtime-mode release \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -91,7 +66,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple armv7l-tizen-linux-gnueabi \
+--target-triple arm-linux-gnueabi \
 --runtime-mode profile \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -112,7 +87,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple armv7l-tizen-linux-gnueabi \
+--target-triple arm-linux-gnueabi \
 --runtime-mode debug \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -133,7 +108,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-tizen-linux-gnu \
+--target-triple aarch64-linux-gnu \
 --runtime-mode release \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -154,7 +129,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-tizen-linux-gnu \
+--target-triple aarch64-linux-gnu \
 --runtime-mode profile \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -175,7 +150,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-tizen-linux-gnu \
+--target-triple aarch64-linux-gnu \
 --runtime-mode debug \
 --enable-fontconfig \
 --no-full-dart-sdk \
@@ -196,7 +171,7 @@ flutter/tools/gn \
 --no-goma \
 --target-toolchain `pwd`/tizen_tools/toolchains \
 --target-sysroot `pwd`/tizen_tools/sysroot/x86 \
---target-triple i586-tizen-linux-gnueabi \
+--target-triple i686-linux-gnu \
 --runtime-mode debug \
 --enable-fontconfig \
 --no-full-dart-sdk \

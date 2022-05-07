@@ -39,17 +39,16 @@ Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connec
    ```sh
    # Install dependencies.
    sudo apt update
-   sudo apt install wget pciutils zip libncurses5 python libpython2.7
+   sudo apt install curl pciutils zip libncurses5 python libpython2.7
 
    # Download and install Tizen Studio.
-   wget http://download.tizen.org/sdk/Installer/tizen-studio_4.5/web-cli_Tizen_Studio_4.5_ubuntu-64.bin
-   chmod a+x web-cli_Tizen_Studio_4.5_ubuntu-64.bin
-   ./web-cli_Tizen_Studio_4.5_ubuntu-64.bin --accept-license
+   curl -o installer.bin http://download.tizen.org/sdk/Installer/tizen-studio_4.6/web-cli_Tizen_Studio_4.6_ubuntu-64.bin
+   chmod a+x installer.bin && ./installer.bin --accept-license
+   rm installer.bin
 
    # Install required packages using package-manager-cli.
    ~/tizen-studio/package-manager/package-manager-cli.bin install --accept-license \
-     NativeCLI NativeToolchain-Gcc-9.2 Certificate-Manager \
-     WEARABLE-4.0-NativeAppDevelopment-CLI cert-add-on
+     NativeToolchain-Gcc-9.2 WEARABLE-4.0-NativeAppDevelopment-CLI cert-add-on
    ```
 
 1. (Linux) Install [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/linux-install.md#installing-flutter-tizen) and add to your PATH.

@@ -6,21 +6,21 @@ You can find the Tizen embedder source code from the [flutter-tizen/engine](http
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
-  - In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
-- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-2.10.1-tizen`,
+  - **Caution:** In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
+- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.0.0-tizen`,
 
   ```sh
   cd src/flutter
   git remote rename origin upstream
   git remote add origin https://github.com/flutter-tizen/engine.git
   git fetch origin
-  git checkout flutter-2.10.1-tizen
+  git checkout flutter-3.0.0-tizen
 
   cd ..
   gclient sync -D
   ```
 
-  Note: You must run `gclient sync` every time you switch the target branch.
+  Note: `gclient sync` must be run whenever the Flutter version has been changed.
 
 - Clone [tizen_tools](https://github.com/flutter-tizen/tizen_tools) into the `src` directory.
 
@@ -33,7 +33,7 @@ You can find the Tizen embedder source code from the [flutter-tizen/engine](http
 
 ## Compiling the engine
 
-Run the ninja build for your target architecture and build mode in the `src` directory.
+Go to the buildroot (`src`) and run the ninja build for your target arch and build mode.
 
 <details>
 <summary><b>tizen-arm-release</b></summary><p>
@@ -185,7 +185,7 @@ ninja -C out/linux_debug_x86
 
 The output binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
 
-Tip: You can reduce the total build time by specifying a build target that you want to build. For example,
+Tip: You can reduce the total build time by specifying build target names. For example,
 
 ```sh
 ninja -C out/linux_release_arm tizen
@@ -202,6 +202,7 @@ To test the engine you've just built, you need to replace the tool's cached arti
 FLUTTER_TIZEN=$(dirname $(dirname $(which flutter-tizen)))
 cp out/linux_release_arm/libflutter_*.so $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-arm-release
 
-# Optional:
+# Optional: Copy tizen-common files if they were updated.
 cp -r out/linux_release_arm/{cpp_client_wrapper,icu,public} $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-common
+rm $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-common/cpp_client_wrapper/engine_method_result.cc
 ```

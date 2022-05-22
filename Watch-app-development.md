@@ -126,9 +126,9 @@ MaterialButton(
 
 Rotary events are triggered by a watch device when its bezel is rotated clockwise or counterclockwise. You can subscribe to the rotary events in your Dart code by importing the [`wearable_rotary`](https://pub.dev/packages/wearable_rotary) plugin package. If you want to implement the scroll effect of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling) using the events, refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.
 
-## Tethering over Bluetooth for Internet access
+## Bluetooth tethering for Internet access
 
-A watch device often doesn't have its own data connectivity (Wi-Fi or cellular network), but uses its paired phone's connection to connect to the Internet. To enable Internet access of your watch apps in such situation, you need to configure them to use **web proxy**.
+A watch device often doesn't have its own data connectivity (Wi-Fi or cellular network), but uses its paired phone's connection to connect to the Internet. To enable Internet access of your watch apps over a phone network via Bluetooth, you need to configure them to use **web proxy**.
 
 1. Add the following privileges to your app's `tizen-manifest.xml`.
 
@@ -170,8 +170,8 @@ A watch device often doesn't have its own data connectivity (Wi-Fi or cellular n
          if (tizen.connection_get_type(connection, pType) != 0) {
            return null;
          }
-         // The Ehternet type means that the device is paired with a phone
-         // and thus can use proxy.
+         // The Ehternet type means that the device is connected to a phone
+         // and thus can use a proxy network.
          if (pType.value != connection_type_e.CONNECTION_TYPE_ETHERNET) {
            return null;
          }

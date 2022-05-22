@@ -1,3 +1,5 @@
+This page contains some useful tips for developing Flutter apps for watch devices.
+
 ## Changing the app language
 
 The Tizen-specific part of your app project (the code in the `tizen` directory) can be written in either
@@ -123,3 +125,92 @@ MaterialButton(
 ## Handling bezel rotation events
 
 Rotary events are triggered by a watch device when its bezel is rotated clockwise or counterclockwise. You can subscribe to the rotary events in your Dart code by importing the [`wearable_rotary`](https://pub.dev/packages/wearable_rotary) plugin package. If you want to implement the scroll effect of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling) using the events, refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.
+
+## Tethering over Bluetooth for Internet access
+
+A watch device often doesn't have its own data connectivity (Wi-Fi or cellular network), but uses its paired phone's connection to connect to the Internet. To enable Internet access of your watch apps in such situation, you need to configure them to use **web proxy**.
+
+1. Add the following privileges to your app's `tizen-manifest.xml`.
+
+   ```xml
+   <privileges>
+     <privilege>http://tizen.org/privilege/internet</privilege>
+     <privilege>http://tizen.org/privilege/network.get</privilege>
+   </privileges>
+   ```
+
+1. Add the following dependencies to your app's `pubspec.yaml`. We will use the [tizen_interop](https://github.com/flutter-tizen/tizen_interop) package to directly access a Tizen native API.
+
+   ```yaml
+   dependencies:
+     ffi: ^1.1.2
+     http: ^0.13.4
+     tizen_interop:
+       git: https://github.com/flutter-tizen/tizen_interop
+   ```
+
+1. Define the `getProxyAddress` function as follows which detects the current network type and returns a proxy address in the `HOST:PORT` format when applicable (otherwise `null`).
+
+   ```dart
+   import 'dart:ffi';
+
+   import 'package:ffi/ffi.dart';
+   import 'package:tizen_interop/4.0/tizen.dart';
+
+   String? getProxyAddress() {
+     return using((Arena arena) {
+       final Pointer<Pointer<Void>> pConnection = arena();
+       if (tizen.connection_create(pConnection) != 0) {
+         return null;
+       }
+       final Pointer<Void> connection = pConnection.value;
+
+       try {
+         final Pointer<Int32> pType = arena();
+         if (tizen.connection_get_type(connection, pType) != 0) {
+           return null;
+         }
+         // The Ehternet type means that the device is paired with a phone
+         // and thus can use proxy.
+         if (pType.value != connection_type_e.CONNECTION_TYPE_ETHERNET) {
+           return null;
+         }
+
+         final Pointer<Pointer<Int8>> pProxy = arena();
+         const int addressFamily =
+             connection_address_family_e.CONNECTION_ADDRESS_FAMILY_IPV4;
+         if (tizen.connection_get_proxy(connection, addressFamily, pProxy) != 0) {
+           return null;
+         }
+         arena.using(pProxy.value, calloc.free);
+
+         return pProxy.value.toDartString();
+       } finally {
+         tizen.connection_destroy(connection);
+       }
+     });
+   }
+   ```
+
+1. Use `HttpClient` with the proxy information to establish an HTTP connection.
+
+   ```dart
+   import 'dart:io';
+
+   import 'package:http/http.dart';
+   import 'package:http/io_client.dart';
+
+   final HttpClient httpClient = HttpClient();
+
+   final String? proxyAddress = getProxyAddress();
+   if (proxyAddress != null) {
+     httpClient.findProxy = (Uri uri) => 'PROXY $proxyAddress';
+   }
+
+   final IOClient http = IOClient(httpClient);
+   final Response response = await http
+       .get(Uri.parse('https://jsonplaceholder.typicode.com/albums/1'));
+
+   print(response.body);
+   ```
+

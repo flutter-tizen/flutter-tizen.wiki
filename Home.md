@@ -14,6 +14,7 @@ Please read the project's [**README.md**](https://github.com/flutter-tizen/flutt
 - [TPK installation troubleshooting](TPK-installation-troubleshooting)
 - [Application types](Application-types)
 - [Watch app development](Watch-app-development)
+- [Key mapping](Key-mapping)
 
 ### For contributors
 

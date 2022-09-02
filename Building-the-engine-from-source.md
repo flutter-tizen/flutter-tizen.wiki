@@ -6,7 +6,7 @@ You can find the Tizen embedder source code from the [flutter-tizen/engine](http
 
 - Follow steps 2-5 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
   - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
-  - **Caution:** In step 4, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
+  - **Caution:** In step 5, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
 - Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.0.0-tizen`,
 
   ```sh

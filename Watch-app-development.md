@@ -1,4 +1,4 @@
-This page contains some useful tips for developing Flutter apps for watch devices.
+This page contains some useful tips for developing Flutter apps for Tizen watch devices.
 
 ## Changing the app language
 
@@ -31,100 +31,23 @@ Flutter apps are rectangular by default, so some part of their UI may become inv
 |:-:|:-:|
 | _Rendered_ | _Visible_ |
 
-Therefore, when you develop a watch application, you need to carefully design its user interface so that it fits inside the circular watch face gracefully. 
+Therefore, when you develop a watch application, you need to carefully design its user interface so that it fits inside the circular watch face gracefully. You may either create things from scratch, or find existing widgets that fit your need from [the widget catalog](https://flutter.dev/docs/development/ui/widgets) or [pub.dev](https://pub.dev).
 
-Note: [Xamarin.Forms for Tizen (.NET)](https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/other/tizen) has a dedicated [extension package](https://github.com/Samsung/Tizen.CircularUI) that provides UI controls that fit on a circular screen. Unfortunately, there's no such support when you're developing a Flutter application. Thus, you need to either create things from scratch, or find existing widgets that fit your need from [the widget catalog](https://flutter.dev/docs/development/ui/widgets) or [pub.dev](https://pub.dev).
-
-### Drawing circle-shaped widgets
-
-`BoxDecoration` accepts `BoxShape.circle` as an argument.
-
-<table>
-<tr>
-<td>
-
-![simple-circle](https://user-images.githubusercontent.com/40190588/121656326-556fbe80-cada-11eb-83c3-9adf7d4a35c0.png)
-
-</td>
-<td>
-
-```dart
-Container(
-  width: 100,
-  height: 100,
-  decoration: BoxDecoration(
-    shape: BoxShape.circle,
-    color: Colors.grey[500],
-  ),
-  clipBehavior: Clip.antiAlias,
-  child: const Icon(Icons.add, size: 40, color: Colors.white),
-)
-```
-
-</td>
-</tr>
-</table>
-
-Some widgets allow styling them with `OutlineBorder` (`ShapeBorder`).
-
-<table>
-<tr>
-<td>
-
-![circle-button](https://user-images.githubusercontent.com/40190588/121659167-ffe8e100-cadc-11eb-884b-3c2feb9396ea.png)
-
-</td>
-<td>
-
-```dart
-ElevatedButton(
-  child: const Icon(Icons.add, size: 40, color: Colors.white),
-  style: ElevatedButton.styleFrom(
-    shape: const CircleBorder(),
-    primary: Colors.grey[500],
-  ),
-  onPressed: () {},
-)
-```
-```dart
-MaterialButton(
-  child: const Icon(Icons.add, size: 40, color: Colors.white),
-  shape: const CircleBorder(),
-  color: Colors.grey[500],
-  onPressed: () {},
-)
-```
-
-</td>
-</tr>
-</table>
-
-### Packages on [pub.dev](https://pub.dev)
-
-#### Progress bar
+### Packages on pub.dev
 
 - [percent_indicator](https://pub.dev/packages/percent_indicator)
-- [syncfusion_flutter_gauges](https://pub.dev/packages/syncfusion_flutter_gauges)
-- [step_progress_indicator](https://pub.dev/packages/step_progress_indicator)
-- [flutter_circular_chart](https://pub.dev/packages/flutter_circular_chart)
-
-#### Slider
-
 - [sleek_circular_slider](https://pub.dev/packages/sleek_circular_slider)
-- [flutter_circular_slider](https://pub.dev/packages/flutter_circular_slider)
+- [step_progress_indicator](https://pub.dev/packages/step_progress_indicator)
+- [syncfusion_flutter_gauges](https://pub.dev/packages/syncfusion_flutter_gauges)
 
-#### Others
-
-- [circle_list](https://pub.dev/packages/circle_list)
-
-### Read more
+### Articles
 
 - [Fancy Progress Indicators in Flutter🎯 — without Custom Paint](https://retroportalstudio.medium.com/fancy-circular-progress-indicator-without-custom-paint-187695f59252) by _Paras Jain_
 - [Introducing a new Flutter widget animator](https://ezaldden99.medium.com/introducing-a-new-flutter-widget-animator-b499c1a98ee5) by _Ezaldeen sahb_
 
 ## Handling bezel rotation events
 
-Rotary events are triggered by a watch device when its bezel is rotated clockwise or counterclockwise. You can subscribe to the rotary events in your Dart code by importing the [`wearable_rotary`](https://pub.dev/packages/wearable_rotary) plugin package. If you want to implement the scroll effect of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling) using the events, refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.
+Rotary events are triggered by a watch device when its bezel is rotated clockwise or counterclockwise. You can use the [wearable_rotary](https://pub.dev/packages/wearable_rotary) plugin package to handle the events in your Flutter app to implement, for example, a scroll animation of [scrollable widgets](https://flutter.dev/docs/development/ui/widgets/scrolling). For any details, you may refer to the [example code](https://github.com/flutter-tizen/plugins/tree/master/packages/wearable_rotary/example/lib) of the plugin.
 
 ## Bluetooth tethering for Internet access
 
@@ -139,17 +62,16 @@ A watch device often doesn't have its own data connectivity (Wi-Fi or cellular n
    </privileges>
    ```
 
-1. Add the following dependencies to your app's `pubspec.yaml`. We will use the [tizen_interop](https://github.com/flutter-tizen/tizen_interop) package to directly access a Tizen native API.
+1. Add the following dependencies to your app's `pubspec.yaml`. We will use the [tizen_interop](https://github.com/flutter-tizen/tizen_interop) package to directly access Tizen native APIs.
 
    ```yaml
    dependencies:
-     ffi: ^1.1.2
-     http: ^0.13.4
-     tizen_interop:
-       git: https://github.com/flutter-tizen/tizen_interop
+     ffi: ^2.0.1
+     http: ^0.13.5
+     tizen_interop: ^0.2.0
    ```
 
-1. Define the `getProxyAddress` function as follows which detects the current network type and returns a proxy address in the `HOST:PORT` format when applicable (otherwise `null`).
+1. Define the `getProxyAddress` function as follows which detects the current network type of the device and returns a proxy address (if available) in the `HOST:PORT` format (otherwise `null`).
 
    ```dart
    import 'dart:ffi';
@@ -159,11 +81,11 @@ A watch device often doesn't have its own data connectivity (Wi-Fi or cellular n
 
    String? getProxyAddress() {
      return using((Arena arena) {
-       final Pointer<Pointer<Void>> pConnection = arena();
+       final Pointer<connection_h> pConnection = arena();
        if (tizen.connection_create(pConnection) != 0) {
          return null;
        }
-       final Pointer<Void> connection = pConnection.value;
+       final connection_h connection = pConnection.value;
 
        try {
          final Pointer<Int32> pType = arena();
@@ -176,7 +98,7 @@ A watch device often doesn't have its own data connectivity (Wi-Fi or cellular n
            return null;
          }
 
-         final Pointer<Pointer<Int8>> pProxy = arena();
+         final Pointer<Pointer<Char>> pProxy = arena();
          const int addressFamily =
              connection_address_family_e.CONNECTION_ADDRESS_FAMILY_IPV4;
          if (tizen.connection_get_proxy(connection, addressFamily, pProxy) != 0) {
@@ -192,7 +114,7 @@ A watch device often doesn't have its own data connectivity (Wi-Fi or cellular n
    }
    ```
 
-1. Use `HttpClient` with the proxy information to establish an HTTP connection.
+1. Create an instance of `IOClient` with the proxy information to establish an HTTP connection.
 
    ```dart
    import 'dart:io';

@@ -14,10 +14,11 @@
   - Checklist:
     - Do you have your own certificate? (Default certificates are only for emulators.)
     - Is the certificate a Samsung certificate? (Tizen certificates are only for emulators.)
-    - Did you connect a new device after creating a certificate profile? Did you register the DUID of the device when creating a distributor certificate?
+    - Is the certificate valid (hasn't expired)?
+    - Did you connect a new device after creating a distributor certificate? Did you register the DUID of the device when creating the distributor certificate?
     - If you are using a headless system like WSL or connected to a remote host using SSH, did you unlock your GNOME keyring properly?
   - Possible solutions:
-    - Create a Samsung certificate in Certificate Manager and set it active. You must have **Samsung Certificate Extension** installed to create a Samsung certificate (use Package Manager to install the package).
+    - Create a new Samsung certificate in Certificate Manager and set it active. You must have the **Samsung Certificate Extension** installed to create a Samsung certificate (use Package Manager to install the package).
     - To register a new device to an existing certificate profile, create a new distributor certificate.
       1. Click the Add (+) button in Certificate Manager and choose Samsung certificate.
       1. In step 2 (Certificate Profile), select your existing profile. If you are asked whether you want to remove an existing author certificate, click **No**.
@@ -31,9 +32,9 @@
         1. Remove any existing certificate profile and create again (only once):<p>
            ```sh
            ~/tizen-studio/tools/ide/bin/tizen security-profiles add \
-           -n [profile_name] \
-           -a [author_certificate.p12] -p [author_password] \
-           -d [distributor_certificate.p12] -dp [distributor_password]
+             -n [profile_name] \
+             -a [author_certificate.p12] -p [author_password] \
+             -d [distributor_certificate.p12] -dp [distributor_password]
            ```
 
 - #### Register application error [-21] failed
@@ -46,7 +47,7 @@
   - Checklist:
     - Did you try to install a native TPK on a TV device?
   - Possible solutions:
-    - Change the Tizen app type from native to .NET, by removing the `tizen` directory and running `flutter-tizen create` again.
+    - Change the Tizen app language from C++ to C#, by removing the `tizen` directory and running `flutter-tizen create` again.
 
 - #### install failed[118, -21], reason: Register application error
   ```
@@ -56,7 +57,7 @@
   - Checklist:
     - Is your app ID different from the package ID?
   - Possible solutions:
-    - Open `tizen/tizen-manifest.xml` and make sure the app ID exactly matches the package ID.
+    - Open `tizen-manifest.xml` and make sure the app ID exactly matches the package ID.
 
 - #### Unzip error [-23] failed
   ```
@@ -69,7 +70,7 @@
   - Checklist:
     - The device may be running out of disk space.
   - Possible solutions:
-    - Remove some applications from the device.
+    - Remove some applications on the device.
 
 - #### Operation not allowed [-4] failed
   ```

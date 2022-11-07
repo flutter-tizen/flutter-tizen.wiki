@@ -1,208 +1,178 @@
-You don't typically need to build the Flutter engine or Tizen embedder locally from source. Pre-built [artifacts](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app with the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool.
+You don't typically need to build the Flutter engine from source (even if you are a contributor to this project). Pre-built [engine artifacts](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app or embedder. The below instructions are only for who want to customize the Flutter engine internals.
 
-You can find the Tizen embedder source code from the [flutter-tizen/engine](https://github.com/flutter-tizen/engine/tree/HEAD/shell/platform/tizen) repo. To learn how custom platform embedders work, see [A handbook for newcomers](https://github.com/flutter-tizen/flutter-tizen/wiki/A-handbook-for-newcomers#learning-resources).
+## Environment setup
 
-## Setting up the build environment
+1. Make sure all required dependencies are available (see [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment)).
 
-- Follow steps 4-6 in [Setting up the Engine development environment](https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment).
-  - If you're using Ubuntu 20.04, install _python2_ first (`sudo apt install python`).
-  - **Caution:** In step 5, use `"https://github.com/flutter/engine.git"` as the value of `"url"`.
-- Fetch the latest engine source from [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.3.0-tizen`,
+1. Create an empty directory called `engine` and `cd` into it.
+
+1. Create a `.gclient` file by running:
+
+   ```sh
+   gclient config --name=src/flutter --unmanaged https://github.com/flutter-tizen/engine
+   ```
+
+1. `gclient sync` in that directory. This will fetch all the source code that the engine depends on.
+
+   ```sh
+   gclient sync --no-history --shallow
+   ```
+
+   Note: `gclient sync` must be run every time the `DEPS` file is updated.
+
+1. Change `src/flutter`'s HEAD to track [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.3.7`,
+
+   ```sh
+   cd src/flutter
+   git checkout flutter-3.3.7
+   cd ..
+   gclient sync -D --no-history --shallow
+   ```
+
+1. `cd` into `flutter/ci/tizen` and run the following commands to build the LLVM toolchain from source.
+
+   ```sh
+   # Install prerequisites for build. We use ninja and clang-11 for the build.
+   sudo apt update
+   sudo apt install git zip build-essential cmake ninja-build clang-11
+
+   # Run the build script. This will take a while.
+   ./build_llvm.sh
+
+   # Install extra packages required by the linker.
+   sudo apt install binutils-arm-linux-gnueabi binutils-aarch64-linux-gnu binutils-i686-linux-gnu
+   ```
+
+1. Also run `./generate_sysroot.py` in the same directory to generate Tizen sysroots.
+
+## Compile
+
+`cd` into the buildroot (`src`) and run `ninja` build for your target arch and build mode.
+
+- **tizen-arm-release**
 
   ```sh
-  cd src/flutter
-  git remote rename origin upstream
-  git remote add origin https://github.com/flutter-tizen/engine.git
-  git fetch origin
-  git checkout flutter-3.3.0-tizen
-
-  cd ..
-  gclient sync -D
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm \
+  --target-triple arm-linux-gnueabi \
+  --runtime-mode release \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_release_arm flutter_engine_library
   ```
 
-  Note: `gclient sync` must be run whenever the Flutter version has been changed.
-
-- Clone [tizen_tools](https://github.com/flutter-tizen/tizen_tools) into the `src` directory.
+- **tizen-arm-profile**
 
   ```sh
-  git clone https://github.com/flutter-tizen/tizen_tools.git
-  cd tizen_tools
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm \
+  --target-triple arm-linux-gnueabi \
+  --runtime-mode profile \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_profile_arm flutter_engine_library
   ```
 
-  After cloning, follow the instructions in [README](https://github.com/flutter-tizen/tizen_tools) to set up the toolchain.
+- **tizen-arm-debug**
 
-## Compiling the engine
+  ```sh
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm \
+  --target-triple arm-linux-gnueabi \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_debug_arm flutter_engine_library
+  ```
 
-Go to the buildroot (`src`) and run the ninja build for your target arch and build mode.
+- **tizen-arm64-release**
 
-<details>
-<summary><b>tizen-arm-release</b></summary><p>
+  ```sh
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm64 \
+  --target-triple aarch64-linux-gnu \
+  --runtime-mode release \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_release_arm64 flutter_engine_library
+  ```
 
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple arm-linux-gnueabi \
---runtime-mode release \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_release_arm
-```
+- **tizen-arm64-profile**
 
-</details>
-<details>
-<summary><b>tizen-arm-profile</b></summary><p>
+  ```sh
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm64 \
+  --target-triple aarch64-linux-gnu \
+  --runtime-mode profile \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_profile_arm64 flutter_engine_library
+  ```
 
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple arm-linux-gnueabi \
---runtime-mode profile \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_profile_arm
-```
+- **tizen-arm64-debug**
 
-</details>
-<details>
-<summary><b>tizen-arm-debug</b></summary><p>
+  ```sh
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu arm64 \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/arm64 \
+  --target-triple aarch64-linux-gnu \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_debug_arm64 flutter_engine_library
+  ```
 
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm \
---target-triple arm-linux-gnueabi \
---runtime-mode debug \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_debug_arm
-```
+- **tizen-x86-debug**
 
-</details>
-<details>
-<summary><b>tizen-arm64-release</b></summary><p>
+  ```sh
+  flutter/tools/gn \
+  --target-os linux \
+  --linux-cpu x86 \
+  --no-goma \
+  --target-toolchain `pwd`/flutter/ci/tizen/toolchains \
+  --target-sysroot `pwd`/flutter/ci/tizen/sysroot/x86 \
+  --target-triple i686-linux-gnu \
+  --runtime-mode debug \
+  --enable-fontconfig \
+  --disable-desktop-embeddings
+  ninja -C out/linux_debug_x86 flutter_engine_library
+  ```
 
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm64 \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-linux-gnu \
---runtime-mode release \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_release_arm64
-```
-
-</details>
-<details>
-<summary><b>tizen-arm64-profile</b></summary><p>
-
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm64 \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-linux-gnu \
---runtime-mode profile \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_profile_arm64
-```
-
-</details>
-<details>
-<summary><b>tizen-arm64-debug</b></summary><p>
-
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu arm64 \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/arm64 \
---target-triple aarch64-linux-gnu \
---runtime-mode debug \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_debug_arm64
-```
-
-</details>
-<details>
-<summary><b>tizen-x86-debug</b> (emulator)</summary><p>
-
-```sh
-flutter/tools/gn \
---target-os linux \
---linux-cpu x86 \
---no-goma \
---target-toolchain `pwd`/tizen_tools/toolchains \
---target-sysroot `pwd`/tizen_tools/sysroot/x86 \
---target-triple i686-linux-gnu \
---runtime-mode debug \
---enable-fontconfig \
---no-full-dart-sdk \
---no-build-embedder-examples \
---embedder-for-target \
---build-tizen-shell
-ninja -C out/linux_debug_x86
-```
-
-</details>
-
-The output binaries (`libflutter_*.so`) are generated in `out/linux_[mode]_[arch]`.
-
-Tip: You can reduce the total build time by specifying build target names. For example,
-
-```sh
-ninja -C out/linux_release_arm tizen
-ninja -C out/linux_release_arm flutter_tizen_wearable
-ninja -C out/linux_release_arm flutter_tizen_unittests
-ninja -C out/linux_release_arm clang_x64/gen_snapshot
-```
+If the build is successful, the output artifacts (`libflutter_engine.so`) can be found in `out/linux_[mode]_[arch]`.
 
 ## Using local engines with the flutter-tizen tool
 
-To test the engine you've just built, you need to replace the tool's cached artifacts with your own binaries (do not use the `--local-engine` option). For example, if your engine has been built for tizen-arm-release, you can use these commands:
+To build an app (TPK) with the output `libflutter_engine.so`, you need to copy the file into the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool's cached artifacts directory. (Do not use the tool's `--local-engine` option.)
 
-```bash
+For example, if your engine was built for **tizen-arm-release**, you can use the following commands.
+
+```sh
 FLUTTER_TIZEN=$(dirname $(dirname $(which flutter-tizen)))
-cp out/linux_release_arm/libflutter_*.so $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-arm-release
+ARTIFACTS_DIR=$FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-arm-release
 
-# Optional: Copy tizen-common files if they were updated.
-cp -r out/linux_release_arm/{cpp_client_wrapper,icu,public} $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-common
-rm $FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-common/cpp_client_wrapper/engine_method_result.cc
+cp out/linux_release_arm/libflutter_engine.so $ARTIFACTS_DIR
+cp third_party/icu/flutter/icudtl.dat $ARTIFACTS_DIR
 ```

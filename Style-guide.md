@@ -10,12 +10,12 @@ If you're using Visual Studio Code, you can use the [**Dart**](https://marketpla
 
 ## C/C++
 
-Any C/C++ code in this project should follow [Google's C++ coding convention](https://google.github.io/styleguide/cppguide.html).
+Any C/C++ code in this project should follow [Google's C++ style guide](https://google.github.io/styleguide/cppguide.html).
 
 To verify formatting of your code with clang-format, install `clang-format-15` from https://apt.llvm.org and run:
 
 ```sh
-$ clang-format-15 [source_file]
+$ clang-format-15 [<file> ...]
 ```
 
 If you're using Visual Studio Code, you can use the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension to automatically format your code:
@@ -30,6 +30,16 @@ You might also read:
 - [Recommended settings for VS Code](https://github.com/flutter-tizen/flutter-tizen/wiki/Recommended-settings-for-VS-Code)
 - [Use of `auto` in the embedder code](https://github.com/flutter-tizen/engine/pull/275)
 - [Refactoring guide for the plugins repo](https://github.com/flutter-tizen/plugins/issues/354)
+
+## GN
+
+Any GN file (`.gn`) in the [embedder](https://github.com/flutter-tizen/embedder) repo should follow [Google's GN style guide](https://gn.googlesource.com/gn/+/main/docs/style_guide.md).
+
+After setting up the build environment by following the instructions in the repo's README, run the following command to format your GN file(s).
+
+```sh
+$ third_party/gn/gn format [<file> ...]
+```
 
 ## Python
 

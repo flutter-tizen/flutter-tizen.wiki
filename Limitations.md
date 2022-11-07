@@ -1,23 +1,24 @@
 ## General
 
-- The official [Flutter extension for VS Code](https://flutter.dev/docs/development/tools/vs-code) does not support Tizen devices. You can use [this workaround](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) to debug your app using the VS Code debugger and Flutter DevTools.
-- The flutter-tizen tool targets a single (latest stable) version of the Flutter framework. You can use one of [these tags](https://github.com/flutter-tizen/flutter-tizen/tags) to depend on an old version of the framework.
+- The official [Flutter extension for VS Code](https://docs.flutter.dev/development/tools/vs-code) does not support Tizen devices. You can use [this workaround](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) to debug your app using the VS Code debugger and Flutter DevTools.
+- The flutter-tizen tool always depends on the latest stable version of the Flutter framework. You can use one of [these tags](https://github.com/flutter-tizen/flutter-tizen/tags) to depend on an old version of the framework.
 - Tizen devices that are not listed in [#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not officially supported.
-- [Caching SkSL shaders](https://flutter.dev/docs/perf/rendering/shader) is not currently supported. This issue is being tracked by [engine#99](https://github.com/flutter-tizen/engine/issues/99).
-- [Add-to-app](https://flutter.dev/docs/development/add-to-app) is not currently supported. This issue is being tracked by [flutter-tizen#351](https://github.com/flutter-tizen/flutter-tizen/issues/351).
+- [Caching SkSL shaders](https://docs.flutter.dev/perf/shader#how-to-use-sksl-warmup) is not currently supported. This issue is being tracked by [engine#99](https://github.com/flutter-tizen/engine/issues/99).
 - Building a multi-arch TPK is not supported.
 - Dart-to-JavaScript (exporting to the web application format) is not supported. This issue is being tracked by [flutter-tizen#245](https://github.com/flutter-tizen/flutter-tizen/issues/245).
+- [Hosting a native platform view](https://docs.flutter.dev/development/platform-integration/android/platform-views) (NUI or EFL widget) within a Flutter app is not currently supported. This issue is being tracked by [flutter-tizen#459](https://github.com/flutter-tizen/flutter-tizen/issues/459).
 
 ## Plugins
 
 - Firebase-related plugins ([FlutterFire](https://firebase.flutter.dev)) are not currently available for Tizen devices. This issue is being tracked by [flutter-tizen#353](https://github.com/flutter-tizen/flutter-tizen/issues/353). You may also refer to the Firebase REST APIs or the [FlutterFire Dart SDK](https://github.com/invertase/flutterfire_desktop) preview.
 - Plugins cannot be invoked from non-root (secondary) isolates. See [plugins#123](https://github.com/flutter-tizen/plugins/issues/123#issuecomment-1084047022) for details.
 - Playing DRM-protected video content requires a partner-level certificate. See [flutter-tizen#217](https://github.com/flutter-tizen/flutter-tizen/issues/217#issuecomment-1074889457) for details.
-- The webview implementation ([webview_flutter_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/webview_flutter)) is buggy and not recommended for production use.
+- The webview plugin ([webview_flutter_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/webview_flutter)) is buggy and not recommended for production use.
+- There's currently no in-app purchase API available for Tizen. This issue is being tracked by [flutter-tizen#454](https://github.com/flutter-tizen/flutter-tizen/issues/454).
 
 ## APIs
 
-- Some system service functions are not implemented.
+- Some system service functions have not been implemented.
   - [`Clipboard`](https://api.flutter.dev/flutter/services/Clipboard-class.html): `getData`, `setData`, `hasStrings` (only works within an app but not across different apps).
   - [`SystemChrome`](https://api.flutter.dev/flutter/services/SystemChrome-class.html): `setApplicationSwitcherDescription`, `setSystemUIOverlayStyle`.
 - The dark mode is not supported by the platform. [`platformBrightness`](https://api.flutter.dev/flutter/widgets/MediaQueryData/platformBrightness.html) always reports `Brightness.light`.
@@ -26,7 +27,7 @@
   bool isTizen = Platform.environment.containsKey('TIZEN_API_VERSION');
   ```
 - Some [accessibility features](https://docs.flutter.dev/development/accessibility-and-localization/accessibility) may not be supported on some devices. See [flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151#issuecomment-1064857205) for details.
-- [ToolbarOptions](https://api.flutter.dev/flutter/widgets/ToolbarOptions-class.html) are not displayed when using [`SelectableText`](https://api.flutter.dev/flutter/material/SelectableText-class.html) or [`EditableText`](https://api.flutter.dev/flutter/widgets/EditableText-class.html). This issue is being tracked by [flutter-tizen#240](https://github.com/flutter-tizen/flutter-tizen/issues/240).
+- [ToolbarOptions](https://api.flutter.dev/flutter/widgets/ToolbarOptions-class.html) are by default not displayed when using [`SelectableText`](https://api.flutter.dev/flutter/material/SelectableText-class.html) or [`EditableText`](https://api.flutter.dev/flutter/widgets/EditableText-class.html). See [flutter-tizen#240](https://github.com/flutter-tizen/flutter-tizen/issues/240#issuecomment-1114496833) for a workaround.
 - Layout dimensions do not change when a software keyboard is shown. This issue is being tracked by [flutter-tizen#70](https://github.com/flutter-tizen/flutter-tizen/issues/70).
 
 ## TV limitations

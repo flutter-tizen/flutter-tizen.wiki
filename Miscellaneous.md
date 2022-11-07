@@ -1,38 +1,36 @@
-## Getting the latest engine/embedder
+## Getting the latest embedder
 
-Pre-built engine and embedder artifacts are automatically released on https://github.com/flutter-tizen/engine/releases after a new engine commit is merged. These beta releases are untested and unstable, and may have bugs or incompatible API changes. To download one of the beta releases,
+Pre-built embedder artifacts are automatically released at https://github.com/flutter-tizen/embedder/releases when a new commit is merged. These pre-releases are untested and unstable, and may have bugs or incompatible API changes. If you want to download any of the pre-releases, follow the below instructions.
 
-1. Open the `bin/internal/engine.version` file of your flutter-tizen installation.
-1. Overwrite the file with the corresponding commit hash in https://github.com/flutter-tizen/engine/releases.
-1. Done. Build your app with the `flutter-tizen build tpk` or `flutter-tizen run` command.
-
-Note: The artifacts are downloaded to the `flutter/bin/cache/artifacts/engine` directory of your flutter-tizen installation.
+1. Go to https://github.com/flutter-tizen/embedder/commits/master and find your target commit hash.
+1. Open the `bin/internal/embedder.version` file in your flutter-tizen installation directory and overwrite the file with the commit hash you found in the previous step.
+1. Done. Build your app with either the `flutter-tizen build tpk` or `flutter-tizen run` command.
 
 If you want to test a PR that hasn't even been merged yet, follow these steps:
 
-1. Download and install [**GitHub CLI**](https://cli.github.com/manual/installation) if it's not installed. If you're using GitHub CLI for the first time, make sure to log in by typing `gh auth login`.
+1. Download and install [**GitHub CLI**](https://cli.github.com/manual/installation) if it's not already installed. If you're using GitHub CLI for the first time, make sure to log in by typing `gh auth login`.
 1. Go to the **Checks** tab of your target PR and click the job name (**Build**) from the left sidebar.
-1. Find the **Run ID** from the URL of the Summary page. For example, if the URL is as follows, the Run ID is `1590418014`.<p>
+1. Find the **Run ID** from the URL of the **Summary** page. For example, if the URL is as follows, the Run ID is `1234567890`.<p>
    ```
-   https://github.com/flutter-tizen/engine/actions/runs/1590418014
+   https://github.com/flutter-tizen/embedder/actions/runs/1234567890
    ```
-1. Run the following command(s) to download build artifacts. Replace `[RUN_ID]` with the Run ID you found in the previous step.<p>
+1. Run the following command(s) to invalidate cached artifacts and download new artifacts. Replace `[RUN_ID]` with the Run ID you found in the previous step.<p>
    ```sh
    # Linux/macOS (Bash/Zsh)
-   TIZEN_ENGINE_GITHUB_RUN_ID=[RUN_ID] flutter-tizen precache --tizen --force
+   GITHUB_EMBEDDER_RUN_ID=[RUN_ID] flutter-tizen precache --tizen
 
    # Windows (PowerShell)
-   $env:TIZEN_ENGINE_GITHUB_RUN_ID = [RUN_ID]
-   flutter-tizen precache --tizen --force
-   $env:TIZEN_ENGINE_GITHUB_RUN_ID = ''
+   $env:GITHUB_EMBEDDER_RUN_ID = [RUN_ID]
+   flutter-tizen precache --tizen
+   $env:GITHUB_EMBEDDER_RUN_ID = ''
    ```
-1. Done. Build your app with the `flutter-tizen build tpk` or `flutter-tizen run` command.
+1. Done. Build your app with either the `flutter-tizen build tpk` or `flutter-tizen run` command.
 
 ## Running flutter-tizen on WSL (Windows Subsystem for Linux)
 
 Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connected via USB, since WSL2 doesn't support USB pass-through.
 
-1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. Also install emulator packages using _Package Manager_ if you need.
+1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. You may also install emulator packages using _Package Manager_ if you need.
 
 1. (Linux) Install Tizen Studio using the CLI installer. On Ubuntu 20.04, for example:
 
@@ -42,7 +40,7 @@ Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connec
    sudo apt install curl pciutils zip libncurses5 python libpython2.7
 
    # Download and install Tizen Studio.
-   curl -o installer.bin http://download.tizen.org/sdk/Installer/tizen-studio_4.6/web-cli_Tizen_Studio_4.6_ubuntu-64.bin
+   curl -o installer.bin http://download.tizen.org/sdk/Installer/tizen-studio_5.0/web-cli_Tizen_Studio_5.0_ubuntu-64.bin
    chmod a+x installer.bin && ./installer.bin --accept-license
    rm installer.bin
 

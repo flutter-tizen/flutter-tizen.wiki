@@ -332,27 +332,28 @@ Note: You can also use GDB instead of LLDB according to your preference. You sho
 
 ### Resolving engine and embedder symbols
 
-The engine and embedder symbols are stripped out and thus not shown in the backtrace by default. If you want to load symbols of `libflutter_engine.so` (engine) or `libflutter_tizen_*.so` (embedder), follow the instructions below.
+Engine and embedder symbols are stripped out and thus not shown in the backtrace by default. If you want to load symbols of `libflutter_engine.so` (engine) or `libflutter_tizen*.so` (embedder), follow the instructions below.
 
-1. Download symbols that match your device's architecture by running the following command.
+1. Download embedder symbols that match your device's architecture by running the following command.
 
    ```
    $ flutter-tizen-gdb --download-symbols
-   Downloading tizen-x86-debug_symbols.zip... Done
+   Downloading tizen-5.5-x86_symbols... Done
+   Downloading tizen-6.5-x86_symbols... Done
    The downloaded symbols can be found at "symbols/".
    ```
 
-1. Copy the downloaded symbols to the device. (Choose either `debug` or `release` depending on the running/crashed app's runtime mode.)
+   Note: Engine symbols can be manually downloaded from https://github.com/flutter-tizen/engine/releases.
+
+1. Copy the downloaded symbols to the device's `/tmp` directory. (Choose `tizen-5.5` unless your app is targeting Tizen 6.5 or above.)
 
    ```
-   $ sdb push symbols/tizen-x86-debug/libflutter_*.so /tmp
+   $ sdb push symbols/tizen-5.5-x86/libflutter_*.so /tmp
    ```
 
 1. Load the symbols in LLDB. (Replace `_mobile` with your device's profile.)
 
    ```
-   (lldb) add-dsym /tmp/libflutter_engine.so
-   symbol file '/tmp/libflutter_engine.so' has been added to ...
    (lldb) add-dsym /tmp/libflutter_tizen_mobile.so
    symbol file '/tmp/libflutter_tizen_mobile.so' has been added to ...
    ```

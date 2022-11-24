@@ -19,7 +19,7 @@ $ flutter-tizen create -t module my_flutter
 
 This creates a directory called `my_flutter` with some Dart code to get you started and a hidden `.tizen` directory. The `.tizen` directory contains a Tizen project that helps you run a barebones standalone version of the module via `flutter-tizen run`.
 
-To allow your Tizen app to reference the module, the module needs to be built once. The following command will compile the module's Dart code and generate relevant files and directories in `my_flutter/build/tizen/module`.
+To allow your Tizen app to reference the module, the module needs to be built once. The following command will compile the module's Dart code and generate output artifacts in `my_flutter/build/tizen/module`.
 
 ```sh
 $ cd my_flutter
@@ -38,13 +38,15 @@ To let your app depend on the module created in the above (`my_flutter/build/tiz
 </PropertyGroup>
 
 <ItemGroup>
-  <PackageReference Include="Tizen.Flutter.Embedding" Version="1.0.0" />
+  <PackageReference Include="Tizen.Flutter.Embedding" Version="1.0.0"/>
 </ItemGroup>
 ```
 
+Make sure to replace `1.0.0` with the latest version of the nuget package available at [nuget.org](https://www.nuget.org/packages/Tizen.Flutter.Embedding).
+
 ## Adding a Flutter view
 
-Once you have added the Flutter module as a dependency, the last thing you have to do is to add an `NUIFlutterView` (or `ElmFlutterView`) instance to the app's view hierarchy. Here's a full example.
+Once you have added the Flutter module as a dependency, the last thing you have to do is to add an [`NUIFlutterView`](https://github.com/flutter-tizen/flutter-tizen/blob/master/embedding/csharp/Tizen.Flutter.Embedding/NUIFlutterView.cs) (or [`ElmFlutterView`](https://github.com/flutter-tizen/flutter-tizen/blob/master/embedding/csharp/Tizen.Flutter.Embedding/ElmFlutterView.cs)) instance to the app's view hierarchy. Here's a full example.
 
 ```csharp
 using Tizen.Flutter.Embedding;
@@ -143,7 +145,7 @@ if (flutterView2.RunEngine())
 
 ## Debugging
 
-You can run your Flutter module as a standalone app using `flutter-tizen run` to use [hot reload](https://docs.flutter.dev/development/tools/hot-reload) and all other [DevTools](https://docs.flutter.dev/development/tools/devtools/overview) features. For how to debug the app in VS Code, read [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md).
+You can run your Flutter module as a standalone app using `flutter-tizen run` to use [hot reload](https://docs.flutter.dev/development/tools/hot-reload) and any other [DevTools](https://docs.flutter.dev/development/tools/devtools/overview) features. For how to debug the app in VS Code, read [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md).
 
 If you want to debug a Flutter module running inside a Tizen app (not launched via `flutter-tizen run`), you need to first find the running Dart VM's observatory URI.
 

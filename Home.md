@@ -12,6 +12,7 @@ Please read the project's [**README.md**](https://github.com/flutter-tizen/flutt
 ### App development
 
 - [TPK installation troubleshooting](TPK-installation-troubleshooting)
+- [Adding to existing app](Adding-to-existing-app)
 - [Application types](Application-types)
 - [Watch app development](Watch-app-development)
 - [Key mapping](Key-mapping)

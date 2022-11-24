@@ -1,6 +1,8 @@
 You don't have to rewrite your existing Tizen app in Flutter all at once. Flutter can partially be integrated into your Tizen app as a [**module**](https://docs.flutter.dev/development/add-to-app).
 
-_Note:_ Although the target app can be either an EFL (C++/C#) or NUI (C#) app, EFL is not actively being maintained by the code owner and will be deprecated in the future. If your app is based on EFL, we recommend migrating the entire app to either NUI or Flutter. In this document, we will focus on NUI apps only.
+<p align="center"><img src="https://user-images.githubusercontent.com/40190588/203703382-eac0b4dd-6ab9-4ad2-9312-890d527fab04.png" width="240"/></p>
+
+_Note:_ Although the target app can be either an [EFL](https://docs.tizen.org/application/native/guides/ui/efl) (C++/C#) or [NUI](https://docs.tizen.org/application/dotnet/guides/nui/overview) (C#) app, EFL is not actively being maintained by the code owner and will be deprecated in the future. If your app is based on EFL, we recommend migrating the entire app to either NUI or Flutter. In this document, an NUI app will be used as an example.
 
 _Note:_ The target API version of the app must be 6.5 or higher.
 

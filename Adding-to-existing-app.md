@@ -81,7 +81,7 @@ class App : NUIApplication
     {
         base.OnTerminate();
 
-        if (flutterView != null && flutterView.IsRunning)
+        if (flutterView != null)
         {
             // The view must be explicitly destroyed if it's no longer used.
             flutterView.Destroy();
@@ -118,20 +118,26 @@ Then you can configure multiple instances of `NUIFlutterView` in the app code as
 
 ```csharp
 // Run a Flutter view whose entry point is "main".
-var flutterView1 = new NUIFlutterView();
+var flutterView1 = new NUIFlutterView()
+{
+    Size2D = new Size2D(600, 400),
+};
 if (flutterView1.RunEngine())
 {
     GeneratedPluginRegistrant.RegisterPlugins(flutterView1.Engine);
+    container.Add(flutterView1);
 }
 
 // Run another Flutter view whose entry point is "anotherMain".
 var flutterView2 = new NUIFlutterView()
 {
     Engine = new FlutterEngine("anotherMain"),
+    Size2D = new Size2D(600, 400),
 };
 if (flutterView2.RunEngine())
 {
     GeneratedPluginRegistrant.RegisterPlugins(flutterView2.Engine);
+    container.Add(flutterView2);
 }
 ```
 

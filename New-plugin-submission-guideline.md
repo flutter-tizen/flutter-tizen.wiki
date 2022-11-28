@@ -46,6 +46,7 @@ Please read the following requirements before you submit a new package to [flutt
 - If you're implementing an existing federated plugin, add its platform interface package to `dependencies`. ([example](https://github.com/flutter-tizen/plugins/blob/master/packages/battery_plus/pubspec.yaml))
 - Remove any unused `dependencies` or `dev_dependencies` and unnecessary comments from `pubspec.yaml` and `example/pubspec.yaml`.
 - Sort `dependencies` and `dev_dependencies` alphabetically.
+- Prefer double quotes (`""`) over single quotes (`''`).
 
 ## tizen-manifest.xml
 

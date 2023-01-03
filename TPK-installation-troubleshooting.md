@@ -82,4 +82,14 @@
   - Checklist:
     - The package API version may not be compatible with the selected device.
   - Possible solutions:
-    - Change the target API version of your package by modifying `tizen-manifest.xml`.
+    - Lower the target API version of your package by editing `tizen-manifest.xml`.
+
+- #### Operation not allowed [-4] failed: Load archive info fail
+  ```
+  __return_cb req_id[1] pkg_type[] pkgid[] key[start] val[install]
+  __return_cb req_id[1] pkg_type[] pkgid[] key[error] val[-4] error message: :Load archive info fail
+  __return_cb req_id[1] pkg_type[] pkgid[] key[end] val[fail]
+  processing result : Operation not allowed [-4] failed
+  ```
+  - Possible solutions:
+    - Try rebooting your device.

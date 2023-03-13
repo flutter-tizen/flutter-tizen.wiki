@@ -274,7 +274,7 @@ Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
    bash-3.2# rm /tmp/[.rpm]
    ```
 
-Note: You can also use GDB instead of LLDB according to your preference. You should install all dependent packages (`libpython`, `db4`, `python`) before installing the GDB RPM package.
+Note: You can also use GDB instead of LLDB if you prefer. You need to install all dependent packages (`libpython`, `db4`, and `python`) before installing the GDB RPM package.
 
 ### a. Live debugging
 
@@ -299,7 +299,7 @@ Note: You can also use GDB instead of LLDB according to your preference. You sho
 
 ### b. Debugging core dumps
 
-1. A dump file is generated in `/opt/usr/share/crash/dump` after your app crashes. Extract a `.coredump` file from the zipped archive. For example,
+1. A dump file will be created in `/opt/usr/share/crash/dump` after your app crashes. Extract a `.coredump` file from the zipped archive. For example,
 
    ```sh
    bash-3.2# cd /home/owner/share
@@ -321,7 +321,7 @@ Note: You can also use GDB instead of LLDB according to your preference. You sho
        ...
    ```
 
-   Note: If you can't see any symbols from the backtrace (as shown below), it is likely that the crashed app has been launched from a loader process. Make sure to launch your app always without loader process (`app_launcher -e`).
+   Note: If you can't see any symbols from the backtrace (as shown below), it is likely that the crashed app was launched from a loader process. Make sure to always launch your app without a loader process (`app_launcher -e`).
 
    ```sh
    (lldb) bt
@@ -332,11 +332,11 @@ Note: You can also use GDB instead of LLDB according to your preference. You sho
 
 ### Resolving engine and embedder symbols
 
-Engine and embedder symbols are stripped out and thus not shown in the backtrace by default. If you want to load symbols of `libflutter_engine.so` (engine) or `libflutter_tizen*.so` (embedder), follow the instructions below.
+Engine and embedder symbols are stripped out and therefore not shown in the backtrace by default. If you want to load symbols of the engine (`libflutter_engine.so`) or the embedder (`libflutter_tizen*.so`) during debugging, follow the instructions below.
 
-1. Download embedder symbols that match your device's architecture by running the following command.
+1. Download embedder symbols that match the architecture of your device by running the following command.
 
-   ```
+   ```sh
    $ flutter-tizen-gdb --download-symbols
    Downloading tizen-5.5-x86_symbols... Done
    Downloading tizen-6.5-x86_symbols... Done
@@ -347,7 +347,7 @@ Engine and embedder symbols are stripped out and thus not shown in the backtrace
 
 1. Copy the downloaded symbols to the device's `/tmp` directory. (Choose `tizen-5.5` unless your app is targeting Tizen 6.5 or above.)
 
-   ```
+   ```sh
    $ sdb push symbols/tizen-5.5-x86/libflutter_*.so /tmp
    ```
 
@@ -357,3 +357,5 @@ Engine and embedder symbols are stripped out and thus not shown in the backtrace
    (lldb) add-dsym /tmp/libflutter_tizen_mobile.so
    symbol file '/tmp/libflutter_tizen_mobile.so' has been added to ...
    ```
+
+   If you're using GDB, you can replace `add-dsym` with `add-symbol-file`.

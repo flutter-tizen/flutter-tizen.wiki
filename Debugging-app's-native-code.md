@@ -1,9 +1,6 @@
-Your app may contain some native (C/C++) source code if the app language is C++ or it depends on one or more native plugins. A source-level debugger like GDB/LLDB can be used to debug your native code, e.g. by setting breakpoints and examining variables.
+Your app may contain some native (C/C++) source code if the app language is C++ or if it depends on one or more native plugins. A source-level debugger like GDB/LLDB can be used to debug your native code, e.g. by setting breakpoints and examining variables.
 
-**See also**
-
-- [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md) (debugging Dart code)
-- [Debugging the engine and embedder](https://github.com/flutter-tizen/flutter-tizen/wiki/Debugging-the-engine-and-embedder) (for engine and embedder developers)
+Note: If you want to debug your app's Dart code but not the native code, you may want to read [Debugging apps](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/debug-app.md).
 
 ## Support status
 
@@ -22,7 +19,7 @@ Your app may contain some native (C/C++) source code if the app language is C++ 
 | **C++ (native app)** | ✔️ | ✔️ |
 | **C# (.NET app)** | ❌ | ✔️ |
 
-Note that LLDB is applicable for local (CLI) debugging only and requires a super user privilege. If your app's current langauge is **C#**, you may (temporarily) switch the language to **C++** as follows to enable GDB support:
+Note that LLDB is applicable for local (CLI) debugging only and requires superuser privileges. If your app's current language is **C#**, you may (temporarily) switch the language to **C++** to enable GDB support as follows:
 
 ```sh
 # Go to the app project directory and back up the "tizen" directory.
@@ -38,9 +35,9 @@ $ flutter-tizen create --tizen-language cpp .
 
 Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
-1. Build an app that you want to debug in debug mode and install to your device.
+1. Build an app that you want to debug in debug mode and install it on your device.
 
-1. Start the app without loader process using the `app_launcher -e` (or `flutter-tizen run`) command.
+1. Start the app without a loader process using the `app_launcher -e` (or `flutter-tizen run`) command.
 
    ```sh
    # Stop if already running.
@@ -50,7 +47,7 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
    $ sdb shell app_launcher -e [APP_ID]
    ```
 
-   Note: You can debug an already running app **only if** it has been launched without loader process. To always launch the app without loader process, set the `direct-launch` metadata value to `yes` in your `tizen-manifest.xml`:
+   Note: You can debug an already running app **only if** it was launched without a loader process. To always launch the app without loader process, set the `direct-launch` metadata value to `yes` in your `tizen-manifest.xml`:
 
    ```xml
    <ui-application ...>
@@ -58,7 +55,7 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
    </ui-application>
    ```
 
-   Do not include this metadata when you create a release build of your app as it affects the app's startup performance.
+   Do not include this metadata when you create a release build of your app as it affects the startup performance of the app.
 
 1. Go to the app project directory and run `flutter-tizen-gdb`.
 
@@ -76,11 +73,11 @@ Note: If your device is rooted, make sure to `sdb root off` before proceeding.
 
    Note: Python 3.6 or above is required to run `flutter-tizen-gdb`. If you are on Windows, you can use the `python3` command to run the script (`flutter-tizen/bin/flutter-tizen-gdb`) directly.
 
-   If successful, you will see a message that says **gdbserver** is listening for a debug connection. You can start GDB either from the command line (for CLI debugging) or by using VS Code's built-in debugger (for GUI debugging) to connect to the gdbserver.
+   If successful, you will see a message saying that **gdbserver** is listening for a debug connection. You can start GDB either from the command line (for CLI debugging) or by using VS Code's built-in debugger (for GUI debugging) to connect to the gdbserver.
 
 ### a. Connecting from the command line
 
-Entering the `r` command will open a GDB client process in the same window. Once a debug session starts, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
+Entering the `r` command will open a GDB client process in the same window. Once a debug session is started, you can start debugging by typing any GDB command (such as `bt` and `b`) in the debugger console.
 
 ```sh
 Enter a command: r
@@ -123,7 +120,7 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
    }
    ```
 
-1. Launch **VS Code** and install the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension if it's not installed.
+1. Launch **VS Code** and install the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension if it's not already installed.
 
 1. Open the app project folder (or add to the workspace).
 
@@ -131,11 +128,11 @@ Reading symbols from target:/opt/usr/globalapps/com.example.my_app/bin/../lib/li
 
 1. Replace the content of the file with the debug configuration you obtained in the above.
 
-1. Make sure **flutter-tizen: gdb** is now selected as an active debug configuration.
+1. Make sure **flutter-tizen: gdb** is now selected as the active debug configuration.
 
    ![Debug configuration](https://user-images.githubusercontent.com/40190588/147911816-579a8f29-38d9-4dce-970d-31c051396141.png)
 
-1. Click the Run (▷) button or press `F5` to start debugging. Once a debug session starts, the **Debug toolbar** will appear on the top of the editor. (It might take a while for the debugger to connect to the remote gdbserver according to your connection speed.)
+1. Click the Run (▷) button or press `F5` to start debugging. Once a debug session is started, the **Debug toolbar** will appear at the top of the editor. (It may take a while for the debugger to connect to the remote gdbserver depending on your connection speed.)
 
 ### Starting an app in a paused state
 
@@ -164,7 +161,7 @@ If you want to set breakpoints or run GDB commands before your app starts, you h
    $ flutter-tizen-gdb -p 29991
    ```
 
-1. Start a debug session either from the command line or VS Code. You can enter `c` to resume the app from the paused state.
+1. Start a debug session either from the command line or from VS Code. You can enter `c` to resume the app from the paused state.
 
    ```sh
    0xb774fae0 in ?? () from target:/lib/ld-linux.so.2
@@ -257,7 +254,7 @@ If you want to set breakpoints or run GDB commands before your app starts, you h
 
 ## Local debugging with LLDB
 
-Note: LLDB is available for **rooted** devices (such as a mobile emulator) only.
+Note: LLDB is only available for **rooted** devices (such as a mobile emulator).
 
 ### Installation
 
@@ -330,9 +327,9 @@ Note: You can also use GDB instead of LLDB if you prefer. You need to install al
        frame #1: 0xbff39a4c
    ```
 
-### Resolving engine and embedder symbols
+## Resolving engine and embedder symbols
 
-Engine and embedder symbols are stripped out and therefore not shown in the backtrace by default. If you want to load symbols of the engine (`libflutter_engine.so`) or the embedder (`libflutter_tizen*.so`) during debugging, follow the instructions below.
+Engine and embedder symbols are stripped out and therefore not shown in the backtrace by default. If you want to load symbols of the engine (`libflutter_engine.so`) or embedder (`libflutter_tizen*.so`) during debugging, follow the instructions below.
 
 1. Download embedder symbols that match the architecture of your device by running the following command.
 
@@ -343,19 +340,75 @@ Engine and embedder symbols are stripped out and therefore not shown in the back
    The downloaded symbols can be found at "symbols/".
    ```
 
-   Note: Engine symbols can be manually downloaded from https://github.com/flutter-tizen/engine/releases.
+   Engine symbols can be manually downloaded from https://github.com/flutter-tizen/engine/releases. Note that the engine symbols cannot be loaded during remote debugging via gdbserver (due to the compiler and debugger version mismatch). Engine symbols can only be resolved during local debugging with LLDB.
 
-1. Copy the downloaded symbols to the device's `/tmp` directory. (Choose `tizen-5.5` unless your app is targeting Tizen 6.5 or above.)
+1. If you're debugging with LLDB, copy the downloaded symbols to the device's `/tmp` directory. Skip this step if you're debugging with gdbserver.
 
    ```sh
    $ sdb push symbols/tizen-5.5-x86/libflutter_*.so /tmp
    ```
 
-1. Load the symbols in LLDB. (Replace `_mobile` with your device's profile.)
+   Choose `tizen-5.5` unless your app is targeting Tizen 6.5 or higher.
 
-   ```
+1. Load the symbols. (Replace `_mobile` with your device's profile.)
+
+   ```sh
+   (gdb) add-symbol-file /path/to/libflutter_tizen_mobile.so
+   Reading symbols from ...
+   
+   or
+
    (lldb) add-dsym /tmp/libflutter_tizen_mobile.so
    symbol file '/tmp/libflutter_tizen_mobile.so' has been added to ...
    ```
 
-   If you're using GDB, you can replace `add-dsym` with `add-symbol-file`.
+   If you're debugging with gdbserver, you can just use the host file system paths to locate the symbol files. Otherwise, use the absolute paths to the symbol files you copied in the previous step.
+
+### Resolving more symbols
+
+- Symbols for system libraries are available from the Tizen package repository. For example, if you have downloaded and installed the `ecore-core-debuginfo` debug package, you can load it into LLDB using the `add-dsym` command as follows.
+
+  ```sh
+  (lldb) add-dsym /usr/lib/debug/usr/lib/libecore.so.1.25.0.debug
+  ```
+
+- Released symbols that are available for download contain [limited debug information](https://gcc.gnu.org/onlinedocs/gcc/Debugging-Options.html) (g0) which may not be sufficient for general purpose debugging. You may want to build the [engine](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source) or [embedder](https://github.com/flutter-tizen/embedder) from source to generate additional debug information (`g2`). You need to modify `build/config/compiler/BUILD.gn` (engine) or `build/config/BUILDCONFIG.gn` (embedder) as follows before running the build.
+
+  ```patch
+  @@ -907,6 +903,6 @@ config("minimal_symbols") {
+
+   config("no_symbols") {
+     if (!is_win) {
+  -    cflags = [ "-g0" ]
+  +    cflags = [ "-g2" ]
+     }
+   }
+  ```
+  ```patch
+  @@ -7,7 +7,7 @@ declare_args() {
+     #   2 means regular build with symbols.
+     #   1 means minimal symbols, usually enough for backtraces only.
+     #   0 means no symbols.
+  -  symbol_level = 1
+  +  symbol_level = 2
+
+     # Unoptimized build (a.k.a. debug build).
+     is_unopt = false
+   ```
+
+   Unstripped binaries can be found in the `so.unstripped` directory of the build directory after the build.
+
+- If the `add-symbol-file` command does not automatically resolve the base addresses of the loaded shared libraries, you can manually find the addresses using the `info share` command. In the following example, the addresses are `0xb53ee540` and `0xb74d7030`.
+
+  ```sh
+  (gdb) info share
+  0xb53ee540  0xb5fe6719  Yes (*)   target:/opt/usr/globalapps/com.example.my_app/lib/libflutter_engine.so
+  0xb74d7030  0xb7537b79  Yes (*)   target:/opt/usr/globalapps/com.example.my_app/lib/libflutter_tizen_mobile.so
+  ```
+
+  You can pass these addresses to the `add-symbol-file` command.
+
+  ```sh
+  (gdb) add-symbol-file /path/to/libflutter_engine.so 0xb53ee540
+  (gdb) add-symbol-file /path/to/libflutter_tizen_mobile.so 0xb74d7030
+  ```

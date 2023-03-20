@@ -24,18 +24,17 @@
   - [`setSystemUIOverlayStyle`](https://api.flutter.dev/flutter/services/SystemChrome/setSystemUIOverlayStyle.html)
 - The [`platformBrightness`](https://api.flutter.dev/flutter/widgets/MediaQueryData/platformBrightness.html) property always returns `Brightness.light` since the platform doesn't support Dark mode.
 - The `Platform.isTizen` property is not available from the [`dart:io`](https://api.flutter.dev/flutter/dart-io/dart-io-library.html) package. You may use the [`isTizen`](https://pub.dev/documentation/flutter_tizen/latest/flutter_tizen/isTizen.html) property from the [`flutter_tizen`](https://pub.dev/packages/flutter_tizen) package instead.
-- Some [accessibility features](https://docs.flutter.dev/development/accessibility-and-localization/accessibility) may not be supported on specific devices. See [flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151#issuecomment-1064857205) for details.
-- [ToolbarOptions](https://api.flutter.dev/flutter/widgets/ToolbarOptions-class.html) are [not by default displayed](https://github.com/flutter-tizen/flutter-tizen/issues/240) when using [`SelectableText`](https://api.flutter.dev/flutter/material/SelectableText-class.html) or [`EditableText`](https://api.flutter.dev/flutter/widgets/EditableText-class.html) ([`TextField`](https://api.flutter.dev/flutter/material/TextField-class.html)). You may explicitly provide a custom context menu by specifying the [`contextMenuBuilder`](https://api.flutter.dev/flutter/material/TextField/contextMenuBuilder.html) parameter of the widgets.
+- Some [accessibility features](https://docs.flutter.dev/development/accessibility-and-localization/accessibility) may not be supported on certain devices. See [flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151#issuecomment-1064857205) for details.
 - Layout dimensions do not change when a software keyboard is shown. This issue is being tracked by [flutter-tizen#70](https://github.com/flutter-tizen/flutter-tizen/issues/70).
 
 ## TV limitations
 
-- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or older) due to Samsung TV division's security policies. For more information, see [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
+- Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or earlier) due to Samsung TV division's security policies. More information can be found in [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
 - For a similar reason, apps created with the `--tizen-language cpp` option cannot be run on TV devices.
-- TV devices generally have more limitations than other types of devices. For example, the following sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
+- TV devices generally have more restrictions than other types of devices. For example, the following sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
 
 ## Performance
 
-- [Caching SkSL shaders](https://docs.flutter.dev/perf/shader#how-to-use-sksl-warmup) is not supported. The feature has been [disabled](https://github.com/flutter-tizen/engine/issues/99) because it significantly increases the app startup latency.
+- [SkSL shader caching](https://docs.flutter.dev/perf/shader#how-to-use-sksl-warmup) is not supported. This feature has been [disabled](https://github.com/flutter-tizen/engine/issues/99) because it significantly increases the app startup latency.
 - The Tizen embedder doesn't currently support the Vulkan rendering backend (only supports EGL and Evas GL). This issue is being tracked by [embedder#4](https://github.com/flutter-tizen/embedder/issues/4).
 - [Impeller](https://github.com/flutter/flutter/wiki/Impeller) is not currently available for Tizen. This issue is being tracked by [embedder#15](https://github.com/flutter-tizen/embedder/issues/15).

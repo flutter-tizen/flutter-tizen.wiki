@@ -7,6 +7,7 @@
 - Dart-to-JavaScript (exporting to the web application format) is not supported. This issue is being tracked by [flutter-tizen#245](https://github.com/flutter-tizen/flutter-tizen/issues/245).
 - [Hosting a native platform view](https://docs.flutter.dev/development/platform-integration/android/platform-views) (NUI or EFL widget) within a Flutter app is not currently supported. This issue is being tracked by [flutter-tizen#459](https://github.com/flutter-tizen/flutter-tizen/issues/459).
   - c.f. [Hosting a Flutter view](https://docs.flutter.dev/development/add-to-app) within a native platform view is already [supported](https://github.com/flutter-tizen/flutter-tizen/wiki/Adding-to-existing-app).
+- [App state restoration](https://api.flutter.dev/flutter/services/RestorationManager-class.html) is not automatically done by the framework because the required functionality is [not available](https://github.com/flutter-tizen/embedder/issues/11#issuecomment-1345788084) on Tizen.
 
 ## Plugins
 
@@ -32,9 +33,10 @@
 - Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or earlier) due to Samsung TV division's security policies. More information can be found in [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
 - For a similar reason, apps created with the `--tizen-language cpp` option cannot be run on TV devices.
 - TV devices generally have more restrictions than other types of devices. For example, the following sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
+- Changing the [appearance](https://api.flutter.dev/flutter/services/SystemMouseCursors-class.html) of the mouse cursor is not supported when a mouse is connected to the device.
 
 ## Performance
 
 - [SkSL shader caching](https://docs.flutter.dev/perf/shader#how-to-use-sksl-warmup) is not supported. This feature has been [disabled](https://github.com/flutter-tizen/engine/issues/99) because it significantly increases the app startup latency.
-- The Tizen embedder doesn't currently support the Vulkan rendering backend (only supports EGL and Evas GL). This issue is being tracked by [embedder#4](https://github.com/flutter-tizen/embedder/issues/4).
+- The Tizen embedder doesn't support the Vulkan rendering backend (only supports EGL and Evas GL). This issue is being tracked by [embedder#4](https://github.com/flutter-tizen/embedder/issues/4).
 - [Impeller](https://github.com/flutter/flutter/wiki/Impeller) is not currently available for Tizen. This issue is being tracked by [embedder#15](https://github.com/flutter-tizen/embedder/issues/15).

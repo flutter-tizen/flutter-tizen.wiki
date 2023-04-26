@@ -6,7 +6,6 @@
 ## Plugin developer
 
 1. Install the [**Dart**](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) and [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extensions.
-1. Create a plugin project and import to the workspace.
 1. Open the VS Code settings (JSON) by pressing `Ctrl`+`Shift`+`P` and typing `Preferences: Open User Settings (JSON)`.
 1. Customize the [default settings](https://code.visualstudio.com/docs/cpp/customize-default-settings-cpp) of the C/C++ extension as follows:<p>
    ```json
@@ -14,20 +13,21 @@
    "C_Cpp.default.includePath": [
        "${workspaceFolder}/**",
        "[SDK_PATH]/flutter/bin/cache/artifacts/engine/tizen-common/**",
-       "${HOME}/tizen-studio/platforms/tizen-4.0/wearable/rootstraps/wearable-4.0-device.core/usr/include/**"
+       "[SDK_PATH]/flutter/bin/cache/dart-sdk/include/**",
+       "${HOME}/tizen-studio/platforms/tizen-5.5/wearable/rootstraps/wearable-5.5-device.core/usr/include/**",
    ]
    ```
-   - `"[SDK_PATH]/flutter/.../tizen-common/**"`: Contains the C++ client wrapper and public embedder headers. Replace `[SDK_PATH]` with your own path to the **flutter-tizen** installation directory.
-   - `${HOME}/tizen-studio/.../include/**"`: Contains Tizen API headers. Change the value as necessary if `tizen-studio` has been installed to another location or if you want to use a different rootstrap.
+   - `"[SDK_PATH]/flutter/.../**"`: Contains common engine and embedder headers. Replace `[SDK_PATH]` with your own path to the **flutter-tizen** installation directory.
+   - `${HOME}/tizen-studio/.../**"`: Contains Tizen API headers. You can adjust the path as necessary if `tizen-studio` is installed in a different location or if you want to use a different rootstrap.
 1. Alternatively, if you want to customize the settings of individual folders in the workspace, press `Ctrl`+`Shift`+`P` and type `C/C++: Edit Configurations (JSON)` to open [`c_cpp_properties.json`](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference).
 
 ## Embedder developer
 
 1. Install the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension.
-1. Compile the [embedder](https://github.com/flutter-tizen/embedder) for arm and ensure that the `src/out/tizen_arm/compile_commands.json` file has been generated.
+1. Compile the [embedder](https://github.com/flutter-tizen/embedder) for arm and make sure the `src/out/tizen_arm/compile_commands.json` file has been generated.
 1. Add the root folder (`embedder`) to the workspace.
 1. Press `Ctrl`+`Shift`+`P` and type `C/C++: Edit Configurations (JSON)` to open [`c_cpp_properties.json`](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference).
-1. Configure properties in the JSON file as follows:<p>
+1. Configure the properties in the JSON file as follows:<p>
    ```json
    "includePath": [
      "${workspaceFolder}/src",

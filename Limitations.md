@@ -27,13 +27,13 @@
 - The `Platform.isTizen` property is not available from the [`dart:io`](https://api.flutter.dev/flutter/dart-io/dart-io-library.html) package. You may use the [`isTizen`](https://pub.dev/documentation/flutter_tizen/latest/flutter_tizen/isTizen.html) property from the [`flutter_tizen`](https://pub.dev/packages/flutter_tizen) package instead.
 - Some [accessibility features](https://docs.flutter.dev/development/accessibility-and-localization/accessibility) may not be supported on certain devices. See [flutter-tizen#151](https://github.com/flutter-tizen/flutter-tizen/issues/151#issuecomment-1064857205) for details.
 - Layout dimensions do not change when a software keyboard is shown. This issue is being tracked by [flutter-tizen#70](https://github.com/flutter-tizen/flutter-tizen/issues/70).
+- Changing the appearance of the mouse cursor using [`SystemMouseCursors`](https://api.flutter.dev/flutter/services/SystemMouseCursors-class.html) is supported on TV devices only. Only the `basic`, `click`, `none`, and `text` types are supported.
 
 ## TV limitations
 
 - Flutter apps cannot be run on 2020 or earlier TV models (Tizen 5.5 or earlier) due to Samsung TV division's security policies. More information can be found in [this comment](https://github.com/flutter-tizen/flutter-tizen/issues/199#issuecomment-906896886).
 - For a similar reason, apps created with the `--tizen-language cpp` option cannot be run on TV devices.
 - TV devices generally have more restrictions than other types of devices. For example, the following sdb commands are not supported by TV devices: `shell`, `dlog`, `push`, `pull`, `root`.
-- Changing the [appearance](https://api.flutter.dev/flutter/services/SystemMouseCursors-class.html) of the mouse cursor is not supported when a mouse is connected to the device.
 
 ## Performance
 

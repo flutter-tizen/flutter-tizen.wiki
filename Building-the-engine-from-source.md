@@ -20,13 +20,21 @@ You don't typically need to build the Flutter engine from source (even if you ar
 
    Note: `gclient sync` must be run every time the `DEPS` file is updated.
 
-1. Change `src/flutter`'s HEAD to track [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.3.7`,
+1. Change `src/flutter`'s HEAD to track [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.10.1`,
 
    ```sh
    cd src/flutter
-   git checkout flutter-3.3.7
+   git checkout flutter-3.10.1
    cd ..
    gclient sync -D --no-history --shallow
+   ```
+
+1. Open the `build/config/compiler/BUILD.gn` file and remove the following line.
+
+   ```patch
+    if (is_clang && !is_win && !is_mac && !is_ios && !is_wasm) {
+   -  ldflags += [ "-Wl,--undefined-version" ]
+    }
    ```
 
 1. `cd` into `flutter/ci/tizen` and run the following commands to build the LLVM toolchain from source.

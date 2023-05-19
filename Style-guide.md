@@ -1,6 +1,6 @@
 ## Dart
 
-Any Dart code in this project should follow [the Flutter repo's coding convention](https://github.com/flutter/flutter/wiki/Style-guide-for-Flutter-repo). Also, it is highly recommended to read the [Dart style guide](https://dart.dev/guides/language/effective-dart) before you start writing code.
+Any Dart code in this project should follow [the Flutter repo's coding convention](https://github.com/flutter/flutter/wiki/Style-guide-for-Flutter-repo). It is also highly recommended to read the [Dart style guide](https://dart.dev/guides/language/effective-dart) before you start writing code.
 
 If you're using Visual Studio Code, you can use the [**Dart**](https://marketplace.visualstudio.com/items?itemName=Dart-Code.dart-code) extension to automatically format and analyze your code:
 1. Install the **Dart** extension.
@@ -12,18 +12,18 @@ If you're using Visual Studio Code, you can use the [**Dart**](https://marketpla
 
 Any C/C++ code in this project should follow [Google's C++ style guide](https://google.github.io/styleguide/cppguide.html).
 
-To verify formatting of your code with clang-format, install `clang-format-15` from https://apt.llvm.org and run:
+To verify the formatting of your code with clang-format, install `clang-format-16` from https://apt.llvm.org and run:
 
 ```sh
-$ clang-format-15 [<file> ...]
+$ clang-format-16 [<file> ...]
 ```
 
-If you're using Visual Studio Code, you can use the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension to automatically format your code:
+If you're using Visual Studio Code, you can use the [**C/C++**](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension to format your code automatically:
 1. Install the **C/C++** extension.
 1. Enable **Format on Save** in the settings.
-1. (Optional) If you don't want to use `clang-format` bundled with the extension, you can specify your path to `clang-format` in the extension settings:<p>
+1. (Optional) If you don't want to use the extension's built-in `clang-format` executable, you can customize the `clang-format` path in the extension settings:<p>
    ```json
-   "C_Cpp.clang_format_path": "/usr/bin/clang-format-15",
+   "C_Cpp.clang_format_path": "/usr/bin/clang-format-16",
    ```
 
 You might also read:

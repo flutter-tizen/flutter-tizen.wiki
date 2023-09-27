@@ -1,36 +1,30 @@
 You can create three different types of app projects using the `flutter-tizen create` command.
 
-* [UI app (default)](#ui-app)
+* [UI app](#ui-app) (default)
 * [Service app](#service-app)
-* [Multi-project app (UI and service apps in one package)](#multi-project-app)
+* [Multi-project app](#multi-project-app)
 
 ## UI app
+
 This is the default type of application suited for most Flutter applications.
 
-### Creating a UI app
-To create a UI app project, use the `flutter-tizen create` command.
+To create a UI app project, use the `flutter-tizen create` command without specifying `--app-type`.
 
 ```bash
 flutter-tizen create app_name
 ```
 
-Optionally, you can use the `--tizen-language` option to specify a preferred language (C++ or C#).
-
-```bash
-flutter-tizen create --tizen-language cpp app_name
-```
-
 ## Service app
-Service apps are applications that run in the background and have no graphical user interface. They can be very useful in performing activities (such as getting sensor data in the background) that need to run periodically or continuously, but do not require any user intervention.
 
-### Creating a service app
-To create a service app project, use the `flutter-tizen create` command with the `--app-type service` option. The `--tizen-language` option can be used to specify your preferred language (C++ or C#).
+Service apps are applications that run in the background and do not have a graphical user interface. They can be useful for performing activities that need to run periodically or continuously, but do not require any user intervention (such as retrieving sensor data).
+
+To create a service app project, use the `flutter-tizen create` command with the `--app-type service` option.
 
 ```bash
-flutter-tizen create --tizen-language cpp --app-type service app_name
+flutter-tizen create --app-type service app_name
 ```
 
-The created project contains sample app code in its `lib/main.dart` file which looks like:
+The created project comes with sample code in `lib/main.dart` that looks like:
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -46,42 +40,37 @@ Future<void> main() async {
 }
 ```
 
-Please make sure to call `WidgetsFlutterBinding.ensureInitialized()` at the beginning of your app's `main` function. Without this call, you might not be able to use platform channels in your app.
+Please make sure to call `WidgetsFlutterBinding.ensureInitialized()` at the beginning of the `main` function to allow your app to access platform channels.
 
-### Changing app behaviors
-By default, service apps are not restarted automatically, but this behavior can be changed by setting the `auto-restart` and `on-boot` attributes in `tizen-manifest.xml`. For more information, please check the [Application Attributes](https://docs.tizen.org/application/native/guides/applications/service-app/#application-attributes) chapter in Tizen Docs.
+A service app is not launched automatically and must be explicitly launched by a UI app. It is also not automatically restarted when it is terminated or when the device is restarted.
 
-### Communication with service apps
-As service apps do not provide any UI to interact with, the only way to exchange commands and messages is to use the [messageport_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/messageport) plugin from the [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repository.
+Since service apps do not provide a user interface to interact with, the most effective way to exchange commands and messages with other apps is to use the [messageport_tizen](https://pub.dev/packages/messageport_tizen) plugin.
 
 ## Multi-project app
-A [multi-project app](https://docs.tizen.org/application/native/tutorials/process/app-dev-process/#developing-multiple-projects-as-a-combined-package) is an application that comes with both UI and service apps in one TPK package. It allows both parts of the apps to access their internal shared resources. The UI part can handle user interactions, and the service part can perform activities that need to run periodically or continuously but do not require any user intervention.
 
-### Creating a multi-project app
-To create a multi-project app, use the `flutter-tizen create` command with the `--app-type multi` option. Multi-project apps currently only support the C++ language.
+A [multi-project app](https://docs.tizen.org/application/native/tutorials/process/app-dev-process/#developing-multiple-projects-as-a-combined-package) is an application that has both UI and service apps in one TPK package. It allows both parts of the apps to access their internal shared resources. The UI part can handle user interactions, and the service part can perform operations that can run in the background.
+
+To create a multi-project app, use the `flutter-tizen create` command with the `--app-type multi` option.
 
 ```bash
-flutter-tizen create --tizen-language cpp --app-type multi app_name
+flutter-tizen create --app-type multi app_name
 ```
 
-The created project contains sample app code in its `lib/main.dart` file which looks like:
+The created project comes with sample code in `lib/main.dart` that looks like:
 
 ```dart
+// This function is the entry point for the UI app.
 void main() {
-  // Logic implemented in this function will be run in UI app.
   runApp(const MyApp());
 }
 
+// This function is the entry point for the service app.
 @pragma('vm:entry-point')
 void serviceMain() {
-  // Logic implemented in this function will be run in service app.
+  ...
 }
 ```
 
-### Changing app behaviors
-By default, service apps are not launched automatically. The `lib/main.dart` sample code provides a basic example of launching and stopping a service app from a UI app. The app developer should define at which point of the app lifecycle the service app should be launched and stopped.
+A service app is not launched automatically and must be explicitly launched by a UI app. The `lib/main.dart` sample code provides a basic example of launching and stopping a service app from a UI app. The app developer should define at which point of the app lifecycle the service app should be launched and stopped.
 
-By default, service apps are not restarted automatically, but this behavior can be changed by setting the `auto-restart` and `on-boot` attributes in `tizen-manifest.xml`. For more information, please check the [Application Attributes](https://docs.tizen.org/application/native/guides/applications/service-app/#application-attributes) chapter in Tizen Docs.
-
-### Communication with service apps
-As service apps do not provide any UI to interact with, the only way to exchange commands and messages is to use the [messageport_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/messageport) plugin from the [flutter-tizen/plugins](https://github.com/flutter-tizen/plugins) repository.
+Although the UI and service apps share the same source file, they run as separate processes and do not share memory (no global variable can be used). The most effective way to exchange commands and messages between the two apps is to use the [messageport_tizen](https://pub.dev/packages/messageport_tizen) plugin.

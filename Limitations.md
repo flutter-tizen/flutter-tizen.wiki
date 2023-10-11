@@ -12,9 +12,8 @@
 ## Plugins
 
 - Not all Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) are currently available for Tizen. This issue is being tracked by [flutter-tizen#353](https://github.com/flutter-tizen/flutter-tizen/issues/353).
-- Some plugins may not work on non-root (secondary) isolates by default. See [plugins#123](https://github.com/flutter-tizen/plugins/issues/123#issuecomment-1084047022) for details.
+- Some plugins may stop working after a hot restart in background (non-root) isolates. This issue is related to [flutter-tizen#516](https://github.com/flutter-tizen/flutter-tizen/pull/516).
 - The webview plugin ([webview_flutter_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/webview_flutter)) is currently unstable and not recommended for production use.
-- There's currently no in-app purchase API available for Tizen. This issue is being tracked by [flutter-tizen#454](https://github.com/flutter-tizen/flutter-tizen/issues/454).
 
 ## APIs
 

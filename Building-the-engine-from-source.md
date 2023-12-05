@@ -1,4 +1,4 @@
-You don't typically need to build the Flutter engine from source (even if you are a contributor to this project). Pre-built [engine artifacts](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app or embedder. The below instructions are only for who want to customize the Flutter engine internals.
+You don't typically need to build the Flutter engine from source (even if you are a contributor to this project). Pre-built [engine artifacts](https://github.com/flutter-tizen/engine/releases) are automatically downloaded when you build an app or embedder. The following instructions are only for those who want to customize the Flutter engine internals.
 
 ## Environment setup
 
@@ -18,13 +18,13 @@ You don't typically need to build the Flutter engine from source (even if you ar
    gclient sync --no-history --shallow
    ```
 
-   Note: `gclient sync` must be run every time the `DEPS` file is updated.
+   Note: This must be run every time the `DEPS` file is updated.
 
-1. Change `src/flutter`'s HEAD to track [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.10.1`,
+1. Change `src/flutter`'s HEAD to track [flutter-tizen/engine](https://github.com/flutter-tizen/engine)'s default branch. For example, if the current default branch is `flutter-3.16.2`,
 
    ```sh
    cd src/flutter
-   git checkout flutter-3.10.1
+   git checkout flutter-3.16.2
    cd ..
    gclient sync -D --no-history --shallow
    ```
@@ -55,7 +55,7 @@ You don't typically need to build the Flutter engine from source (even if you ar
 
 ## Compile
 
-`cd` into the buildroot (`src`) and run `ninja` build for your target arch and build mode.
+`cd` into the buildroot (`src`) and run the `ninja` build for your target arch and build mode.
 
 - **tizen-arm-release**
 
@@ -171,16 +171,27 @@ You don't typically need to build the Flutter engine from source (even if you ar
 
 If the build is successful, the output artifacts (`libflutter_engine.so`) can be found in `out/linux_[mode]_[arch]`.
 
-## Using local engines with the flutter-tizen tool
+## Using a locally-built engine with the flutter-tizen tool
 
-To build an app (TPK) with the output `libflutter_engine.so`, you need to copy the file into the [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen) tool's cached artifacts directory. (Do not use the tool's `--local-engine` option.)
-
-For example, if your engine was built for **tizen-arm-release**, you can use the following commands.
+The flutter-tizen tool accepts three global parameters: `local-engine-src-path`, `local-engine`, and `local-engine-host`. A typical invocation would be:
 
 ```sh
-FLUTTER_TIZEN=$(dirname $(dirname $(which flutter-tizen)))
-ARTIFACTS_DIR=$FLUTTER_TIZEN/flutter/bin/cache/artifacts/engine/tizen-arm-release
+flutter-tizen run --local-engine-src-path /path/to/engine/src --local-engine linux_debug_arm --local-engine-host host_debug
+```
 
-cp out/linux_release_arm/libflutter_engine.so $ARTIFACTS_DIR
-cp third_party/icu/flutter/icudtl.dat $ARTIFACTS_DIR
+For details, see https://github.com/flutter/flutter/wiki/The-flutter-tool#using-a-locally-built-engine-with-the-flutter-tool.
+
+You need to replace `linux_debug_arm` with the actual name for your build. If the kernel compiler fails with an `Unexpected Kernel Format Version` error, make sure you have set the `local-engine` parameter correctly (`debug`/`profile`/`release`). For release builds, you may need to run
+
+```sh
+ninja -C out/linux_release_arm generate_snapshot_bins
+```
+
+to generate the necessary kernel files.
+
+Another option is to manually copy the generated `libflutter_engine.so` file into the tool's cached artifacts directory (`flutter/bin/cache/artifacts/engine`), without using the `local-engine` parameter.
+
+```sh
+cp out/linux_debug_arm/libflutter_engine.so /path/to/engine/tizen-arm-debug
+cp third_party/icu/flutter/icudtl.dat /path/to/engine/tizen-arm-debug
 ```

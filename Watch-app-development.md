@@ -1,3 +1,6 @@
+> [!NOTE]
+> Galaxy Watch(Wearable profile) is no longer supported. (use [3.16.2](https://github.com/flutter-tizen/flutter-tizen/tags) or older releases)
+
 This page contains some useful tips for developing Flutter apps for Tizen watch devices.
 
 ## Changing the app language

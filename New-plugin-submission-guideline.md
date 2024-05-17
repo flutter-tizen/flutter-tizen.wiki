@@ -52,7 +52,7 @@ Please read the following requirements before you submit a new package to [flutt
 
 - The app label should be in the `[package_name]_example` format.
 - The package ID and app ID should be in the `org.tizen.[app_label]` format.
-- If your package supports both watch and TV devices, set the `name` of `profile` to `common`. Otherwise, use a specific profile name (e.g. `wearable`).
+- If your package supports both TV device and other devices, set the `name` of `profile` to `common`. Otherwise, use a specific profile name (e.g. `tv`).
 - List all required privileges and features if any.
 - Do not modify other parts of the file unless there's a special reason. Especially do not change the value of `api-version`.
 

@@ -47,7 +47,7 @@ Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connec
 
    # Install required packages using package-manager-cli.
    ~/tizen-studio/package-manager/package-manager-cli.bin install --accept-license \
-     NativeToolchain-Gcc-9.2 WEARABLE-5.5-NativeAppDevelopment-CLI cert-add-on
+     NativeToolchain-Gcc-9.2 IOT-Headed-6.0-NativeAppDevelopment-CLI cert-add-on
    ```
 
 1. (Linux) Install [flutter-tizen](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/linux-install.md) and add it to your PATH.

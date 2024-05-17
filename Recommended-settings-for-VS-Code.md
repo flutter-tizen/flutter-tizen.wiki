@@ -14,7 +14,7 @@
        "${workspaceFolder}/**",
        "[SDK_PATH]/flutter/bin/cache/artifacts/engine/tizen-common/**",
        "[SDK_PATH]/flutter/bin/cache/dart-sdk/include/**",
-       "${HOME}/tizen-studio/platforms/tizen-5.5/wearable/rootstraps/wearable-5.5-device.core/usr/include/**",
+       "${HOME}/tizen-studio/platforms/tizen-6.0/iot-headed/rootstraps/iot-headed-6.0-device.core/usr/include/**",
    ]
    ```
    - `"[SDK_PATH]/flutter/.../**"`: Contains common engine and embedder headers. Replace `[SDK_PATH]` with your own path to the **flutter-tizen** installation directory.

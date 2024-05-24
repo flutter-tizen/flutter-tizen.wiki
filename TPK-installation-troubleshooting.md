@@ -2,23 +2,23 @@
 
 - #### Check certificate error [-12] failed
   ```
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[install_percent] val[27]
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Invalid certificate chain with certificate in signature.:<-3>
-  (or)
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Device is not registered. Register this device first:<-30>
-  (or)
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[error] val[-12] error message: :Non trusted certificate is used. Register valid certificate:<-32>
-  __return_cb req_id[1] pkg_type[tpk] pkgid[PACKAGE_ID] key[end] val[fail]
-  processing result : Check certificate error [-12] failed
+  app_id[APPLICATION_ID] install start
+  app_id[APPLICATION_ID] installing[10]
+  app_id[APPLICATION_ID] installing[21]
+  app_id[APPLICATION_ID] install failed[118, -12], reason: Check certificate error :
+  spend time for wascmd is [1116]ms
   ```
+  - Other possible error messages:
+    - `Invalid certificate chain with certificate in signature.:<-3>`
+    - `Device is not registered. Register this device first:<-30>`
+    - `Non trusted certificate is used. Register valid certificate:<-32>`
   - Checklist:
-    - Do you have your own certificate? (Default certificates are only for emulators.)
-    - Is the certificate a Samsung certificate? (Tizen certificates are only for emulators.)
-    - Is the certificate valid (hasn't expired)?
-    - Did you connect a new device after creating a distributor certificate? Did you register the DUID of the device when creating the distributor certificate?
+    - Did you create a Samsung certificate profile?
+    - Are the author and distributor certificates valid (not expired)?
+    - Did you connect a new device (including emulator) after issuing a distributor certificate? Did you register the DUID of the device when creating the distributor certificate?
     - If you are using a headless system like WSL or connected to a remote host using SSH, did you unlock your GNOME keyring properly?
   - Possible solutions:
-    - Create a new Samsung certificate in Certificate Manager and set it active. You must have the **Samsung Certificate Extension** installed to create a Samsung certificate (use Package Manager to install the package).
+    - Create a Samsung certificate profile in Certificate Manager and set it active. You must have the **Samsung Certificate Extension** installed to create the profile (use Package Manager to install the package).
     - To register a new device to an existing certificate profile, create a new distributor certificate.
       1. Click the Add (+) button in Certificate Manager and choose Samsung certificate.
       1. In step 2 (Certificate Profile), select your existing profile. If you are asked whether you want to remove an existing author certificate, click **No**.

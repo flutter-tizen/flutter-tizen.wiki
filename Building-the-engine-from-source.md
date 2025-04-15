@@ -1,5 +1,5 @@
 > [!NOTE]
-> After flutter 3.29.0 version, flutter-tizen no longer uses the [flutter-tizen/engine](https://github.com/flutter-tizen/engine). If you are using flutter-tizen [3.27.1-tizen.1.0.0](https://github.com/flutter-tizen/flutter-tizen/releases/tag/3.27.1-tizen.1.0.0) version or earlier, please refer to the [old guide](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source-(old)).
+> After flutter 3.29.0 version, flutter-tizen no longer uses the [flutter-tizen/engine](https://github.com/flutter-tizen/engine). If you are using flutter-tizen [3.27.1](https://github.com/flutter-tizen/flutter-tizen/releases/tag/3.27.1) version or earlier, please refer to the [old guide](https://github.com/flutter-tizen/flutter-tizen/wiki/Building-the-engine-from-source-(old)).
 
 You don't typically need to build the Flutter engine from source (even if you are a contributor to this project). Pre-built [engine artifacts](https://github.com/flutter-tizen/flutter/releases) are automatically downloaded when you build an app or embedder. The following instructions are only for those who want to customize the Flutter engine internals.
 

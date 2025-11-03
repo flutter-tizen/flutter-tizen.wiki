@@ -46,7 +46,7 @@ Make sure to replace `1.0.0` with the latest version of the nuget package availa
 
 ## Adding a Flutter view
 
-Once you have added the Flutter module as a dependency, the last thing you have to do is to add an [`NUIFlutterView`](https://github.com/flutter-tizen/flutter-tizen/blob/master/embedding/csharp/Tizen.Flutter.Embedding/NUIFlutterView.cs) (or [`ElmFlutterView`](https://github.com/flutter-tizen/flutter-tizen/blob/master/embedding/csharp/Tizen.Flutter.Embedding/ElmFlutterView.cs)) instance to the app's view hierarchy. Here's a full example.
+Once you have added the Flutter module as a dependency, the last thing you have to do is to add an [`NUIFlutterView`](https://github.com/flutter-tizen/flutter-tizen/blob/master/embedding/csharp/Tizen.Flutter.Embedding/NUIFlutterView.cs) instance to the app's view hierarchy. Here's a full example.
 
 ```csharp
 using Tizen.Flutter.Embedding;

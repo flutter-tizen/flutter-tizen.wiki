@@ -14,6 +14,7 @@
 - Not all Firebase plugins ([FlutterFire](https://firebase.flutter.dev)) are currently available for Tizen. This issue is being tracked by [flutter-tizen#353](https://github.com/flutter-tizen/flutter-tizen/issues/353).
 - Some plugins may stop working after a hot restart in background (non-root) isolates. This issue is related to [flutter-tizen#516](https://github.com/flutter-tizen/flutter-tizen/pull/516).
 - The webview plugin ([webview_flutter_tizen](https://github.com/flutter-tizen/plugins/tree/master/packages/webview_flutter)) is currently unstable and not recommended for production use.
+- There have been several attempts to create a Flutter application for playing youtube video on TV, but all of them used webview_flutter_tizen. Currently, we do not provide a native embedded YouTube player. ([plugins/issues/517](https://github.com/flutter-tizen/plugins/issues/517), [plugins/issues/840](https://github.com/flutter-tizen/plugins/issues/840))
 
 ## APIs
 

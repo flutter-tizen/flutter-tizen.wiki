@@ -31,7 +31,7 @@
         1. Create a login keyring with a password: `echo <PASSWORD> | gnome-keyring-daemon --unlock`
         1. Remove any existing certificate profile and create again (only once):<p>
            ```sh
-           ~/tizen-studio/tools/ide/bin/tizen security-profiles add \
+           ~/.tizen-extension-platform/server/sdktools/data/tools/ide/bin/tizen security-profiles add \
              -n [profile_name] \
              -a [author_certificate.p12] -p [author_password] \
              -d [distributor_certificate.p12] -dp [distributor_password]

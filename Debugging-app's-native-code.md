@@ -258,7 +258,7 @@ Note: LLDB is only available for **rooted** devices (such as a mobile emulator).
 
 ### Installation
 
-1. Download the LLDB RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/tizen). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](http://download.tizen.org/snapshots/tizen/6.5-base/latest/repos/standard/packages/i686).
+1. Download the LLDB RPM package for your target device from the [Tizen package repository](http://download.tizen.org/snapshots/TIZEN). For example, if your device is a mobile 6.5 emulator, you should download the `lldb-5.0.2-*.i686.rpm` file from [Tizen 6.5 base packages for i686](https://download.tizen.org/snapshots/TIZEN/Tizen-6.5/Tizen-6.5-Base/latest/repos/standard/packages/i686/).
 
 1. Install the downloaded package to the device.
 
@@ -340,7 +340,7 @@ Engine and embedder symbols are stripped out and therefore not shown in the back
    The downloaded symbols can be found at "symbols/".
    ```
 
-   Engine symbols can be manually downloaded from https://github.com/flutter-tizen/engine/releases. Note that the engine symbols cannot be loaded during remote debugging via gdbserver (due to the compiler and debugger version mismatch). Engine symbols can only be resolved during local debugging with LLDB.
+   Engine symbols can be manually downloaded from https://github.com/flutter-tizen/flutter/releases. Note that the engine symbols cannot be loaded during remote debugging via gdbserver (due to the compiler and debugger version mismatch). Engine symbols can only be resolved during local debugging with LLDB.
 
 1. If you're debugging with LLDB, copy the downloaded symbols to the device's `/tmp` directory. Skip this step if you're debugging with gdbserver.
 

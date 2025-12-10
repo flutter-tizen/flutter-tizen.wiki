@@ -14,11 +14,11 @@
        "${workspaceFolder}/**",
        "[SDK_PATH]/flutter/bin/cache/artifacts/engine/tizen-common/**",
        "[SDK_PATH]/flutter/bin/cache/dart-sdk/include/**",
-       "${HOME}/tizen-studio/platforms/tizen-6.0/iot-headed/rootstraps/iot-headed-6.0-device.core/usr/include/**",
+       "${HOME}/.tizen-extension-platform/server/sdktools/data/platforms/tizen-6.0/iot-headed/rootstraps/iot-headed-6.0-device.core/usr/include/**",
    ]
    ```
    - `"[SDK_PATH]/flutter/.../**"`: Contains common engine and embedder headers. Replace `[SDK_PATH]` with your own path to the **flutter-tizen** installation directory.
-   - `${HOME}/tizen-studio/.../**"`: Contains Tizen API headers. You can adjust the path as necessary if `tizen-studio` is installed in a different location or if you want to use a different rootstrap.
+   - `${HOME}/.tizen-extension-platform/.../**"`: Contains Tizen API headers. You can adjust the path as necessary if `Tizen SDK` is installed in a different location or if you want to use a different rootstrap.
 1. Alternatively, if you want to customize the settings of individual folders in the workspace, press `Ctrl`+`Shift`+`P` and type `C/C++: Edit Configurations (JSON)` to open [`c_cpp_properties.json`](https://code.visualstudio.com/docs/cpp/c-cpp-properties-schema-reference).
 
 ## Embedder developer

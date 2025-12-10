@@ -30,9 +30,9 @@ If you want to test a PR that hasn't even been merged yet, follow these steps:
 
 Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connected via USB, since WSL2 doesn't support USB pass-through.
 
-1. (Windows) Install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) using the GUI installer. You may also install emulator packages using _Package Manager_ if necessary.
+1. (Windows) Install [Tizen SDK](https://samsungtizenos.com/tools-download/) using `VS Code Extension for Tizen`. You may also install emulator packages using _Package Manager_ if necessary.
 
-1. (Linux) Install Tizen Studio using the CLI installer. On Ubuntu 20.04, for example:
+1. (Linux) Install Tizen SDK using the CLI installer. On Ubuntu 20.04, for example:
 
    ```sh
    # Install dependencies.
@@ -40,7 +40,7 @@ Note: Use WSL1 if you want to use Tizen emulators or your Tizen device is connec
    sudo apt install curl pciutils zip libncurses5 python2.7 libpython2.7
 
    # Download and install Tizen Studio.
-   curl -o install.bin http://download.tizen.org/sdk/Installer/tizen-studio_5.1/web-cli_Tizen_Studio_5.1_ubuntu-64.bin
+   curl -o install.bin https://download.tizen.org/sdk/Installer/tizen-sdk_10.0/web-cli_Tizen_SDK_10.0_ubuntu-64.bin
    chmod a+x install.bin
    ./install.bin --accept-license
    rm install.bin

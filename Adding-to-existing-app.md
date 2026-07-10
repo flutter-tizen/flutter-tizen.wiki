@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Deprecated:** Rendering a Flutter app inside a NUI application (embedding Flutter into NUI) is **no longer supported**. This feature is available only up to version **3.44.1-tizen.1.1.0**. See [#788](https://github.com/flutter-tizen/flutter-tizen/issues/788) for details.
+
 You don't have to rewrite your existing Tizen app in Flutter all at once. Flutter can partially be integrated into your Tizen app as a [**module**](https://docs.flutter.dev/development/add-to-app).
 
 <p align="center"><img src="https://user-images.githubusercontent.com/40190588/203703382-eac0b4dd-6ab9-4ad2-9312-890d527fab04.png" width="240"/></p>

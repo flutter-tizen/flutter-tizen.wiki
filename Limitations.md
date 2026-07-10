@@ -5,8 +5,8 @@
 - Tizen devices that are not listed in [#supported-devices](https://github.com/flutter-tizen/flutter-tizen#supported-devices) (e.g. Family Hub) are not officially supported.
 - Building a multi-arch TPK is not supported.
 - Dart-to-JavaScript (exporting to the web application format) is not supported. This issue is being tracked by [flutter-tizen#245](https://github.com/flutter-tizen/flutter-tizen/issues/245).
-- [Hosting a native platform view](https://docs.flutter.dev/development/platform-integration/android/platform-views) (NUI or EFL widget) within a Flutter app is not currently supported. This issue is being tracked by [flutter-tizen#459](https://github.com/flutter-tizen/flutter-tizen/issues/459).
-  - c.f. [Hosting a Flutter view](https://docs.flutter.dev/development/add-to-app) within a native platform view is already [supported](https://github.com/flutter-tizen/flutter-tizen/wiki/Adding-to-existing-app).
+- Hosting a native platform view (NUI or EFL widget) within a Flutter app is not supported. Tracked by [flutter-tizen#459](https://github.com/flutter-tizen/flutter-tizen/issues/459).
+- Hosting a Flutter view within a native platform view(embedding a Flutter app into a NUI/EFL app) is no longer supported; it was available only up to 3.44.1-tizen.1.1.0. See [flutter-tizen#788](https://github.com/flutter-tizen/flutter-tizen/issues/788).
 - [App state restoration](https://api.flutter.dev/flutter/services/RestorationManager-class.html) is not automatically done by the framework because the required functionality is [not available](https://github.com/flutter-tizen/embedder/issues/11#issuecomment-1345788084) on Tizen.
 - The `platforms` field on assets in `pubspec.yaml` does not accept `tizen`; upstream rejects unknown values with a hard parse error. Use `platforms: [android]` to include an asset in the Tizen build (it shares the Android asset channel), or omit `platforms` to include it everywhere. There is no way to target Tizen exclusively.
 

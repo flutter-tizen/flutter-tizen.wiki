@@ -12,7 +12,7 @@ Please read the project's [**README.md**](https://github.com/flutter-tizen/flutt
 - [Setting up Tizen SDK](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/install-tizen-sdk.md)
 - [Configuring Tizen devices for development](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/configure-device.md)
 - [Getting started](https://github.com/flutter-tizen/flutter-tizen/blob/master/doc/get-started.md)
-- [Adding to existing app](Adding-to-existing-app)
+- ~~[Adding to existing app](Adding-to-existing-app)~~
 - ~~[Watch app development](Watch-app-development)~~
 
 ### Debugging
